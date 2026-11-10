@@ -203,6 +203,7 @@ Pontos que notei e que podem merecer esclarecimento:
 | Data | O que foi feito |
 |---|---|
 | 2026-11-10 | Leitura completa da especificação (v6 + adendo v7). Criação deste arquivo com o resumo do entendimento. Nenhum código ainda. |
+| 2026-11-10 | Instalação do Git e do GitHub CLI. Repositório git iniciado na pasta do projeto, com `.gitignore` e `.gitattributes` (PDF e imagens como binários). Repositório privado criado no GitHub: https://github.com/brunohgarcia047/Projeto_App_Automotivo. Branches `main` e `desenvolvimento` enviadas. |
 
 ---
 
@@ -223,4 +224,6 @@ Registrar aqui stack, arquitetura, convenções e qualquer decisão de implement
 
 | Data | Decisão | Motivo |
 |---|---|---|
-| | (nenhuma ainda) | |
+| 2026-11-10 | Versionamento com Git e repositório privado no GitHub (`brunohgarcia047/Projeto_App_Automotivo`). | Guardar histórico, permitir voltar versões e trabalhar com segurança. |
+| 2026-11-10 | Duas branches: `main` (versão estável) e `desenvolvimento` (trabalho do dia a dia). O trabalho acontece em `desenvolvimento` e, quando uma etapa fica pronta e testada, é levada para `main`. | Manter `main` sempre funcional e separar o que está em andamento do que está pronto. |
+| 2026-11-10 | Commits com mensagens em português, descrevendo o que mudou. | Facilitar a leitura do histórico. |
