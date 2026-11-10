@@ -1,0 +1,226 @@
+# Histórico do Projeto - App de Serviços Automotivos
+
+Este arquivo registra o entendimento do projeto, o histórico de desenvolvimento, decisões tomadas, ideias e melhorias. Deve ser atualizado a cada sessão de trabalho.
+
+Fonte de referência: `Especificacao_App_Automotivo.pdf` (documento de trabalho, versão 6 com adendo da versão 7, rascunho conceitual).
+
+---
+
+## 1. Resumo do entendimento (leitura de 2026-11-10)
+
+### O que é o produto
+
+Plataforma web que conecta donos de veículos a prestadores de serviço automotivo, no estilo "iFood dos serviços automotivos". A ideia evoluiu para uma **plataforma de gestão e manutenção preventiva do veículo**, cruzando dados de cliente, oficina e autopeça com inteligência.
+
+### Perfis de usuário
+
+| Perfil | Papel |
+|---|---|
+| Cliente | Dono do veículo. Usa de graça ou como Premium. |
+| Prestador de serviço | Oficinas, lavação, estética, guincho, som/insulfilm, pneus, vistoriador credenciado etc. |
+| Autopeça | Vende para cliente final (com comissão) e para prestadores (sem comissão na venda). |
+| Empresa de proteção veicular (parceira) | Parceria por comissão. Clientes dela ganham Premium gratuito. |
+| Parceiros B2B | Camada visível só a prestadores: retíficas, fornecedores de insumos, ferramentas, grandes marcas. Pagam mensalidade, não comissão. |
+| Administrador da plataforma | Tela do desenvolvedor: ranking, revisão de OS, disputas, negociação de benefícios. |
+
+### Princípio de arquitetura
+
+Cada ideia é classificada em:
+- **Geral**: vale para o app todo e vira módulo único (cadastro validado, ranking, vistoria entrada/saída, pagamento, avaliação, chat).
+- **Por categoria**: muda de formato conforme o segmento e vira **configuração**, não código duplicado (estoque, preço, comissão, pesos do ranking).
+- **Específico**: só serve a um segmento (diagnóstico com tempo padrão na oficina, catálogo de benefícios estéticos na lavação).
+
+### Modelo de receita
+
+- **Comissão** sobre a nota final do cliente, cobrada uma única vez, somada ao preço e paga pelo cliente final.
+  - 10% para clientes vindos pelo app.
+  - 5% para clientes trazidos pela própria oficina (QR code/link), só na oficina de origem, por tempo indeterminado.
+  - Comissão por faixas de faturamento (17% a 10%) foi **cancelada**.
+- **Patrocínio** para destaque na lista (por posição e período, com qualidade mínima exigida).
+- **Premium** do cliente (exemplo: R$ 20/mês): promoções melhores, juros menores ou zero no parcelamento, benefícios de fidelidade.
+- **Comissão da proteção veicular** parceira (venda e recorrente sobre a mensalidade).
+- **Mensalidade dos parceiros B2B** (níveis a definir).
+- Comissão no parcelamento e na antecipação de recebíveis do prestador (via gateway, nunca com dinheiro do app).
+
+### Fórmula do orçamento (proposta atual)
+
+```
+Orçamento = peça (autopeça) + margem da oficina sobre a peça (30%) + mão de obra (valor/hora x tempo padrão) + taxa do app (10%)
+Exemplo: R$ 100 + R$ 30 + R$ 80 = R$ 210; taxa 10% = R$ 21; total R$ 231
+```
+
+### Decisões fechadas por área
+
+**Cliente**
+- Cadastro enxuto (nome, contato, veículo). Outros dados só quando necessários.
+- Explora o app sem assinar nada.
+- Lista ordenável por proximidade, avaliação, preço e patrocinados.
+- Vistoria inicial gratuita feita pelo próprio cliente no app (fotos, vídeo, checklist), gerando o prontuário do veículo.
+- Km sem rastreador: notificação semanal com foto do painel; estimativa automática quando esquecer; origem de cada registro de km guardada.
+- Pagamento via Mercado Pago em módulo isolado (permitir troca de gateway).
+- Alertas e ofertas de manutenção por tempo ou km.
+- Versão grátis mantém todas as funcionalidades principais.
+
+**Oficina mecânica**
+- Fluxo preventivo: cliente solicita, oficina confirma em minutos, agenda bloqueada automaticamente. Demora afeta ranking.
+- Fluxo corretivo: cliente escolhe oficina, mecânico diagnostica e abre OS no app com foto/vídeo (data, hora, placa visível). IA sinaliza OS suspeitas para revisão humana.
+- Tempo padrão tabelado por serviço (como concessionária). Cliente aprova e paga tempo cheio; se recusa, paga 2 horas de diagnóstico.
+- Vistoria de entrada e saída com fotos no app; aceite tácito em 24h com notificação.
+- Cronômetro interno por serviço (métrica de produtividade, cliente não vê).
+- Estoque: peças entram pela nota fiscal; insumos a granel (óleo em tambor) cadastrados em litros.
+- Avaliação 1 a 5 estrelas só por quem concluiu serviço pelo app.
+
+**Autopeças**
+- Estoque e preços integrados, preços distintos para CNPJ e CPF.
+- Nota fiscal da peça entra automaticamente na OS.
+- Orçamentos automáticos comparáveis a partir do estoque e do valor/hora das oficinas próximas de casa e trabalho.
+- Integração de estoque começa por planilha/cadastro manual e evolui para API/ERP.
+
+**Lavação e estética**
+- Preço sugerido por IA como referência de mercado (dono pode cobrar mais).
+- Vistoria obrigatória na entrada; lavador registra procedimentos necessários (alimenta prontuário e cupons de retorno).
+- Catálogo de serviços estéticos com explicação honesta de benefício e frequência.
+- Cupons para dias fracos (pico é quinta a sábado), pacotes e assinaturas mensais.
+- Avaliação por quesito (limpeza, atendimento, pontualidade).
+
+**Guincho**
+- Modelo "Uber de guincho": preço tabelado (saída + por km) com adicionais conhecidos (noite, fim de semana, feriado). Tarifa dinâmica com teto (ex.: 1,5x).
+- Botão de emergência na home com GPS. Destino pode ser oficina ou casa.
+- Pagamento retido no gateway até a entrega (vídeo na coleta e na entrega).
+- Fundador vai conversar com 2 ou 3 guincheiros antes de fechar essa aba.
+
+**Pneus e alinhamento**
+- Loja vende e instala o pneu. Medida sugerida pelo catálogo de compatibilidade. Estoque guarda data de fabricação.
+- Serviços curtos, vagas por elevador, encaixe e fila.
+- Descarte correto ligado à reciclagem entre parceiros B2B.
+
+**Som e insulfilm (adendo v7)**
+- Insulfilm: preço por tipo de veículo e qualidade da película; app avisa transparência permitida por lei; estoque em rolos por metro.
+- Som/alarme/acessórios: produto mais instalação, com compatibilidade por modelo.
+- Vistoria de entrada com fotos do interior. Garantia de peça e instalação no histórico.
+
+**Ranking**
+- Soma de pontos: avaliação (peso maior), proximidade de casa/trabalho, agenda aberta, orçamento (peso menor), aceitação de OS, prazo, cancelamentos, disputas, consistência de vistorias, tempo de resposta.
+- Patrocinadas no topo com etiqueta "Patrocinado" e qualidade mínima.
+- Oficina nova: selo, posição neutra, campanha nos primeiros 30 dias.
+- Prestador vê indicadores e dicas, mas não a fórmula nem os pesos.
+
+**Agendamento e especialidades**
+- Cadastro criterioso do que o prestador faz e não faz (marcas, sistemas, tipo de veículo). App só gera pedido para compatíveis.
+- Recusa sempre com motivo obrigatório: sem horário, orçamento inconsistente ou não faz o serviço. Motivos legítimos não penalizam.
+
+**Transparência da OS**
+- OS com asterisco em cada item: texto padrão do app (o que a peça faz) mais explicação do mecânico (por que falhou, com foto/medição).
+- OS corretiva em três grupos: defeito constatado, recomendado trocar junto, opcional.
+- Semáforo do manual: verde (na hora), amarelo (perto), vermelho (longe do intervalo, exige evidência, não bloqueia).
+- Foto antes/depois e nota fiscal em toda troca de peça. OS fechada antes de ir à oficina; extras só por OS complementar aprovada.
+- Código de boas práticas aceito no cadastro. Monitoramento por padrão ao longo do tempo, educar antes de punir.
+
+**Benefícios e fidelidade**
+- Pontos internos invisíveis ao cliente (métrica de lucro líquido gerado). Cliente vê ícone/mascote e resumo de economia.
+- Benefício inteligente: IA cruza saldo do cliente com necessidades da vistoria e negocia serviço com parceiro ocioso. Prestador não sabe que é benefício.
+- Reserva (provisão) separada do lucro distribuível.
+
+**Captação**
+- Proteção veicular parceira convida a carteira (Premium grátis).
+- QR code por oficina (cliente entra como indicação, oficina vira favorita, comissão 5%).
+- WhatsApp com mensagem pronta, redes sociais por região, concessionárias, indique um amigo.
+- Tickets de patrocínio por cliente indicado válido (benefício só do início).
+- Frota: fase posterior.
+
+**Venda de veículos (fase posterior)**
+- Score do veículo (Excelente / Bom / Ruim ou nomes mais neutros) ligado a laudo cautelar, km e histórico no app. Valores sempre como "estimativa" com referência Fipe.
+- Segurança: cadastro rigoroso, prova de vida, checagem de restrições, chat interno, compradores verificados.
+- Escrow via provedor regulado, nunca dinheiro guardado pelo app. Depende de validação jurídica.
+
+### Ordem de construção sugerida (seção 21 da spec)
+
+1. Cliente, cadastro do veículo e histórico
+2. Prestadores com agenda, ordem de serviço e perfil
+3. Autopeças com estoque e preço
+4. Motor de manutenção e orçamento automático
+5. Motor de campanhas e inteligência
+6. Score do veículo
+7. Venda verificada e, por último, escrow
+
+### Plano de lançamento
+
+- **Fase 1**: parcerias porta a porta; app implantado nas oficinas só como ferramenta de gestão (piloto regional, gestão gratuita, oficinas pioneiras com selo).
+- **Fase 2**: cadastro dos clientes pelas oficinas via QR code e WhatsApp.
+- **Fase 3**: lançamento completo.
+- **Fase 4**: revisão dos benefícios temporários (tickets).
+- Ordem das próximas conversas de planejamento: estrutura do app, depois faturamento e finanças, depois marketing e lançamento.
+- Pesquisa de mercado com questionário por segmento antes de apresentar a solução.
+
+### Módulos identificados
+
+- Motor de manutenção (manuais técnicos, regras por modelo, km e tempo)
+- Motor de orçamento automático
+- Motor de campanhas e inteligência
+- Gestão do prestador (mini-ERP: agenda, clientes, OS, estoque simples, faturamento)
+- Painel de inteligência para oficina e autopeça (dados agregados)
+- Pagamento (módulo isolado, Mercado Pago inicial)
+- Vistoria (entrada, saída, inicial pelo cliente, cautelar)
+- Chat e ligação internos
+- Ranking
+- Administração / tela do desenvolvedor
+
+### Principais pendências em aberto (resumo da seção 22)
+
+- Base de cálculo da taxa de 10% e se a margem de 30% é fixa ou em faixa.
+- Fonte e licença dos manuais técnicos, tabela de tempo padrão, catálogo de compatibilidade de peças e valores Fipe.
+- Desenho fiscal (NF-e, NFS-e, notas encadeadas) com contador; contador responsável (CRC) antes de oferecer contabilidade oficial.
+- Validação jurídica: proteção veicular, venda casada, coordenação de preços, LGPD, termos de uso, escrow.
+- Provedor de antecipação e parcelamento, estorno e inadimplência.
+- Escopo mínimo do mini-ERP.
+- Lista de especialidades por categoria (começar pela oficina).
+- Pesos do ranking por categoria e raio de "próxima".
+- Preço do Premium, plano anual, limites de promoções do grátis.
+- Tela do desenvolvedor e painel de métricas do prestador.
+- Guincho: tarifas, cancelamento, cadastro do guincheiro.
+- Política de cancelamento e no-show.
+- Tabela única de comissões por tipo, porte, origem e volume.
+
+### Abas ainda não detalhadas na spec
+
+Guincho (andamento e tela do guincheiro), som e insulfilm (parcial, v7), latoaria e pintura, vistoria, despachante/placas, auto elétrica, home e busca do cliente, vistoriador (laudo cautelar), avaliações e reputação, administração, painel de métricas do prestador, frotas, venda de veículos em profundidade.
+
+---
+
+## 2. Observações do Claude na leitura inicial
+
+Pontos que notei e que podem merecer esclarecimento:
+
+- **Possível inconsistência de texto na seção 8**: diz "a margem do app sobre peças é de 30%", mas no restante do documento os 30% são a margem da **oficina** sobre a peça e a taxa do **app** é 10%. Parece erro de redação.
+- **Dupla comissão na autopeça**: a seção 5 diz que a autopeça paga comissão ao vender para o cliente final, e a seção 15 diz que a comissão é cobrada uma única vez na nota final. Vale confirmar se a venda direta da autopeça ao cliente (sem oficina) segue a mesma regra de 10%.
+- **O PDF sugere salvar o conteúdo como SPEC.md ou CLAUDE.md**. Converter o PDF para markdown na pasta do projeto facilita consultas futuras e evita reler 17 páginas a cada sessão.
+- **Nenhuma decisão de stack técnica** aparece na spec (linguagem, framework, banco, mobile x web). Precisa ser definida antes de começar a codificar.
+
+---
+
+## 3. Histórico de desenvolvimento
+
+| Data | O que foi feito |
+|---|---|
+| 2026-11-10 | Leitura completa da especificação (v6 + adendo v7). Criação deste arquivo com o resumo do entendimento. Nenhum código ainda. |
+
+---
+
+## 4. Ideias e melhorias
+
+Registrar aqui ideias novas, com data e status (ideia / em avaliação / aprovada / descartada).
+
+| Data | Ideia | Status | Observação |
+|---|---|---|---|
+| 2026-11-10 | Converter o PDF da spec para SPEC.md na pasta do projeto | ideia | Facilita o trabalho com o Claude Code |
+| 2026-11-10 | Criar a tabela "geral / por categoria / específico" de cada decisão (pendência da própria spec) | ideia | Vai guiar a modelagem dos módulos e configurações |
+
+---
+
+## 5. Decisões técnicas
+
+Registrar aqui stack, arquitetura, convenções e qualquer decisão de implementação.
+
+| Data | Decisão | Motivo |
+|---|---|---|
+| | (nenhuma ainda) | |

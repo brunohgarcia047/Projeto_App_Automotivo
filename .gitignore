@@ -1,0 +1,28 @@
+# Sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências e builds (ajustar quando a stack for definida)
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs e temporários
+*.log
+tmp/
+temp/
