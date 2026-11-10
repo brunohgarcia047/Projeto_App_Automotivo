@@ -204,6 +204,7 @@ Pontos que notei e que podem merecer esclarecimento:
 |---|---|
 | 2026-11-10 | Leitura completa da especificação (v6 + adendo v7). Criação deste arquivo com o resumo do entendimento. Nenhum código ainda. |
 | 2026-11-10 | Instalação do Git e do GitHub CLI. Repositório git iniciado na pasta do projeto, com `.gitignore` e `.gitattributes` (PDF e imagens como binários). Repositório privado criado no GitHub: https://github.com/brunohgarcia047/Projeto_App_Automotivo. Branches `main` e `desenvolvimento` enviadas. |
+| 2026-11-10 | **Primeira versão do app web (v0.1)**. Instalação do Node.js 26. Criação do app em `app/` com Next.js 16, React 19, TypeScript, Tailwind 4 e SQLite embutido no Node (sem instalar banco). Telas: entrada por perfil, cadastro de cliente, painel do cliente, cadastro de veículo, prontuário (km, vistoria inicial, alertas de manutenção com semáforo, histórico), busca de prestadores (filtro por categoria, ordenação, patrocinados no topo), perfil do prestador com tempos padrão, solicitação de serviço (preventiva/corretiva, origem app/QR), detalhe da OS do cliente (aprovar/recusar orçamento, cancelar, avaliar), painel do prestador (confirmar/recusar com motivo, vistoria de entrada, montar orçamento com peças e mão de obra em três grupos, enviar, iniciar, concluir), agenda, admin (métricas, todas as OS, receita, ranking com pontuação). Fluxo completo testado de ponta a ponta. Criados `COMO_RODAR.md` e `iniciar.bat`. |
 
 ---
 
@@ -215,6 +216,12 @@ Registrar aqui ideias novas, com data e status (ideia / em avaliação / aprovad
 |---|---|---|---|
 | 2026-11-10 | Converter o PDF da spec para SPEC.md na pasta do projeto | ideia | Facilita o trabalho com o Claude Code |
 | 2026-11-10 | Criar a tabela "geral / por categoria / específico" de cada decisão (pendência da própria spec) | ideia | Vai guiar a modelagem dos módulos e configurações |
+| 2026-11-10 | Cobrar 2 horas de diagnóstico quando o cliente recusa o orçamento corretivo (hoje só aparece o aviso) | ideia | Precisa do módulo de pagamento |
+| 2026-11-10 | Fotos e vídeo nas vistorias (hoje é checklist) | ideia | Precisa de armazenamento de arquivos |
+| 2026-11-10 | Notificações (confirmação em minutos, aceite tácito em 24 h, foto semanal do painel) | ideia | Hoje o usuário precisa recarregar a tela |
+| 2026-11-10 | Agenda com horários (hoje é um bloco por dia) e bloqueio por capacidade (elevadores/vagas) | ideia | |
+| 2026-11-10 | Pagamento via Mercado Pago em módulo isolado | ideia | Etapa posterior da ordem de construção |
+| 2026-11-10 | Autenticação real (senha ou código por WhatsApp) | ideia | Obrigatório antes de qualquer teste com gente de fora |
 
 ---
 
@@ -227,3 +234,7 @@ Registrar aqui stack, arquitetura, convenções e qualquer decisão de implement
 | 2026-11-10 | Versionamento com Git e repositório privado no GitHub (`brunohgarcia047/Projeto_App_Automotivo`). | Guardar histórico, permitir voltar versões e trabalhar com segurança. |
 | 2026-11-10 | Duas branches: `main` (versão estável) e `desenvolvimento` (trabalho do dia a dia). O trabalho acontece em `desenvolvimento` e, quando uma etapa fica pronta e testada, é levada para `main`. | Manter `main` sempre funcional e separar o que está em andamento do que está pronto. |
 | 2026-11-10 | Commits com mensagens em português, descrevendo o que mudou. | Facilitar a leitura do histórico. |
+| 2026-11-10 | **Stack do protótipo**: Next.js 16 (React 19, TypeScript) + Tailwind 4 + SQLite embutido no Node (`node:sqlite`). Código em `app/`. | Uma só linguagem (TypeScript) para tela e servidor, nada de banco para instalar, roda com um comando. O mesmo código serve de base para um app mobile depois (React Native) e a camada de banco (`src/lib/db.ts` + `src/lib/repo.ts`) é isolada para trocar por Postgres quando precisar. |
+| 2026-11-10 | Login do protótipo é um cookie simples sem senha ("entrar como"). | Permite testar as telas de todos os perfis sem fricção. Vira autenticação de verdade antes de qualquer piloto. |
+| 2026-11-10 | Regras de negócio como configuração: `src/lib/orcamento.ts` (margem 30%, taxa 10%/5%) e `src/lib/ranking.ts` (pesos). | Segue o princípio "geral / por categoria / específico" da spec: muda-se número, não código. |
+| 2026-11-10 | Nomes de pastas, arquivos, variáveis e textos de tela em português. | O dono do projeto não é desenvolvedor; facilita a leitura e a conversa sobre o código. |
