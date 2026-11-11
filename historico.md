@@ -2,7 +2,7 @@
 
 Este arquivo registra o entendimento do projeto, o histórico de desenvolvimento, decisões tomadas, ideias e melhorias. Deve ser atualizado a cada sessão de trabalho.
 
-Fonte de referência: `Especificacao_App_Automotivo.pdf` (documento de trabalho, versão 6 com adendo da versão 7, rascunho conceitual).
+Fonte de referência: `Especificacao_App_Automotivo_v8.pdf` (documento de trabalho, seções 1 a 23 + adendo v7 + adendo v8 com as seções 24 a 34; rascunho conceitual). A versão anterior do PDF está no histórico do Git.
 
 ---
 
@@ -187,6 +187,20 @@ Guincho (andamento e tela do guincheiro), som e insulfilm (parcial, v7), latoari
 
 ---
 
+### Adendo v8 (leitura de 2026-11-11): seções 24 a 34
+
+- **24. Princípio geral**: o app é intermediador. Conecta, organiza, registra provas, retém pagamento via recurso do gateway e medeia disputas. Escolha técnica da peça, diagnóstico, serviço e garantia são do prestador. Textos sempre como estimativa/sugestão.
+- **25. Som e insulfilm** (fechado por ora): cadastro por especialidade (só som, só insulfilm, ambos). Insulfilm por porte (compacto, sedã, SUV, picape, van...) × área (laterais, traseiro, para-brisa faixa/inteiro, teto solar) × película; tempo padrão por porte; aviso da transparência legal por vidro; casos fora do padrão sob consulta. Som: modelos, estoque, peças e tempo padrão por serviço.
+- **26. Lataria e pintura** (fechada por ora): **pequeno reparo** tabelado (pincel, polimento, micropintura, pintura de peça, banho de tinta); **médio reparo** por **leilão reverso** (fotos e vídeo obrigatórios, latoarias respondem com faixa e teto); **grande reparo** com avaliação presencial gratuita, sem leilão. Seguradora fora por enquanto. Aumento só com justificativa e prova. Pagamento retido do início ao fim, sem etapas. Atraso pesa no ranking; se estourar prazo + tolerância, oficina não recebe a mão de obra (validar com advogado). Peças pagas direto à autopeça.
+- **27. Auto elétrica**: como a oficina, com dois fluxos: instalação de acessório (catálogo com tempo padrão) e corretivo. Avisos: acessório não homologado e garantia de carro novo; exigir fotos da fiação. Aparece junto com som/acessórios na busca.
+- **28. Parceiros entre prestadores**: todo prestador aparece na aba de parceiros dos outros.
+- **29. Qualidade das peças**: linhas original / primeira linha / econômica / usada (rastreável). Classificação vem do catálogo da autopeça. Cliente escolhe a linha **antes** de ver as oficinas (todas calculadas na mesma linha). Dentro da OS, antes da aprovação, pode trocar a linha de cada peça; depois exige nova aprovação. Só aparece linha com estoque. Garantia junto do preço. Item de segurança com linha econômica gera aviso, sem bloquear.
+- **30. Fluxo na oficina**: 1) cliente abre OS, compara e agenda; 2) na chegada faz vistoria (quatro lados, interna, painel); 3) mecânico faz a própria vistoria, as duas ficam lado a lado; 4) mecânico aceita o orçamento confirmando peças; 5) só com ok do mecânico **e** entrada do veículo o pagamento é retido (antes, cancelamento sem custo); 6) só na entrada as peças são encomendadas. **Retificação**: correção simples (peça incompatível) com prova, cliente aprova a diferença, sem cobrança; se recusar, leva o carro e o valor volta inteiro. Diagnóstico de verdade: 2 h de tempo padrão. Confirmar ano/versão com documento ou chassi.
+- **31. Aba Outros**: cadastro flexível de nichos; campos básicos (nome, preço fixo/hora/orçamento, incluído, tempo, área, fotos, garantia); IA propõe campos extras e evita duplicatas; toda categoria passa pelo administrador (em análise / mais dados / aprovado, 2 dias úteis); serviços regulados exigem licença.
+- **32. Ideias de novos prestadores**: lista para o futuro (motos, suspensão, injeção, escapamento, vitrificação, chaveiro, socorro mecânico, leva e traz, GNV, PCD, carro reserva...).
+- **33. Riscos de responsabilidade**: escrow/retenção, antecipação, IA/semáforo, catálogo de compatibilidade, Fipe, vendedor verificado, mão de obra não paga, mediação, punição por algoritmo (exigir revisão humana), proteção veicular, garantia B2B, aba Outros. Tudo para advogado e contador antes do lançamento.
+- **34. Pendências atualizadas**: próximos prestadores (ar-condicionado, vidraceiro, despachante, martelinho, cautelar); critérios dos níveis de lataria; peça comprada fora do app; carro parado meses; cancelamento após entrada e deslocamento do guincho; home/busca, tela do dev, métricas do prestador, frotas, venda de veículos, avaliações, finanças, marketing, questionário; diferencial dos auto centers; validações jurídicas, fiscais e LGPD.
+
 ## 2. Observações do Claude na leitura inicial
 
 Pontos que notei e que podem merecer esclarecimento:
@@ -205,6 +219,7 @@ Pontos que notei e que podem merecer esclarecimento:
 | 2026-11-10 | Leitura completa da especificação (v6 + adendo v7). Criação deste arquivo com o resumo do entendimento. Nenhum código ainda. |
 | 2026-11-10 | Instalação do Git e do GitHub CLI. Repositório git iniciado na pasta do projeto, com `.gitignore` e `.gitattributes` (PDF e imagens como binários). Repositório privado criado no GitHub: https://github.com/brunohgarcia047/Projeto_App_Automotivo. Branches `main` e `desenvolvimento` enviadas. |
 | 2026-11-10 | **Primeira versão do app web (v0.1)**. Instalação do Node.js 26. Criação do app em `app/` com Next.js 16, React 19, TypeScript, Tailwind 4 e SQLite embutido no Node (sem instalar banco). Telas: entrada por perfil, cadastro de cliente, painel do cliente, cadastro de veículo, prontuário (km, vistoria inicial, alertas de manutenção com semáforo, histórico), busca de prestadores (filtro por categoria, ordenação, patrocinados no topo), perfil do prestador com tempos padrão, solicitação de serviço (preventiva/corretiva, origem app/QR), detalhe da OS do cliente (aprovar/recusar orçamento, cancelar, avaliar), painel do prestador (confirmar/recusar com motivo, vistoria de entrada, montar orçamento com peças e mão de obra em três grupos, enviar, iniciar, concluir), agenda, admin (métricas, todas as OS, receita, ranking com pontuação). Fluxo completo testado de ponta a ponta. Criados `COMO_RODAR.md` e `iniciar.bat`. |
+| 2026-11-11 | **Versão 0.2 a partir do adendo v8.** Linhas de peça (seção 29) com catálogo da autopeça parceira, estimativa por oficina na mesma linha, troca de linha por item ou geral antes da aprovação, aviso em item de segurança. Novo fluxo da OS (seção 30): vistoria do cliente e do mecânico lado a lado com divergências, mecânico aceita orçamento, entrada do veículo retém o pagamento (simulado) e encomenda as peças, cancelamento sem custo antes, retificação com justificativa e prova (correção simples ou diagnóstico 2 h) aprovada ou recusada pelo cliente (estorno). Lataria (seção 26): pequenos reparos tabelados, leilão reverso (chamada, propostas com faixa e teto, escolha vira OS com valor fechado), avaliação presencial. Insulfilm (seção 25): cálculo por porte do veículo × área × película com aviso da transparência legal; serviços de som e de auto elétrica no catálogo (seção 27), sobreposição elétrica/som na busca. Parceiros entre prestadores (28). Aba Outros (31) com fila de revisão do admin e bloqueio de regulado sem licença. Prazo de entrega por OS e penalidade de atraso no ranking. Textos de "estimativa" e intermediador (24). Banco recriado automaticamente quando a estrutura muda. Tudo testado de ponta a ponta. |
 
 ---
 
@@ -222,6 +237,13 @@ Registrar aqui ideias novas, com data e status (ideia / em avaliação / aprovad
 | 2026-11-10 | Agenda com horários (hoje é um bloco por dia) e bloqueio por capacidade (elevadores/vagas) | ideia | |
 | 2026-11-10 | Pagamento via Mercado Pago em módulo isolado | ideia | Etapa posterior da ordem de construção |
 | 2026-11-10 | Autenticação real (senha ou código por WhatsApp) | ideia | Obrigatório antes de qualquer teste com gente de fora |
+| 2026-11-11 | Regra de não pagar mão de obra quando prazo + tolerância estoura (seção 26) | em avaliação | Hoje o atraso só pesa no ranking. Depende de validação jurídica. |
+| 2026-11-11 | Chat interno entre parceiros e entre cliente e prestador | ideia | A aba Parceiros hoje mostra contato e telefone. |
+| 2026-11-11 | IA na aba Outros: propor campos extras e detectar duplicatas por semelhança | ideia | Hoje a checagem é por nome igual. |
+| 2026-11-11 | Critérios objetivos de pequeno / médio / grande reparo na lataria | em avaliação | Spec diz que sai do questionário com as latoarias. Hoje o cliente escolhe o nível. |
+| 2026-11-11 | Cadastro de peças e estoque pela própria autopeça (tela da autopeça) | ideia | Hoje o catálogo é dado de exemplo. |
+| 2026-11-11 | Fotos reais nas vistorias, na chamada de leilão e nas provas de retificação | ideia | Hoje tudo é checkbox ou texto. |
+| 2026-11-11 | Prestador cadastra os próprios serviços, tempos padrão e valor da hora (som, insulfilm, lataria) | ideia | Hoje vem do seed. |
 
 ---
 
@@ -238,3 +260,7 @@ Registrar aqui stack, arquitetura, convenções e qualquer decisão de implement
 | 2026-11-10 | Login do protótipo é um cookie simples sem senha ("entrar como"). | Permite testar as telas de todos os perfis sem fricção. Vira autenticação de verdade antes de qualquer piloto. |
 | 2026-11-10 | Regras de negócio como configuração: `src/lib/orcamento.ts` (margem 30%, taxa 10%/5%) e `src/lib/ranking.ts` (pesos). | Segue o princípio "geral / por categoria / específico" da spec: muda-se número, não código. |
 | 2026-11-10 | Nomes de pastas, arquivos, variáveis e textos de tela em português. | O dono do projeto não é desenvolvedor; facilita a leitura e a conversa sobre o código. |
+| 2026-11-11 | Versionamento do banco do protótipo (`VERSAO_SCHEMA` em `schema.ts`): quando a estrutura muda, o banco local é apagado e recriado com os dados de exemplo. | Evita migrações nesta fase; nada no banco é dado real. Antes de qualquer piloto isso vira migração de verdade. |
+| 2026-11-11 | Pagamento "retido / liberado / estornado" é um campo da OS, sem gateway. | Visualizar o fluxo da seção 30 sem integrar o Mercado Pago ainda. O módulo de pagamento continua isolado para a próxima etapa. |
+| 2026-11-11 | Leilão reverso vira OS com item do tipo "valor fechado" (o teto da proposta). Aumento só por retificação com prova. | Reaproveita toda a OS (vistorias, pagamento, conclusão, avaliação) em vez de criar um fluxo paralelo. |
+| 2026-11-11 | Peças e catálogo ligados a um prestador do tipo autopeça (AutoPeças Central). Só peças com estoque aparecem. | Segue a seção 29: a classificação da linha vem do catálogo da autopeça, não da palavra da oficina. |

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { alertasDoVeiculo, listarOSDoCliente, listarVeiculosDoCliente, obterCliente } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
 import { dataBr } from "@/lib/orcamento";
+import { PORTES, TIPO_OS_LABEL } from "@/lib/tipos";
 import { BotaoLink, Cartao, Etiqueta, EtiquetaStatus, Semaforo, Subtitulo, Titulo, Vazio } from "@/components/ui";
 
 export default async function ClienteHome() {
@@ -16,11 +17,12 @@ export default async function ClienteHome() {
         Olá, {cliente.nome.split(" ")[0]}
       </Titulo>
 
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
+      <div className="mb-8 grid gap-4 sm:grid-cols-4">
         <BotaoLink href="/cliente/prestadores" className="py-4">Buscar um serviço</BotaoLink>
         <BotaoLink href="/cliente/prestadores?categoria=guincho" variante="perigo" className="py-4">
           Emergência: guincho
         </BotaoLink>
+        <BotaoLink href="/cliente/chamadas/nova" variante="secundario" className="py-4">Bati o carro (lataria)</BotaoLink>
         <BotaoLink href="/cliente/veiculos/novo" variante="secundario" className="py-4">Cadastrar veículo</BotaoLink>
       </div>
 
@@ -39,8 +41,11 @@ export default async function ClienteHome() {
                       {v.marca} {v.modelo}
                     </Link>
                     <p className="text-sm text-zinc-500">
-                      {v.placa} · {v.ano} · {v.km_atual.toLocaleString("pt-BR")} km
+                      {v.placa} · {v.ano} · {PORTES[v.porte]} · {v.km_atual.toLocaleString("pt-BR")} km
                     </p>
+                    {!v.documento_conferido && (
+                      <p className="text-xs text-amber-700">Ano e versão ainda não conferidos com o documento.</p>
+                    )}
                   </div>
                   <Link href={`/cliente/veiculos/${v.id}`} className="text-sm text-blue-700 hover:underline">
                     Prontuário
@@ -55,6 +60,7 @@ export default async function ClienteHome() {
                         <span className="text-xs text-zinc-500">{a.motivo}</span>
                       </li>
                     ))}
+                    <li className="text-xs text-zinc-400">Semáforo é referência do manual; a decisão técnica é da oficina.</li>
                   </ul>
                 )}
               </Cartao>
@@ -78,14 +84,14 @@ export default async function ClienteHome() {
                 <div>
                   <span className="font-medium">OS #{o.id}</span>{" "}
                   <span className="text-sm text-zinc-600">
-                    {o.servico?.nome ?? "Diagnóstico"} · {o.prestador.nome}
+                    {o.servico?.nome ?? o.descricao.slice(0, 40)} · {o.prestador.nome}
                   </span>
                   <div className="text-xs text-zinc-500">
                     {o.veiculo.marca} {o.veiculo.modelo} · {dataBr(o.data_agendada)}
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Etiqueta>{o.tipo}</Etiqueta>
+                  <Etiqueta>{TIPO_OS_LABEL[o.tipo]}</Etiqueta>
                   <EtiquetaStatus status={o.status} />
                 </div>
               </Link>

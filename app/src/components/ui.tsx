@@ -103,6 +103,7 @@ export function EtiquetaStatus({ status }: { status: StatusOS }) {
     orcamento_aprovado: "blue",
     orcamento_recusado: "red",
     em_andamento: "blue",
+    retificacao_pendente: "amber",
     concluida: "green",
     cancelada: "zinc",
   };

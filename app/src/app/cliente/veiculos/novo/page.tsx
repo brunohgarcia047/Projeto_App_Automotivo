@@ -1,4 +1,5 @@
 import { cadastrarVeiculo } from "@/actions/cliente";
+import { PORTES, type Porte } from "@/lib/tipos";
 import { Aviso, Botao, Campo, Cartao, Titulo, classeInput } from "@/components/ui";
 
 export default async function NovoVeiculoPage(props: PageProps<"/cliente/veiculos/novo">) {
@@ -19,7 +20,7 @@ export default async function NovoVeiculoPage(props: PageProps<"/cliente/veiculo
             <Campo rotulo="Marca">
               <input name="marca" required className={classeInput} placeholder="Volkswagen" />
             </Campo>
-            <Campo rotulo="Modelo">
+            <Campo rotulo="Modelo e versão">
               <input name="modelo" required className={classeInput} placeholder="Gol 1.6" />
             </Campo>
           </div>
@@ -31,6 +32,22 @@ export default async function NovoVeiculoPage(props: PageProps<"/cliente/veiculo
               <input name="km" type="number" min={0} className={classeInput} placeholder="68500" />
             </Campo>
           </div>
+          <Campo rotulo="Porte" ajuda="Usado para calcular serviços por tamanho (ex.: insulfilm).">
+            <select name="porte" className={classeInput} defaultValue="hatch">
+              {(Object.keys(PORTES) as Porte[]).map((p) => (
+                <option key={p} value={p}>{PORTES[p]}</option>
+              ))}
+            </select>
+          </Campo>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" name="documento" className="mt-1 h-4 w-4" />
+            <span>
+              Conferi ano e versão com o documento ou o chassi.
+              <span className="block text-xs text-zinc-500">
+                Evita erro de peça incompatível. Na versão final, uma foto do documento faz isso.
+              </span>
+            </span>
+          </label>
           <Botao className="w-full">Salvar veículo</Botao>
         </form>
       </Cartao>

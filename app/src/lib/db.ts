@@ -4,7 +4,7 @@
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import fs from "node:fs";
-import { criarTabelas, semearDados } from "./schema";
+import { VERSAO_SCHEMA, apagarTudo, criarTabelas, semearDados, versaoAtual } from "./schema";
 
 const CAMINHO = path.join(process.cwd(), "data", "app.db");
 
@@ -18,6 +18,10 @@ export function db(): DatabaseSync {
     fs.mkdirSync(path.dirname(CAMINHO), { recursive: true });
     const conexao = new DatabaseSync(CAMINHO);
     conexao.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
+    if (versaoAtual(conexao) !== VERSAO_SCHEMA) {
+      // Estrutura mudou: recria o banco do protótipo com os dados de exemplo.
+      apagarTudo(conexao);
+    }
     criarTabelas(conexao);
     semearDados(conexao);
     globalThis.__db = conexao;

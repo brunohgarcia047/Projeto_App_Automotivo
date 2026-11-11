@@ -13,6 +13,8 @@ export default async function ClienteLayout({ children }: LayoutProps<"/cliente"
         links={[
           { href: "/cliente", rotulo: "Início" },
           { href: "/cliente/prestadores", rotulo: "Buscar serviços" },
+          { href: "/cliente/chamadas", rotulo: "Lataria (leilão)" },
+          { href: "/cliente/outros", rotulo: "Outros" },
           { href: "/cliente/os", rotulo: "Meus pedidos" },
         ]}
       />

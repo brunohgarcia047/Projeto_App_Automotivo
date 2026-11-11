@@ -1,37 +1,12 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { registrarKmVeiculo, registrarVistoriaInicial } from "@/actions/cliente";
-import {
-  alertasDoVeiculo,
-  listarKm,
-  listarOSDoVeiculo,
-  listarVistorias,
-  obterVeiculo,
-} from "@/lib/repo";
+import { conferirDocumentoVeiculo, registrarKmVeiculo, registrarVistoriaInicial } from "@/actions/cliente";
+import { alertasDoVeiculo, listarKm, listarOSDoVeiculo, listarVistorias, obterVeiculo } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
 import { dataBr } from "@/lib/orcamento";
-import { ORIGEM_KM_LABEL } from "@/lib/tipos";
-import {
-  Aviso,
-  Botao,
-  Campo,
-  Cartao,
-  EtiquetaStatus,
-  Semaforo,
-  Subtitulo,
-  Titulo,
-  Vazio,
-  classeInput,
-} from "@/components/ui";
-
-const ITENS_CHECKLIST: [string, string][] = [
-  ["pintura_ok", "Pintura sem riscos ou amassados"],
-  ["pneus_ok", "Pneus em bom estado"],
-  ["vidros_ok", "Vidros e retrovisores inteiros"],
-  ["luzes_ok", "Faróis e lanternas funcionando"],
-  ["interior_ok", "Interior limpo e sem danos"],
-  ["sem_avarias", "Sem avarias aparentes"],
-];
+import { ORIGEM_KM_LABEL, PORTES, TIPO_VISTORIA_LABEL } from "@/lib/tipos";
+import { ChecklistVistoria } from "@/components/Vistorias";
+import { Aviso, Botao, Campo, Cartao, EtiquetaStatus, Semaforo, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[id]">) {
   const s = await exigirSessao("cliente");
@@ -49,10 +24,19 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
 
   return (
     <>
-      <Titulo sub={`${veiculo.placa} · ${veiculo.ano} · ${veiculo.km_atual.toLocaleString("pt-BR")} km`}>
+      <Titulo sub={`${veiculo.placa} · ${veiculo.ano} · ${PORTES[veiculo.porte]} · ${veiculo.km_atual.toLocaleString("pt-BR")} km`}>
         {veiculo.marca} {veiculo.modelo}
       </Titulo>
       {novo && <Aviso tipo="sucesso">Veículo cadastrado! Faça a vistoria inicial para começar o prontuário.</Aviso>}
+      {!veiculo.documento_conferido && (
+        <Aviso tipo="info">
+          Ano e versão ainda não foram conferidos com o documento. Isso evita peça incompatível e retificação na oficina.
+          <form action={conferirDocumentoVeiculo} className="mt-2">
+            <input type="hidden" name="veiculo_id" value={veiculo.id} />
+            <Botao variante="secundario">Conferi com o documento / chassi</Botao>
+          </form>
+        </Aviso>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -73,12 +57,15 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
                       href={`/cliente/prestadores?categoria=${a.servico.categoria}&servico=${a.servico.id}&veiculo=${veiculo.id}`}
                       className="text-blue-700 hover:underline"
                     >
-                      Agendar
+                      Comparar oficinas
                     </Link>
                   </li>
                 ))}
               </ul>
             )}
+            <p className="mt-2 text-xs text-zinc-400">
+              O semáforo é referência do manual do fabricante. A decisão técnica é da oficina.
+            </p>
           </Cartao>
 
           <Cartao>
@@ -90,7 +77,7 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
                 {ordens.map((o) => (
                   <li key={o.id} className="flex items-center justify-between py-2 text-sm">
                     <Link href={`/cliente/os/${o.id}`} className="text-blue-700 hover:underline">
-                      OS #{o.id} · {o.servico?.nome ?? "Diagnóstico"} · {o.prestador.nome}
+                      OS #{o.id} · {o.servico?.nome ?? o.descricao.slice(0, 40)} · {o.prestador.nome}
                     </Link>
                     <span className="flex items-center gap-2 text-xs text-zinc-500">
                       {dataBr(o.data_agendada)} <EtiquetaStatus status={o.status} />
@@ -98,6 +85,15 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
                   </li>
                 ))}
               </ul>
+            )}
+            {ordens.some((o) => o.itens.some((i) => i.garantia_meses > 0 && !i.retificacao)) && (
+              <div className="mt-3 text-xs text-zinc-600">
+                <span className="font-medium">Garantias registradas:</span>{" "}
+                {ordens
+                  .filter((o) => o.status === "concluida")
+                  .flatMap((o) => o.itens.filter((i) => i.garantia_meses > 0).map((i) => `${i.descricao} (${i.garantia_meses} meses)`))
+                  .join("; ") || "nenhuma concluída ainda"}
+              </div>
             )}
           </Cartao>
 
@@ -114,7 +110,10 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
                   return (
                     <li key={v.id} className="py-2">
                       <div className="flex justify-between">
-                        <span className="font-medium capitalize">Vistoria {v.tipo}{v.os_id ? ` (OS #${v.os_id})` : ""}</span>
+                        <span className="font-medium">
+                          {TIPO_VISTORIA_LABEL[v.tipo]}
+                          {v.os_id ? ` (OS #${v.os_id})` : ""}
+                        </span>
                         <span className="text-xs text-zinc-500">{dataBr(v.data)}</span>
                       </div>
                       <div className="text-xs text-zinc-600">
@@ -154,23 +153,9 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
           {!temVistoriaInicial && (
             <Cartao>
               <Subtitulo>Vistoria inicial (grátis)</Subtitulo>
-              <p className="mb-3 text-xs text-zinc-500">
-                Feita por você mesmo. Nesta versão é um checklist; depois entram fotos e vídeo.
-              </p>
               <form action={registrarVistoriaInicial} className="space-y-3">
                 <input type="hidden" name="veiculo_id" value={veiculo.id} />
-                {ITENS_CHECKLIST.map(([nome, rotulo]) => (
-                  <label key={nome} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" name={nome} defaultChecked className="h-4 w-4" />
-                    {rotulo}
-                  </label>
-                ))}
-                <Campo rotulo="Km no painel">
-                  <input name="km" type="number" min={0} defaultValue={veiculo.km_atual} className={classeInput} />
-                </Campo>
-                <Campo rotulo="Observações">
-                  <textarea name="observacoes" rows={2} className={classeInput} placeholder="Ex.: risco na porta direita" />
-                </Campo>
+                <ChecklistVistoria kmPadrao={veiculo.km_atual} />
                 <Botao className="w-full">Concluir vistoria</Botao>
               </form>
             </Cartao>

@@ -1,6 +1,6 @@
-// Tabela do orçamento com os três grupos da OS e o resumo financeiro.
+// Tabela do orçamento com os três grupos da OS, linhas de peça, retificação e o resumo financeiro.
 import { calcularOrcamento, moeda } from "@/lib/orcamento";
-import { GRUPO_LABEL, type GrupoItem, type ItemOrcamento } from "@/lib/tipos";
+import { GRUPO_LABEL, LINHAS_PECA, type GrupoItem, type ItemOrcamento } from "@/lib/tipos";
 import type { ReactNode } from "react";
 
 export function TabelaOrcamento({
@@ -8,58 +8,104 @@ export function TabelaOrcamento({
   valorHora,
   origem,
   acaoItem,
+  mostrarRetificacao = true,
 }: {
   itens: ItemOrcamento[];
   valorHora: number;
   origem: "app" | "qr";
   acaoItem?: (item: ItemOrcamento) => ReactNode;
+  mostrarRetificacao?: boolean;
 }) {
-  const r = calcularOrcamento(itens, valorHora, origem);
+  const aprovados = itens.filter((i) => !i.retificacao);
+  const emRetificacao = itens.filter((i) => i.retificacao === 1);
+  const rAprovado = calcularOrcamento(aprovados, valorHora, origem);
+  const rTotal = calcularOrcamento(itens, valorHora, origem);
   const grupos: GrupoItem[] = ["defeito", "recomendado", "opcional"];
+
+  const valorItem = (i: ItemOrcamento) =>
+    i.tipo === "mao_de_obra" ? i.horas * valorHora : i.quantidade * i.valor_unit;
+
+  const linhaItem = (i: ItemOrcamento) => (
+    <li key={i.id} className="flex items-start justify-between gap-3 px-3 py-2 text-sm">
+      <div>
+        <div>
+          {i.descricao}
+          {i.tipo === "peca" && <span className="text-zinc-500"> × {i.quantidade}</span>}
+          {i.tipo === "mao_de_obra" && <span className="text-zinc-500"> · {i.horas} h</span>}
+          {(i.explicacao_padrao || i.explicacao_mecanico || (i.seguranca && i.linha === "economica")) && (
+            <span className="text-blue-600"> *</span>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-x-3 text-xs text-zinc-500">
+          {i.linha && <span>{LINHAS_PECA[i.linha].nome}</span>}
+          {i.garantia_meses > 0 && <span>garantia {i.garantia_meses} meses</span>}
+          {i.encomendada === 1 && <span className="text-emerald-700">encomendada na autopeça</span>}
+        </div>
+        {i.seguranca === 1 && i.linha === "economica" && (
+          <div className="text-xs text-amber-700">
+            * Item de segurança com linha econômica: a oficina recomenda avaliar primeira linha ou original.
+          </div>
+        )}
+        {i.explicacao_padrao && <div className="text-xs text-zinc-500">* {i.explicacao_padrao}</div>}
+        {i.explicacao_mecanico && <div className="text-xs text-zinc-700">Mecânico: {i.explicacao_mecanico}</div>}
+        {i.retificacao === 1 && (
+          <div className="mt-1 rounded bg-amber-50 px-2 py-1 text-xs text-amber-800">
+            Retificação: {i.justificativa} · Prova: {i.prova}
+          </div>
+        )}
+      </div>
+      <div className="flex items-center gap-2 whitespace-nowrap">
+        <span>{moeda(valorItem(i))}</span>
+        {acaoItem?.(i)}
+      </div>
+    </li>
+  );
+
   return (
     <div className="space-y-4">
       {grupos.map((g) => {
-        const doGrupo = itens.filter((i) => i.grupo === g);
+        const doGrupo = aprovados.filter((i) => i.grupo === g);
         if (doGrupo.length === 0) return null;
         return (
           <div key={g}>
             <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500">{GRUPO_LABEL[g]}</div>
-            <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200">
-              {doGrupo.map((i) => (
-                <li key={i.id} className="flex items-start justify-between gap-3 px-3 py-2 text-sm">
-                  <div>
-                    <div>
-                      {i.descricao}
-                      {i.tipo === "peca" && <span className="text-zinc-500"> × {i.quantidade}</span>}
-                      {i.tipo === "mao_de_obra" && <span className="text-zinc-500"> · {i.horas} h</span>}
-                      {(i.explicacao_padrao || i.explicacao_mecanico) && <span className="text-blue-600"> *</span>}
-                    </div>
-                    {i.explicacao_padrao && <div className="text-xs text-zinc-500">* {i.explicacao_padrao}</div>}
-                    {i.explicacao_mecanico && (
-                      <div className="text-xs text-zinc-700">Mecânico: {i.explicacao_mecanico}</div>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 whitespace-nowrap">
-                    <span>{i.tipo === "peca" ? moeda(i.quantidade * i.valor_unit) : moeda(i.horas * valorHora)}</span>
-                    {acaoItem?.(i)}
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200">{doGrupo.map(linhaItem)}</ul>
           </div>
         );
       })}
 
-      <div className="rounded-lg bg-zinc-50 p-3 text-sm">
-        <Linha rotulo="Peças">{moeda(r.pecas)}</Linha>
-        <Linha rotulo="Margem da oficina sobre peças (30%)">{moeda(r.margemPecas)}</Linha>
-        <Linha rotulo={`Mão de obra (${r.horas} h × ${moeda(valorHora)})`}>{moeda(r.maoDeObra)}</Linha>
-        <Linha rotulo="Subtotal">{moeda(r.subtotal)}</Linha>
-        <Linha rotulo={`Taxa do app (${Math.round(r.taxaPercentual * 100)}%)`}>{moeda(r.taxaApp)}</Linha>
-        <div className="mt-1 flex justify-between border-t border-zinc-200 pt-2 text-base font-semibold">
-          <span>Total</span>
-          <span>{moeda(r.total)}</span>
+      {mostrarRetificacao && emRetificacao.length > 0 && (
+        <div>
+          <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-amber-700">
+            Retificação aguardando aprovação do cliente
+          </div>
+          <ul className="divide-y divide-amber-100 rounded-lg border border-amber-300 bg-amber-50/40">
+            {emRetificacao.map(linhaItem)}
+          </ul>
         </div>
+      )}
+
+      <div className="rounded-lg bg-zinc-50 p-3 text-sm">
+        <Linha rotulo="Peças (autopeça parceira)">{moeda(rTotal.pecas)}</Linha>
+        <Linha rotulo="Margem da oficina sobre peças (30%)">{moeda(rTotal.margemPecas)}</Linha>
+        <Linha rotulo={`Mão de obra (${rTotal.horas} h × ${moeda(valorHora)})`}>{moeda(rTotal.maoDeObra)}</Linha>
+        {rTotal.valoresFechados > 0 && <Linha rotulo="Valores fechados">{moeda(rTotal.valoresFechados)}</Linha>}
+        <Linha rotulo="Subtotal">{moeda(rTotal.subtotal)}</Linha>
+        <Linha rotulo={`Taxa do app (${Math.round(rTotal.taxaPercentual * 100)}%)`}>{moeda(rTotal.taxaApp)}</Linha>
+        <div className="mt-1 flex justify-between border-t border-zinc-200 pt-2 text-base font-semibold">
+          <span>Total {emRetificacao.length > 0 ? "com a retificação" : ""}</span>
+          <span>{moeda(rTotal.total)}</span>
+        </div>
+        {emRetificacao.length > 0 && (
+          <div className="flex justify-between text-xs text-zinc-600">
+            <span>Total já aprovado: {moeda(rAprovado.total)}</span>
+            <span>Diferença: {moeda(rTotal.total - rAprovado.total)}</span>
+          </div>
+        )}
+        <p className="mt-2 text-xs text-zinc-500">
+          Valores são estimativa calculada pelo app. A escolha técnica da peça, o diagnóstico e a garantia são
+          responsabilidade da oficina perante o cliente.
+        </p>
       </div>
     </div>
   );

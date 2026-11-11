@@ -12,7 +12,7 @@ export default async function RankingAdminPage() {
   return (
     <>
       <Titulo
-        sub={`Pesos atuais: avaliação ${PESOS_RANKING.avaliacao}, proximidade ${PESOS_RANKING.proximidade}, tempo de resposta ${PESOS_RANKING.tempoResposta}, aceitação ${PESOS_RANKING.aceitacao}, preço ${PESOS_RANKING.preco}. O prestador nunca vê esta fórmula. Distâncias calculadas a partir de ${referencia.nome}.`}
+        sub={`Pesos atuais: avaliação ${PESOS_RANKING.avaliacao}, proximidade ${PESOS_RANKING.proximidade}, tempo de resposta ${PESOS_RANKING.tempoResposta}, aceitação ${PESOS_RANKING.aceitacao}, preço ${PESOS_RANKING.preco}; cada entrega atrasada desconta ${PESOS_RANKING.penalidadeAtraso}. O prestador nunca vê esta fórmula; punição por algoritmo exige revisão humana. Distâncias a partir de ${referencia.nome}.`}
       >
         Ranking dos prestadores
       </Titulo>
@@ -27,6 +27,7 @@ export default async function RankingAdminPage() {
               <th className="py-1">Distância</th>
               <th className="py-1">Resposta</th>
               <th className="py-1">Aceitação</th>
+              <th className="py-1">Atrasos</th>
               <th className="py-1">Valor/h</th>
               <th className="py-1 text-right">Pontos</th>
             </tr>
@@ -44,6 +45,7 @@ export default async function RankingAdminPage() {
                 <td className="py-2">{p.distancia} km</td>
                 <td className="py-2">{p.tempo_resposta_min} min</td>
                 <td className="py-2">{p.stats.taxaAceitacao === null ? "-" : `${Math.round(p.stats.taxaAceitacao * 100)}%`}</td>
+                <td className="py-2">{p.stats.atrasados}</td>
                 <td className="py-2">{p.valor_hora ? moeda(p.valor_hora) : "-"}</td>
                 <td className="py-2 text-right font-semibold">{p.pontuacao}</td>
               </tr>

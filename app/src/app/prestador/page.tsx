@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { estatisticasPrestador, listarOSDoPrestador, obterPrestador, type OSCompleta } from "@/lib/repo";
+import { estatisticasPrestador, listarChamadasAbertas, listarOSDoPrestador, obterPrestador, type OSCompleta } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
 import { dataBr } from "@/lib/orcamento";
-import { CATEGORIAS } from "@/lib/tipos";
+import { CATEGORIAS, TIPO_OS_LABEL } from "@/lib/tipos";
 import { Cartao, Estrelas, Etiqueta, EtiquetaStatus, Subtitulo, Titulo, Vazio } from "@/components/ui";
 
 function ListaOS({ ordens, vazio }: { ordens: OSCompleta[]; vazio: string }) {
@@ -17,13 +17,13 @@ function ListaOS({ ordens, vazio }: { ordens: OSCompleta[]; vazio: string }) {
         >
           <div>
             <span className="font-medium">OS #{o.id}</span>{" "}
-            <span className="text-sm text-zinc-600">{o.servico?.nome ?? "Diagnóstico"} · {o.cliente.nome}</span>
+            <span className="text-sm text-zinc-600">{o.servico?.nome ?? o.descricao.slice(0, 40)} · {o.cliente.nome}</span>
             <div className="text-xs text-zinc-500">
               {o.veiculo.marca} {o.veiculo.modelo} ({o.veiculo.placa}) · {dataBr(o.data_agendada)}
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Etiqueta>{o.tipo}</Etiqueta>
+            <Etiqueta>{TIPO_OS_LABEL[o.tipo]}</Etiqueta>
             <EtiquetaStatus status={o.status} />
           </div>
         </Link>
@@ -39,15 +39,16 @@ export default async function PrestadorHome() {
   const ordens = listarOSDoPrestador(p.id);
   const pendentes = ordens.filter((o) => o.status === "solicitada");
   const ativas = ordens.filter((o) =>
-    ["confirmada", "orcamento_enviado", "orcamento_aprovado", "orcamento_recusado", "em_andamento"].includes(o.status)
+    ["confirmada", "orcamento_enviado", "orcamento_aprovado", "orcamento_recusado", "em_andamento", "retificacao_pendente"].includes(o.status)
   );
   const encerradas = ordens.filter((o) => ["concluida", "recusada", "cancelada"].includes(o.status));
+  const chamadas = p.categoria === "lataria" ? listarChamadasAbertas() : [];
 
   return (
     <>
       <Titulo sub={`${CATEGORIAS[p.categoria]} · ${p.cidade}`}>{p.nome}</Titulo>
 
-      <div className="mb-8 grid gap-4 sm:grid-cols-4">
+      <div className="mb-8 grid gap-4 sm:grid-cols-5">
         <Cartao>
           <div className="text-xs text-zinc-500">Avaliação</div>
           <Estrelas nota={stats.mediaAvaliacao} />
@@ -66,10 +67,24 @@ export default async function PrestadorHome() {
             {stats.taxaAceitacao === null ? "-" : `${Math.round(stats.taxaAceitacao * 100)}%`}
           </div>
         </Cartao>
+        <Cartao>
+          <div className="text-xs text-zinc-500">Entregas atrasadas</div>
+          <div className={`text-2xl font-semibold ${stats.atrasados ? "text-amber-700" : ""}`}>{stats.atrasados}</div>
+        </Cartao>
       </div>
       <p className="mb-6 text-xs text-zinc-500">
-        Dica: confirmar pedidos rápido e recusar só com motivo legítimo melhora sua posição na lista.
+        Dica: confirmar rápido, recusar só com motivo legítimo e entregar no prazo que você mesmo informou melhoram sua
+        posição na lista.
       </p>
+
+      {p.categoria === "lataria" && chamadas.length > 0 && (
+        <section className="mb-8 rounded-lg border border-amber-300 bg-amber-50 p-4">
+          <div className="flex items-center justify-between">
+            <span className="font-medium text-amber-900">{chamadas.length} chamada(s) de médio reparo aguardando proposta</span>
+            <Link href="/prestador/chamadas" className="text-sm text-blue-700 underline">Ver chamadas</Link>
+          </div>
+        </section>
+      )}
 
       <section className="mb-8">
         <Subtitulo>Novos pedidos (confirme em minutos)</Subtitulo>

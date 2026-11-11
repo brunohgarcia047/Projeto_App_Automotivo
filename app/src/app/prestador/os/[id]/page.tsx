@@ -1,30 +1,33 @@
 import { notFound, redirect } from "next/navigation";
 import {
+  abrirRetificacao,
   adicionarMaoDeObraOrcamento,
   adicionarPecaOrcamento,
   concluirServico,
   confirmarOS,
   enviarOrcamento,
-  iniciarServico,
   recusarOS,
+  registrarEntrada,
   registrarVistoriaEntrada,
   removerItemOrcamento,
 } from "@/actions/prestador";
-import { listarPecas, listarVistorias, obterOS } from "@/lib/repo";
+import { listarPecas, obterOS } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
-import { dataBr, moeda } from "@/lib/orcamento";
-import { GRUPO_LABEL, MOTIVO_RECUSA_LABEL, type GrupoItem, type MotivoRecusa } from "@/lib/tipos";
+import { CONFIG_ORCAMENTO, dataBr, dataHoraBr, moeda } from "@/lib/orcamento";
+import {
+  GRUPO_LABEL,
+  LINHAS_PECA,
+  MOTIVO_RECUSA_LABEL,
+  PAGAMENTO_LABEL,
+  TIPO_OS_LABEL,
+  TIPO_RETIFICACAO_LABEL,
+  type GrupoItem,
+  type MotivoRecusa,
+  type TipoRetificacao,
+} from "@/lib/tipos";
 import { TabelaOrcamento } from "@/components/Orcamento";
+import { ChecklistVistoria, VistoriasLadoALado } from "@/components/Vistorias";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, EtiquetaStatus, Subtitulo, Titulo, classeInput } from "@/components/ui";
-
-const ITENS_CHECKLIST: [string, string][] = [
-  ["pintura_ok", "Pintura sem riscos novos"],
-  ["pneus_ok", "Pneus OK"],
-  ["vidros_ok", "Vidros OK"],
-  ["luzes_ok", "Luzes OK"],
-  ["interior_ok", "Interior OK"],
-  ["sem_avarias", "Sem avarias aparentes"],
-];
 
 export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[id]">) {
   const s = await exigirSessao("prestador");
@@ -34,25 +37,41 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
   if (!os) notFound();
   if (os.prestador_id !== s.id) redirect("/prestador");
   const pecas = listarPecas();
-  const vistorias = listarVistorias(os.veiculo_id).filter((v) => v.os_id === os.id);
-  const temEntrada = vistorias.some((v) => v.tipo === "entrada");
+  const temEntradaMecanico = os.vistorias.some((v) => v.tipo === "entrada_mecanico");
   const podeEditarOrcamento = ["confirmada", "orcamento_recusado"].includes(os.status);
+  const podeVistoriar = !temEntradaMecanico && ["confirmada", "orcamento_enviado", "orcamento_aprovado", "orcamento_recusado"].includes(os.status);
+
+  const SeletorPeca = () => (
+    <select name="peca_id" className={classeInput}>
+      {pecas.map((p) => (
+        <option key={p.id} value={p.id}>
+          {p.familia} · {p.marca} ({LINHAS_PECA[p.linha].nome}) - {moeda(p.preco)}
+        </option>
+      ))}
+    </select>
+  );
 
   return (
     <>
       <Titulo
         sub={
           <span className="flex flex-wrap items-center gap-2">
-            {os.cliente.nome} · {os.cliente.telefone} · {os.veiculo.marca} {os.veiculo.modelo} ({os.veiculo.placa}) ·{" "}
+            {os.cliente.nome} · {os.cliente.telefone} · {os.veiculo.marca} {os.veiculo.modelo} {os.veiculo.ano} ({os.veiculo.placa}) ·{" "}
             {os.veiculo.km_atual.toLocaleString("pt-BR")} km · {dataBr(os.data_agendada)}
-            <Etiqueta>{os.tipo}</Etiqueta>
+            <Etiqueta>{TIPO_OS_LABEL[os.tipo]}</Etiqueta>
             <EtiquetaStatus status={os.status} />
           </span>
         }
       >
-        OS #{os.id} · {os.servico?.nome ?? "Diagnóstico"}
+        OS #{os.id} · {os.servico?.nome ?? os.descricao.slice(0, 50)}
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
+      {!os.veiculo.documento_conferido && (
+        <Aviso tipo="info">
+          O cliente ainda não conferiu ano e versão com o documento. Confira o chassi na entrada para evitar peça
+          incompatível.
+        </Aviso>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -67,12 +86,15 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
             <Cartao>
               <Subtitulo>Responder ao pedido</Subtitulo>
               <p className="mb-3 text-sm text-zinc-600">
-                Confirme para bloquear a agenda. Se recusar, o motivo é obrigatório e aparece para o cliente.
+                {os.itens.length > 0
+                  ? "Confira as peças e o serviço calculados pelo app. Confirmar aceita o orçamento e bloqueia a agenda."
+                  : "Confirme para bloquear a agenda. O orçamento é montado depois do diagnóstico."}{" "}
+                Se recusar, o motivo é obrigatório e aparece para o cliente.
               </p>
               <div className="flex flex-wrap gap-3">
                 <form action={confirmarOS}>
                   <input type="hidden" name="os_id" value={os.id} />
-                  <Botao variante="sucesso">Confirmar pedido</Botao>
+                  <Botao variante="sucesso">{os.itens.length > 0 ? "Aceitar orçamento e agendar" : "Confirmar pedido"}</Botao>
                 </form>
                 <form action={recusarOS} className="flex gap-2">
                   <input type="hidden" name="os_id" value={os.id} />
@@ -123,40 +145,45 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
             </Cartao>
           )}
 
-          {vistorias.length > 0 && (
-            <Cartao>
-              <Subtitulo>Vistorias desta OS</Subtitulo>
-              <ul className="text-sm">
-                {vistorias.map((v) => (
-                  <li key={v.id} className="py-1">
-                    <span className="font-medium capitalize">{v.tipo}</span> · {dataBr(v.data)}
-                    {v.observacoes && <span className="text-zinc-600"> · {v.observacoes}</span>}
-                  </li>
-                ))}
-              </ul>
-            </Cartao>
-          )}
+          <Cartao>
+            <Subtitulo>Vistorias (lado a lado)</Subtitulo>
+            <VistoriasLadoALado vistorias={os.vistorias} />
+          </Cartao>
         </div>
 
         <div className="space-y-6">
-          {os.status === "confirmada" && !temEntrada && (
+          <Cartao>
+            <Subtitulo>Pagamento e prazo</Subtitulo>
+            <p className="text-sm font-medium">{PAGAMENTO_LABEL[os.pagamento]}</p>
+            {os.entrada_em && <p className="text-xs text-zinc-600">Entrada: {dataHoraBr(os.entrada_em)}</p>}
+            {os.prazo_entrega && <p className="text-xs text-zinc-600">Prazo prometido: {dataBr(os.prazo_entrega)} (tolerância {CONFIG_ORCAMENTO.toleranciaAtrasoDias} dias)</p>}
+            <p className="mt-1 text-xs text-zinc-500">Atraso pesa no ranking. Peças são pagas direto à autopeça.</p>
+          </Cartao>
+
+          {podeVistoriar && (
             <Cartao>
-              <Subtitulo>Vistoria de entrada</Subtitulo>
+              <Subtitulo>Vistoria de entrada (mecânico)</Subtitulo>
               <form action={registrarVistoriaEntrada} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
-                {ITENS_CHECKLIST.map(([nome, rotulo]) => (
-                  <label key={nome} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" name={nome} defaultChecked className="h-4 w-4" />
-                    {rotulo}
-                  </label>
-                ))}
-                <Campo rotulo="Km no painel">
-                  <input name="km" type="number" defaultValue={os.veiculo.km_atual} className={classeInput} />
-                </Campo>
-                <Campo rotulo="Observações">
-                  <textarea name="observacoes" rows={2} className={classeInput} />
-                </Campo>
+                <ChecklistVistoria kmPadrao={os.veiculo.km_atual} />
                 <Botao variante="secundario" className="w-full">Registrar vistoria</Botao>
+              </form>
+            </Cartao>
+          )}
+
+          {os.status === "orcamento_aprovado" && (
+            <Cartao>
+              <Subtitulo>Registrar entrada do veículo</Subtitulo>
+              <p className="mb-2 text-xs text-zinc-600">
+                Só agora o pagamento é retido no gateway e as peças são encomendadas automaticamente na autopeça.
+                {!temEntradaMecanico && " Faça a vistoria de entrada antes."}
+              </p>
+              <form action={registrarEntrada} className="space-y-2">
+                <input type="hidden" name="os_id" value={os.id} />
+                <Campo rotulo="Prazo de entrega (dias)" ajuda="Você define o prazo. Estourar prazo + tolerância pesa no ranking.">
+                  <input name="prazo_dias" type="number" min={1} defaultValue={os.servico ? Math.max(1, Math.ceil(os.servico.tempo_padrao_h / 8)) : 2} className={classeInput} />
+                </Campo>
+                <Botao className="w-full">Carro entrou: reter pagamento e encomendar peças</Botao>
               </form>
             </Cartao>
           )}
@@ -167,12 +194,8 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
                 <Subtitulo>Adicionar peça</Subtitulo>
                 <form action={adicionarPecaOrcamento} className="space-y-2">
                   <input type="hidden" name="os_id" value={os.id} />
-                  <Campo rotulo="Peça (catálogo da autopeça)">
-                    <select name="peca_id" className={classeInput}>
-                      {pecas.map((p) => (
-                        <option key={p.id} value={p.id}>{p.nome} - {moeda(p.preco)}</option>
-                      ))}
-                    </select>
+                  <Campo rotulo="Peça (catálogo da autopeça parceira, só com estoque)">
+                    <SeletorPeca />
                   </Campo>
                   <div className="grid grid-cols-2 gap-2">
                     <Campo rotulo="Qtd">
@@ -231,32 +254,79 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
             </Cartao>
           )}
 
-          {os.status === "orcamento_aprovado" && (
-            <Cartao>
-              <Subtitulo>Iniciar serviço</Subtitulo>
-              <p className="mb-3 text-sm text-zinc-600">O cliente aprovou. O cronômetro interno começa agora.</p>
-              <form action={iniciarServico}>
-                <input type="hidden" name="os_id" value={os.id} />
-                <Botao className="w-full">Iniciar serviço</Botao>
-              </form>
-            </Cartao>
+          {os.status === "em_andamento" && (
+            <>
+              <Cartao>
+                <Subtitulo>Retificar a OS (com prova)</Subtitulo>
+                <p className="mb-2 text-xs text-zinc-600">
+                  Correção simples (peça incompatível, ano/versão errados): sem cobrança de diagnóstico; o cliente aprova a
+                  diferença. Diagnóstico de verdade: entra o tempo padrão de {CONFIG_ORCAMENTO.horasDiagnostico} h.
+                </p>
+                <form action={abrirRetificacao} className="space-y-2">
+                  <input type="hidden" name="os_id" value={os.id} />
+                  <Campo rotulo="Tipo">
+                    <select name="tipo_retificacao" className={classeInput}>
+                      {(Object.keys(TIPO_RETIFICACAO_LABEL) as TipoRetificacao[]).map((t) => (
+                        <option key={t} value={t}>{TIPO_RETIFICACAO_LABEL[t]}</option>
+                      ))}
+                    </select>
+                  </Campo>
+                  <Campo rotulo="Peça a acrescentar (opcional)">
+                    <select name="peca_id" className={classeInput} defaultValue="">
+                      <option value="">Nenhuma</option>
+                      {pecas.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.familia} · {p.marca} ({LINHAS_PECA[p.linha].nome}) - {moeda(p.preco)}
+                        </option>
+                      ))}
+                    </select>
+                  </Campo>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Campo rotulo="Qtd">
+                      <input name="quantidade" type="number" min={1} defaultValue={1} className={classeInput} />
+                    </Campo>
+                    <Campo rotulo="Horas extras">
+                      <input name="horas" type="number" step="0.5" min={0} defaultValue={0} className={classeInput} />
+                    </Campo>
+                  </div>
+                  <Campo rotulo="Descrição da mão de obra extra (se houver)">
+                    <input name="descricao" className={classeInput} />
+                  </Campo>
+                  <Campo rotulo="Justificativa">
+                    <input name="justificativa" required className={classeInput} placeholder="Ex.: peça do catálogo não serve na versão 2018" />
+                  </Campo>
+                  <Campo rotulo="Prova" ajuda="Foto da peça, do chassi ou do documento; nesta versão descreva.">
+                    <input name="prova" required className={classeInput} placeholder="Ex.: foto do chassi anexada" />
+                  </Campo>
+                  <Botao variante="secundario" className="w-full">Enviar retificação ao cliente</Botao>
+                </form>
+              </Cartao>
+
+              <Cartao>
+                <Subtitulo>Concluir serviço</Subtitulo>
+                <form action={concluirServico} className="space-y-2">
+                  <input type="hidden" name="os_id" value={os.id} />
+                  <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="foto_depois" defaultChecked className="h-4 w-4" />
+                    Foto antes/depois registrada
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="nota_fiscal" defaultChecked className="h-4 w-4" />
+                    Nota fiscal das peças anexada (marca e código conferem)
+                  </label>
+                  <Campo rotulo="Observações finais (vistoria de saída)">
+                    <textarea name="observacao" rows={3} className={classeInput} placeholder="Ex.: recomendado trocar discos em 10 mil km" />
+                  </Campo>
+                  <Botao variante="sucesso" className="w-full">Concluir e liberar pagamento</Botao>
+                </form>
+                <p className="mt-2 text-xs text-zinc-500">O cliente tem 24 h para contestar a vistoria de saída.</p>
+              </Cartao>
+            </>
           )}
 
-          {os.status === "em_andamento" && (
+          {os.status === "retificacao_pendente" && (
             <Cartao>
-              <Subtitulo>Concluir serviço</Subtitulo>
-              <form action={concluirServico} className="space-y-2">
-                <input type="hidden" name="os_id" value={os.id} />
-                <label className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" name="foto_depois" defaultChecked className="h-4 w-4" />
-                  Foto antes/depois registrada
-                </label>
-                <Campo rotulo="Observações finais (vistoria de saída)">
-                  <textarea name="observacao" rows={3} className={classeInput} placeholder="Ex.: recomendado trocar discos em 10 mil km" />
-                </Campo>
-                <Botao variante="sucesso" className="w-full">Concluir e liberar veículo</Botao>
-              </form>
-              <p className="mt-2 text-xs text-zinc-500">O cliente tem 24 h para contestar a vistoria de saída.</p>
+              <p className="text-sm text-zinc-600">Retificação enviada. Aguardando o cliente aprovar a diferença.</p>
             </Cartao>
           )}
 

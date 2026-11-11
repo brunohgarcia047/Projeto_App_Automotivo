@@ -1,4 +1,4 @@
-// Ranking dos prestadores (seção de ranking da spec).
+// Ranking dos prestadores (seção de ranking da spec + seção 26: atraso pesa no ranking).
 // Pesos são configuração; o prestador nunca vê a fórmula.
 export const PESOS_RANKING = {
   avaliacao: 50, // peso maior
@@ -6,6 +6,7 @@ export const PESOS_RANKING = {
   tempoResposta: 15,
   aceitacao: 10,
   preco: 5, // peso menor
+  penalidadeAtraso: 5, // pontos descontados por OS concluída fora do prazo (até 20)
 };
 
 export const RAIO_PROXIMIDADE_KM = 30;
@@ -18,6 +19,7 @@ export interface EntradaRanking {
   valorHora: number;
   valorHoraMedioCategoria: number;
   novo: boolean;
+  atrasos: number;
 }
 
 export function pontuacaoRanking(e: EntradaRanking): number {
@@ -29,5 +31,6 @@ export function pontuacaoRanking(e: EntradaRanking): number {
   const pAceit = (e.taxaAceitacao ?? 0.8) * PESOS_RANKING.aceitacao;
   const razao = e.valorHoraMedioCategoria > 0 ? e.valorHora / e.valorHoraMedioCategoria : 1;
   const pPreco = Math.max(0, Math.min(1, 1.5 - razao)) * PESOS_RANKING.preco;
-  return Math.round((pAval + pProx + pResp + pAceit + pPreco) * 10) / 10;
+  const pAtraso = Math.min(20, e.atrasos * PESOS_RANKING.penalidadeAtraso);
+  return Math.round(Math.max(0, pAval + pProx + pResp + pAceit + pPreco - pAtraso) * 10) / 10;
 }
