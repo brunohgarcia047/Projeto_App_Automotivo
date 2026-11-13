@@ -117,7 +117,7 @@ export function alternarFavorito(clienteId: number, prestadorId: number): boolea
 
 // ---------- Veículos ----------
 export function listarVeiculosDoCliente(clienteId: number): Veiculo[] {
-  return db().prepare("SELECT * FROM veiculos WHERE cliente_id = ? ORDER BY id").all(clienteId) as unknown as Veiculo[];
+  return db().prepare("SELECT * FROM veiculos WHERE cliente_id = ? AND encerrado = 0 ORDER BY id").all(clienteId) as unknown as Veiculo[];
 }
 
 export function obterVeiculo(id: number): Veiculo | undefined {
@@ -152,6 +152,12 @@ export function registrarKm(veiculoId: number, km: number, origem: RegistroKm["o
   const t = agora();
   db().prepare("INSERT INTO registros_km (veiculo_id, km, origem, data) VALUES (?,?,?,?)").run(veiculoId, km, origem, t);
   db().prepare("UPDATE veiculos SET km_atual = MAX(km_atual, ?) WHERE id = ?").run(km, veiculoId);
+  // Veículo alugado de frotista: o km também alimenta a frota (módulo de frotas).
+  const vf = db().prepare("SELECT veiculo_frota_id AS f FROM veiculos WHERE id = ?").get(veiculoId) as { f: number | null } | undefined;
+  if (vf?.f) {
+    db().prepare("INSERT INTO km_frota (veiculo_id, km, origem, data) VALUES (?,?,?,?)").run(vf.f, km, origem === "cliente_foto" ? "foto" : origem === "cliente_digitado" ? "digitado" : "vistoria", t);
+    db().prepare("UPDATE veiculos_frota SET km_atual = MAX(km_atual, ?) WHERE id = ?").run(km, vf.f);
+  }
 }
 
 export function listarKm(veiculoId: number): RegistroKm[] {
@@ -196,10 +202,10 @@ export function listarPrestadores(categorias?: Categoria[]): Prestador[] {
   if (categorias && categorias.length) {
     const marcadores = categorias.map(() => "?").join(",");
     return db()
-      .prepare(`SELECT * FROM prestadores WHERE categoria IN (${marcadores}) ORDER BY nome`)
+      .prepare(`SELECT * FROM prestadores WHERE frotista_id IS NULL AND categoria IN (${marcadores}) ORDER BY nome`)
       .all(...categorias) as unknown as Prestador[];
   }
-  return db().prepare("SELECT * FROM prestadores ORDER BY nome").all() as unknown as Prestador[];
+  return db().prepare("SELECT * FROM prestadores WHERE frotista_id IS NULL ORDER BY nome").all() as unknown as Prestador[];
 }
 
 export function obterPrestador(id: number): Prestador | undefined {
@@ -297,6 +303,7 @@ export interface PrestadorRanqueado extends Prestador {
   relacionado: boolean;
   topoPatrocinado: boolean;
   favorito: boolean;
+  propria: boolean; // oficina própria do frotista do cliente: selo e primeiro lugar
 }
 
 export type OrdenacaoLista = "ranking" | "proximidade" | "avaliacao" | "preco";
@@ -305,11 +312,17 @@ export function listarPrestadoresRanqueados(
   cliente: Cliente,
   categoria: Categoria | undefined,
   ordenacao: OrdenacaoLista,
-  opcoes: { servicoId?: number; linha?: LinhaPeca; apenasIds?: number[] } = {}
+  opcoes: { servicoId?: number; linha?: LinhaPeca; apenasIds?: number[]; frotistasIds?: number[] } = {}
 ): PrestadorRanqueado[] {
   const categorias = categoria ? [categoria, ...(CATEGORIAS_RELACIONADAS[categoria] ?? [])] : undefined;
   let base = listarPrestadores(categorias).filter((p) => !["autopeca", "posto", "vistoria", "despachante"].includes(p.categoria));
   if (opcoes.apenasIds) base = base.filter((p) => opcoes.apenasIds!.includes(p.id));
+  // Usuários de um frotista veem a oficina própria dele, com selo e em primeiro lugar.
+  if (opcoes.frotistasIds?.length) {
+    const m = opcoes.frotistasIds.map(() => "?").join(",");
+    const proprias = (db().prepare(`SELECT * FROM prestadores WHERE frotista_id IN (${m}) AND categoria = 'oficina'`).all(...opcoes.frotistasIds) as unknown as Prestador[]).filter((p) => !categorias || categorias.includes(p.categoria));
+    base = [...proprias, ...base];
+  }
   const mediasPorCategoria = new Map<string, number>();
   for (const p of base) {
     const lista = base.filter((x) => x.categoria === p.categoria && x.valor_hora > 0);
@@ -352,6 +365,7 @@ export function listarPrestadoresRanqueados(
       relacionado: categoria !== undefined && p.categoria !== categoria,
       topoPatrocinado: (p.patrocinado === 1 || topos.has(p.id)) && (stats.mediaAvaliacao === null || stats.mediaAvaliacao >= 4),
       favorito: favoritos.has(p.id),
+      propria: p.frotista_id !== null,
     };
   });
 
@@ -368,9 +382,10 @@ export function listarPrestadoresRanqueados(
         return b.pontuacao - a.pontuacao;
     }
   };
-  const topo = ranqueados.filter((p) => p.topoPatrocinado).sort(comparar);
-  const resto = ranqueados.filter((p) => !p.topoPatrocinado).sort(comparar);
-  return [...topo, ...resto];
+  const proprias = ranqueados.filter((p) => p.propria).sort(comparar);
+  const topo = ranqueados.filter((p) => !p.propria && p.topoPatrocinado).sort(comparar);
+  const resto = ranqueados.filter((p) => !p.propria && !p.topoPatrocinado).sort(comparar);
+  return [...proprias, ...topo, ...resto];
 }
 
 // ---------- Busca com "IA" (seção 4): texto livre -> serviços -> oficinas com orçamento ----------

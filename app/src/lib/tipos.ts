@@ -1,6 +1,6 @@
 // Tipos centrais do domínio. Mantidos simples para o protótipo.
 
-export type Perfil = "cliente" | "prestador" | "admin";
+export type Perfil = "cliente" | "prestador" | "admin" | "frota" | "policial" | "proprietario";
 
 export type Categoria =
   | "oficina"
@@ -269,6 +269,8 @@ export interface Veiculo {
   km_atual: number;
   documento_conferido: number;
   certificado: number;
+  veiculo_frota_id: number | null;
+  encerrado: number;
   criado_em: string;
 }
 
@@ -306,6 +308,7 @@ export interface Prestador {
   especialidades: string; // JSON array de strings
   tempo_resposta_min: number;
   agenda_aberta: number;
+  frotista_id: number | null;
   criado_em: string;
 }
 

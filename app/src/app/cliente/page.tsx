@@ -90,7 +90,7 @@ export default async function ClienteHome() {
             <Subtitulo>Meus veículos</Subtitulo>
             {veiculos.length === 0 ? (
               <Vazio>
-                Você ainda não cadastrou nenhum veículo. <Link href="/cliente/veiculos/novo" className="text-primaria underline">Cadastrar</Link>
+                Você ainda não cadastrou nenhum veículo. <Link href="/cliente/veiculos/adicionar" className="text-primaria underline">Cadastrar</Link>
               </Vazio>
             ) : (
               <div className="grid gap-4 md:grid-cols-2">

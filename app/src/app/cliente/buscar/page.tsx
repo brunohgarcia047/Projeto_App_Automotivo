@@ -9,6 +9,7 @@ import {
   obterServico,
   type OrdenacaoLista,
 } from "@/lib/repo";
+import { contratoAtivoDoCliente } from "@/lib/frota-locacao";
 import { exigirSessao } from "@/lib/sessao";
 import { moeda } from "@/lib/orcamento";
 import { CATEGORIAS, LINHAS_PECA, LINHA_PADRAO, type Categoria, type LinhaPeca } from "@/lib/tipos";
@@ -39,7 +40,8 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
   const servico = servicoId ? obterServico(servicoId) : sugestoes.length === 1 ? sugestoes[0] : undefined;
   const categoriaEfetiva = servico?.categoria ?? categoria;
   const servicosDaCategoria = categoriaEfetiva ? listarServicos(categoriaEfetiva).filter((x) => x.nivel !== null) : [];
-  const lista = categoriaEfetiva || servico ? listarPrestadoresRanqueados(cliente, categoriaEfetiva, ordenacao, { servicoId: servico?.id, linha }) : [];
+  const contratoAtivo = contratoAtivoDoCliente(s.id);
+  const lista = categoriaEfetiva || servico ? listarPrestadoresRanqueados(cliente, categoriaEfetiva, ordenacao, { servicoId: servico?.id, linha, frotistasIds: contratoAtivo ? [contratoAtivo.frotista_id] : [] }) : [];
 
   const linkCom = (mudancas: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
@@ -169,6 +171,7 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
                   <div className="text-sm text-texto-suave">{CATEGORIAS[p.categoria]} · {p.cidade}</div>
                 </div>
                 <div className="flex flex-col items-end gap-1">
+                  {p.propria && <Etiqueta cor="primaria">Oficina própria</Etiqueta>}
                   {p.topoPatrocinado && <Etiqueta cor="amber">Patrocinado</Etiqueta>}
                   {p.stats.selos.map((sl) => <Etiqueta key={sl} cor="green">{sl}</Etiqueta>)}
                   {p.relacionado && <Etiqueta cor="purple">Também faz</Etiqueta>}

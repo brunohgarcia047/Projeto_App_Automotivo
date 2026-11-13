@@ -89,3 +89,54 @@ export async function restaurarAparencia() {
   revalidatePath("/", "layout");
   redirect("/admin/aparencia?salvo=1");
 }
+
+// ---------- Módulo de Frotas (admin do app) ----------
+import { alternarFrotistaAtivo, atualizarConfigFrotista, criarFrotista, criarUsuarioFrota, obterFrotista, salvarModulosExtra } from "@/lib/frota";
+import { MODULOS, MODULOS_PADRAO, type TipoFrotista } from "@/lib/frota-tipos";
+
+export async function criarFrotistaAction(formData: FormData) {
+  await exigirSessao("admin");
+  const nome = String(formData.get("nome") ?? "").trim();
+  const tipo = String(formData.get("tipo")) as TipoFrotista;
+  if (!nome || !(tipo in MODULOS_PADRAO)) redirect("/admin/frotistas?erro=Informe+nome+e+tipo");
+  const id = criarFrotista({
+    nome,
+    tipo,
+    documento: String(formData.get("documento") ?? "").trim(),
+    cidade: String(formData.get("cidade") ?? "").trim(),
+    plano: String(formData.get("plano") ?? "mensalidade"),
+    mensalidade: Number(formData.get("mensalidade")) || 0,
+    condicao: String(formData.get("condicao") ?? "").trim(),
+  });
+  criarUsuarioFrota({ frotista_id: id, nome: `Administrador de ${nome}`, cpf: "", papel: "admin" });
+  revalidatePath("/admin/frotistas");
+  redirect("/admin/frotistas?criado=1");
+}
+
+// O tipo liga os módulos padrão; aqui o admin liga ou desliga módulos extras de um frotista específico.
+export async function salvarModulosFrotista(formData: FormData) {
+  await exigirSessao("admin");
+  const id = Number(formData.get("frotista_id"));
+  const f = obterFrotista(id);
+  if (!f) redirect("/admin/frotistas");
+  const extra: Record<string, boolean> = {};
+  for (const m of Object.keys(MODULOS)) {
+    const ligado = formData.get(`modulo_${m}`) === "on";
+    if (ligado !== MODULOS_PADRAO[f.tipo].includes(m)) extra[m] = ligado;
+  }
+  salvarModulosExtra(id, extra);
+  atualizarConfigFrotista(id, {
+    plano: String(formData.get("plano") ?? f.plano),
+    mensalidade: Number(formData.get("mensalidade")) || 0,
+    condicao: String(formData.get("condicao") ?? ""),
+  });
+  revalidatePath("/admin/frotistas");
+  redirect("/admin/frotistas?salvo=1");
+}
+
+export async function alternarFrotistaAtivoAction(formData: FormData) {
+  await exigirSessao("admin");
+  alternarFrotistaAtivo(Number(formData.get("frotista_id")));
+  revalidatePath("/admin/frotistas");
+  redirect("/admin/frotistas");
+}

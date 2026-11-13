@@ -3,8 +3,10 @@
 // com os dados de exemplo (é um protótipo; nada aqui é dado real).
 import type { DatabaseSync } from "node:sqlite";
 import { CONFIG_PADRAO } from "./config";
+import { TABELAS_FROTA } from "./schema-frota";
+import { semearFrota } from "./seed-frota";
 
-export const VERSAO_SCHEMA = 3;
+export const VERSAO_SCHEMA = 4;
 
 export function versaoAtual(db: DatabaseSync): number {
   db.exec("CREATE TABLE IF NOT EXISTS meta (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)");
@@ -52,6 +54,8 @@ export function criarTabelas(db: DatabaseSync) {
     km_atual INTEGER NOT NULL DEFAULT 0,
     documento_conferido INTEGER NOT NULL DEFAULT 0,
     certificado INTEGER NOT NULL DEFAULT 0,
+    veiculo_frota_id INTEGER,
+    encerrado INTEGER NOT NULL DEFAULT 0,
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS registros_km (
@@ -86,6 +90,7 @@ export function criarTabelas(db: DatabaseSync) {
     especialidades TEXT NOT NULL DEFAULT '[]',
     tempo_resposta_min INTEGER NOT NULL DEFAULT 30,
     agenda_aberta INTEGER NOT NULL DEFAULT 1,
+    frotista_id INTEGER,
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS servicos (
@@ -287,6 +292,8 @@ export function criarTabelas(db: DatabaseSync) {
     quantidade REAL NOT NULL DEFAULT 1,
     status TEXT NOT NULL DEFAULT 'pedido',
     os_id INTEGER,
+    veiculo_frota_id INTEGER,
+    tarefa_id INTEGER,
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS campanhas (
@@ -358,6 +365,7 @@ export function criarTabelas(db: DatabaseSync) {
     data TEXT NOT NULL
   );
   `);
+  db.exec(TABELAS_FROTA);
   db.prepare("INSERT OR REPLACE INTO meta (chave, valor) VALUES ('versao', ?)").run(String(VERSAO_SCHEMA));
   const insCfg = db.prepare("INSERT OR IGNORE INTO config (chave, valor) VALUES (?, ?)");
   for (const [k, v] of Object.entries(CONFIG_PADRAO)) insCfg.run(k, v);
@@ -632,4 +640,6 @@ export function semearDados(db: DatabaseSync) {
   const insMsg = db.prepare("INSERT INTO mensagens (anuncio_id, de_cliente_id, texto, proposta_valor, data) VALUES (?,?,?,?,?)");
   insMsg.run(1, 2, "Oi Ana, aceita R$ 112 mil?", 112000, ontem);
   insMsg.run(1, 1, "Oi Carlos, o mínimo é 116 mil. O carro tem cautelar aprovada.", 0, agora);
+
+  semearFrota(db);
 }

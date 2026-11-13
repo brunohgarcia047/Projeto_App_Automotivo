@@ -51,6 +51,28 @@ Na tela inicial você escolhe com qual perfil entrar. Não há senha nesta vers�
 9. **Insulfilm**: abra o **Som & Film Center** e use o calculador. Escolha a película 20% para ver o aviso legal.
 10. **Outros**: como **Som & Film Center**, proponha uma categoria regulada sem licença. Como **Admin**, em **Revisão de categorias**, tente aprovar (bloqueia) e peça mais dados. Complete como prestador e aprove como admin. Como Ana, veja em **Outros**.
 
+### Módulo de Frotas (locadora, Polícia Militar e empresa com frota)
+
+Na tela inicial há cartões novos: **Frotista**, **Policial**, **Proprietário de veículo**. Contas de exemplo:
+
+| Quem | Como entrar | O que ver |
+|---|---|---|
+| Luciana (admin da Car Locações) | Frotista > Car Locações · Luciana Prado | Painel, veículos, locação (clientes, contratos, pagamentos, limite de km, manutenção, devolução, entrada de veículo, proprietários, configurações), financeiro, usuários |
+| Beto (mecânico da Car Locações) | Frotista > Beto Mecânico | Só a fila de trabalho, a minha oficina e os veículos; sem financeiro |
+| Cap. Almeida (comando da PM) | Frotista > 1º BPM · Cap. Almeida | Painel do comando, quadro, policiais, busca por placa; só consulta |
+| Sd. Paulo (mecânico do batalhão) | Frotista > 1º BPM · Sd. Paulo | Quadro das viaturas, fila, vistorias diárias, manutenções futuras |
+| Sd. Marcos, Cb. Ana, Sgt. Ricardo (policiais) | Policial, senha **pm1234** | Retirar viatura (QR: VTR-0007 a VTR-0014), relatar, PANE, entregar |
+| Cb. Rodrigo (policial sem acesso) | Convite PM-CONV-004 em /ativar | Cria a senha e entra |
+| Rafael Dias (motorista alugado) | Cliente > Rafael Dias > Alugar | Pagamento semanal, km, vistoria mensal, problema, devolução |
+| Marina Costa (cliente novo) | Cliente > Marina Costa > Alugar | Pedido de aluguel pendente de aprovação |
+| João Pereira (proprietário) | Proprietário | Carros e extrato semanal |
+
+O administrador do app liga e desliga módulos de cada frotista em **Admin > Frotistas**.
+
+Roteiro rápido da locadora: (1) como Luciana aprove o pedido da Marina em *Clientes e liberações*; (2) crie o contrato dela em *Contratos* e anexe um PDF (nome terminando em .pdf); (3) como Marina digite a placa PLK2B22; (4) em *Pagamentos* confira um comprovante; (5) registre uma devolução com lavação e veja a tarefa na fila do Beto; (6) em *Entrada de veículo* cadastre um carro com um documento divergente e veja o bloqueio.
+
+Roteiro da PM: (1) entre como Cb. Ana e retire a viatura VTR-0011; (2) relate um problema e aperte PANE; (3) entre como Sd. Paulo e veja o PANE em vermelho no quadro; (4) envie um defeito para a licitação e abra o diagnóstico; (5) como Cap. Almeida veja o tempo parado e a previsão anual.
+
 ### Voltar ao estado inicial
 
 Os dados ficam no arquivo `app/data/app.db`. Para zerar tudo e voltar aos dados de exemplo:

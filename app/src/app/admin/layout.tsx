@@ -14,6 +14,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
           { href: "/admin/disputas", rotulo: "Disputas" },
           { href: "/admin/regras", rotulo: "Regras e taxas" },
           { href: "/admin/aparencia", rotulo: "Aparência" },
+          { href: "/admin/frotistas", rotulo: "Frotistas" },
           { href: "/admin/ranking", rotulo: "Ranking" },
           { href: "/admin/metricas", rotulo: "Métricas de qualidade" },
         ]}

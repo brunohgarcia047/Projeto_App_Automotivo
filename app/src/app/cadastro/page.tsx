@@ -1,25 +1,31 @@
 import Link from "next/link";
 import { cadastrarCliente } from "@/actions/sessao";
+import { obterConvite } from "@/lib/frota-locacao";
 import { Aviso, Botao, Campo, Cartao, Titulo, classeInput } from "@/components/ui";
 
 export default async function CadastroPage(props: PageProps<"/cadastro">) {
-  const { erro, indicacao } = await props.searchParams;
+  const { erro, indicacao, convite } = await props.searchParams;
+  const inv = typeof convite === "string" ? obterConvite(convite) : undefined;
   return (
     <main className="mx-auto w-full max-w-md px-4 py-10">
       <Titulo sub="Cadastro enxuto: só o essencial. Outros dados são pedidos quando forem necessários.">
         Criar conta de cliente
       </Titulo>
       {erro && <Aviso tipo="erro">{String(erro)}</Aviso>}
+      {inv && <Aviso tipo="sucesso">Convite da locadora: o carro já está liberado para {inv.nome}. Crie a conta para continuar.</Aviso>}
       <Cartao>
         <form action={cadastrarCliente} className="space-y-4">
           <Campo rotulo="Nome">
-            <input name="nome" required className={classeInput} placeholder="Seu nome" />
+            <input name="nome" required className={classeInput} placeholder="Seu nome" defaultValue={inv?.nome} />
           </Campo>
           <Campo rotulo="Telefone (WhatsApp)">
             <input name="telefone" required className={classeInput} placeholder="(48) 99999-0000" />
           </Campo>
           <Campo rotulo="CPF ou CNPJ" ajuda="CNPJ identifica garagem ou frota.">
-            <input name="documento" className={classeInput} placeholder="000.000.000-00" />
+            <input name="documento" className={classeInput} placeholder="000.000.000-00" defaultValue={inv?.cpf} />
+          </Campo>
+          <Campo rotulo="Convite da locadora (opcional)" ajuda="Link ou QR code que a locadora gerou para você.">
+            <input name="convite" className={classeInput} defaultValue={typeof convite === "string" ? convite : ""} placeholder="BALCAO-..." />
           </Campo>
           <Campo rotulo="E-mail (opcional)">
             <input name="email" type="email" className={classeInput} placeholder="voce@exemplo.com" />

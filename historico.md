@@ -285,3 +285,36 @@ A v9 reorganiza a especificação por assunto (visão geral, cliente, grátis x 
 Decisões técnicas: banco versão 3 (recriado sozinho); regras viram tabela `config` e os valores são lidos na hora; cores viram variáveis CSS no layout; layout raiz sempre dinâmico.
 
 Simplificações que continuam: fotos e vídeos são checkbox, pagamento e antecipação simulados, mapa, chat em tempo real, QR code real, IA real, financiamento, ponto e folha, upload de logo.
+
+---
+
+## 7. Sessão de 2026-11-13: versão 0.4 (Módulo de Frotas)
+
+Fonte: `atualizacao-modulo-frotas.md` (cópia na raiz do projeto). Implementado em três fases, cada uma testada antes da próxima.
+
+**Um único Módulo de Frotas genérico.** O tipo de empresa (locadora, órgão público, empresa com frota) liga os módulos padrão; o administrador do app (Admin > Frotistas) liga ou desliga módulos extras para cada frotista. Plano: mensalidade de uso; Car Locações em teste gratuito; PM gratuita em troca de marketing; personalização fora do padrão é taxa de implantação à parte (campos de plano e condição por frotista).
+
+**Fase 1: núcleo (todos os frotistas)**
+- Perfis dentro do frotista: administrador (vê tudo e cria logins) e mecânico (fila, manutenções, lavações e agendamentos; sem financeiro). Papel "comando" (só consulta) para a PM. Estrutura de permissões pronta para novos perfis.
+- Inventário com status único (disponível, com usuário, manutenção, lavação, aguardando liberação, bloqueado) que só muda por ações no app, com data, hora e responsável. Prontuário com manutenções, peças, dias parado e custo total; sinal de veículo gastando demais.
+- Vínculos contínuo, temporário e por turno com início e fim; busca por placa + data + hora com pasta de documentos (veículo, motorista, contrato, procuração).
+- Vistorias de retirada e devolução lado a lado, concordância e contestação com ponto, justificativa e foto; o frotista decide.
+- Km com média por dia e preventiva por km; abas Parceiros (vincular ou convidar) e Minha oficina (mesmo módulo das oficinas: estoque inclusive a granel em litros, pedidos de peças); fila do mecânico com Iniciado, Concluído com foto, Encaminhar e encomenda direta de peças que aparece no financeiro do administrador.
+
+**Fase 2: locadora (Car Locações)**
+- Entrada do cliente (já é cliente, novo com CNH, ou balcão com link/QR), "Adicionar veículo" com duas opções, placa só aceita se bater com o carro liberado para o CPF, contrato em papel com PDF escaneado que libera o vínculo.
+- Pagamento semanal por Pix com comprovante (vermelho, amarelo, verde), lembretes, bloqueio manual; limite mensal de km com avisos e fechamento do excedente; troca de óleo com escalonamento ao administrativo; km semanal e vistoria mensal com lembretes e aviso à locadora, sem penalidade automática.
+- Manutenção do alugado: relato, diagnóstico da oficina parceira com fotos, orçamento em peças e mão de obra, locadora define quem paga (desgaste ou mau uso), peças compradas pela locadora com entrega na oficina, carro reserva com vínculo temporário.
+- Devolução com lavação (aqui ou parceiro com busca), troca de veículo no mesmo atendimento, fim de contrato sem apagar a conta, autorização de ofertas e exclusão de conta (LGPD).
+- Entrada de carros de proprietários: vistoria inicial e 3 documentos; a "IA" (simulada) compara nome, CPF, placa e RENAVAM e bloqueia com aviso grande; desbloqueio registra quem e quando. Perfil do proprietário só de consulta (carros e extrato semanal: aluguel menos comissão, manutenções e taxa fixa).
+
+**Fase 3: órgão público (PM de Blumenau)**
+- Policial com dois perfis separados (pessoal e PM), cadastro em lote por planilha, convite com ativação e senha, desativação só do perfil PM.
+- Tela simples do policial: retirar por QR code (bloqueia viatura em manutenção, parada ou em uso), relatar problema, botão PANE (contato do mecânico, GPS e horário, vermelho no quadro) e entregar viatura.
+- Quadro kanban do mecânico do batalhão (verde, amarelo, vermelho, cinza), vistorias diárias por viatura e turno com problemas no topo, manutenções futuras com data do pedido = data do km previsto menos prazo de liberação, diagnóstico completo para a licitação (o app não substitui a licitação).
+- Painel do comando (só consulta): números por status, tempo parado por viatura e etapa, previsão anual de manutenções e verba, prontuário e custo, busca por viatura + data + hora, policiais e contato do mecânico.
+
+Decisões técnicas: banco versão 4; oficina própria é um prestador marcado com o frotista (mesmo módulo das parceiras) e não aparece nas listas gerais; oficina própria aparece com selo e em primeiro lugar para os motoristas do frotista; senha do policial guardada só como hash; km do carro alugado sincroniza entre a conta do cliente e a frota.
+
+Fora do escopo (pendências do arquivo, não programadas): Pix Cobrança com baixa automática; periodicidade da taxa fixa do proprietário (hoje configurável: semanal, mensal ou trimestral) a confirmar com a Car Locações; autorização por escrito da PM para usar o nome na divulgação; formato de contratação da PM por órgão público.
+Simplificações que continuam: fotos, vídeos e PDF são nomes de arquivo ou caixas de marcação; leitura de documentos por IA é uma comparação de campos digitados; QR code é o código impresso digitado; GPS é fixo; não há notificações push.

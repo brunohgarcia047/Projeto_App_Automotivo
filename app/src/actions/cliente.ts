@@ -26,8 +26,10 @@ import {
   itemValorFechado,
   obterAnuncio,
   obterCategoriaPersonalizada,
+  obterCliente,
   obterOS,
   obterPrestador,
+  obterServico,
   obterServicoPersonalizado,
   obterVeiculo,
   prestadoresEmergencia,
@@ -38,6 +40,7 @@ import {
   trocarLinhaItem,
   trocarLinhaOS,
 } from "@/lib/repo";
+import { criarTarefa } from "@/lib/frota";
 import { calcularInsulfilm, type AreaInsulfilm, AREAS_INSULFILM } from "@/lib/insulfilm";
 import { EMERGENCIAS, LINHAS_PECA, PORTES, type ItemOrcamento, type LinhaPeca, type Porte, type TipoEmergencia, type TipoLaudo } from "@/lib/tipos";
 
@@ -171,6 +174,14 @@ export async function solicitarServico(formData: FormData) {
   const v = obterVeiculo(veiculoId);
   if (!v || v.cliente_id !== s.id) redirect("/cliente");
   if (!dataAgendada) redirect(`/cliente/prestadores/${prestadorId}?erro=Escolha+uma+data`);
+  // Oficina própria de frotista: o pedido entra na fila do mecânico (só veículos da frota).
+  const alvo = obterPrestador(prestadorId);
+  if (alvo?.frotista_id) {
+    if (!v.veiculo_frota_id) redirect(`/cliente/prestadores/${prestadorId}?erro=A+oficina+propria+atende+so+os+veiculos+da+frota`);
+    const sv = servicoId ? obterServico(servicoId) : undefined;
+    criarTarefa({ frotista_id: alvo.frotista_id, veiculo_id: v.veiculo_frota_id, tipo: "agendamento", titulo: sv?.nome ?? "Agendamento", descricao, prazo: dataAgendada, espera: true, origem: "agendamento", solicitante: obterCliente(s.id)?.nome ?? "Cliente" });
+    redirect("/cliente/locacao?relato=1");
+  }
   // Origem: cliente que tem a oficina como favorita (veio pelo QR/link) paga a taxa menor (seção 6.4).
   const origem = formData.get("origem") === "qr" || ehFavorito(s.id, prestadorId) ? "qr" : "app";
   const id = criarOS({

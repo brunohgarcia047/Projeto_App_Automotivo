@@ -24,6 +24,7 @@ export default async function PrestadorLayout({ children }: LayoutProps<"/presta
   links.push({ href: "/prestador/historico", rotulo: "Histórico" });
   links.push({ href: "/prestador/avaliacoes", rotulo: "Avaliações" });
   links.push({ href: "/prestador/promocoes", rotulo: "Divulgação" });
+  links.push({ href: "/prestador/frotas", rotulo: "Frotas" });
   links.push({ href: "/prestador/parceiros", rotulo: "Parceiros" });
   links.push({ href: "/prestador/outros", rotulo: "Outros" });
   return (
