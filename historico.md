@@ -2,7 +2,7 @@
 
 Este arquivo registra o entendimento do projeto, o histórico de desenvolvimento, decisões tomadas, ideias e melhorias. Deve ser atualizado a cada sessão de trabalho.
 
-Fonte de referência: `Especificacao_App_Automotivo_v8.pdf` (documento de trabalho, seções 1 a 23 + adendo v7 + adendo v8 com as seções 24 a 34; rascunho conceitual). A versão anterior do PDF está no histórico do Git.
+Fonte de referência: `Especificacao_App_Automotivo_v9.pdf` (versão beta reorganizada por assunto, 11 seções; substitui as versões 6 a 8; também em .md). As versões anteriores estão no histórico do Git.
 
 ---
 
@@ -264,3 +264,24 @@ Registrar aqui stack, arquitetura, convenções e qualquer decisão de implement
 | 2026-11-11 | Pagamento "retido / liberado / estornado" é um campo da OS, sem gateway. | Visualizar o fluxo da seção 30 sem integrar o Mercado Pago ainda. O módulo de pagamento continua isolado para a próxima etapa. |
 | 2026-11-11 | Leilão reverso vira OS com item do tipo "valor fechado" (o teto da proposta). Aumento só por retificação com prova. | Reaproveita toda a OS (vistorias, pagamento, conclusão, avaliação) em vez de criar um fluxo paralelo. |
 | 2026-11-11 | Peças e catálogo ligados a um prestador do tipo autopeça (AutoPeças Central). Só peças com estoque aparecem. | Segue a seção 29: a classificação da linha vem do catálogo da autopeça, não da palavra da oficina. |
+
+---
+
+## 6. Sessão de 2026-11-13: versão 0.3 (spec v9)
+
+A v9 reorganiza a especificação por assunto (visão geral, cliente, grátis x Premium, home e busca, identidade visual, oficina e OS, painel padrão do prestador, categorias, venda de veículos, administração). A v0.3 do app implementa:
+
+- **Identidade visual**: tema escuro com amarelo (inspirado no Senna), fonte Montserrat, logo racing itálico. Cores, fonte, nome, slogan e banner editáveis em Admin > Aparência, com temas prontos e botão restaurar.
+- **Home do cliente**: ícones das abas, faixa rotativa de anúncios, lupa de busca por texto livre (palavras-chave), botão vermelho fixo de Emergência, cartão de combustível, mascote com economia, favoritos.
+- **Busca**: a OS só nasce ao agendar; linha da peça antes dos orçamentos; ordem com patrocinados (só para quem busca o serviço), proximidade de casa e trabalho, selos.
+- **Emergência**: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel, com tarifa tabelada (adicional noite e fim de semana, teto).
+- **Premium e promoções**: promoção do prestador vai primeiro ao Premium por N horas; lote limitado; compra vira OS com desconto; indique um amigo com código.
+- **Fluxo da OS**: recusa com regras (justificativa obrigatória no orçamento inconsistente), cronômetro, responsável, estoque próprio baixado automaticamente, passo final em que o cliente aprova a saída ou registra avaria (abre disputa), OS de garantia sem cobrança.
+- **Painel do prestador**: kanban (aguardando, andamento, prontos, atraso), funcionários com permissões e produtividade, estoque com inventário, compras com comparação de linhas, financeiro, histórico por placa, avaliações com resposta e contestação, divulgação, aba por categoria (posto, vistoria, lataria).
+- **Novos prestadores**: ar-condicionado, postos e eletropostos (preço do dia), despachante (tabela fixa), empresa de vistoria (laudos, cautelar dá selo Certificado).
+- **Venda de veículos**: anúncios Certificado, Bom estado e Repasse (custo dos reparos), chat com proposta, vistoria condicionada, avaliação na oficina, passos do fechamento entre particulares.
+- **Administração**: painel geral, aprovações (campanhas e categorias), disputas, regras e taxas editáveis (comissões, Premium, guincho, pesos do ranking), aparência, métricas de qualidade.
+
+Decisões técnicas: banco versão 3 (recriado sozinho); regras viram tabela `config` e os valores são lidos na hora; cores viram variáveis CSS no layout; layout raiz sempre dinâmico.
+
+Simplificações que continuam: fotos e vídeos são checkbox, pagamento e antecipação simulados, mapa, chat em tempo real, QR code real, IA real, financiamento, ponto e folha, upload de logo.

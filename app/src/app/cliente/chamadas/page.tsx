@@ -20,11 +20,11 @@ export default async function ChamadasPage() {
       ) : (
         <div className="space-y-2">
           {chamadas.map((c) => (
-            <Link key={c.id} href={`/cliente/chamadas/${c.id}`} className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3 hover:bg-zinc-50">
+            <Link key={c.id} href={`/cliente/chamadas/${c.id}`} className="flex items-center justify-between rounded-lg border border-borda bg-superficie px-4 py-3 hover:bg-superficie-2">
               <div>
                 <span className="font-medium">Chamada #{c.id}</span>{" "}
-                <span className="text-sm text-zinc-600">{c.descricao.slice(0, 60)}</span>
-                <div className="text-xs text-zinc-500">
+                <span className="text-sm text-texto-suave">{c.descricao.slice(0, 60)}</span>
+                <div className="text-xs text-texto-suave">
                   {c.veiculo.marca} {c.veiculo.modelo} · {dataHoraBr(c.criado_em)} · {c.propostas.length} proposta(s)
                 </div>
               </div>

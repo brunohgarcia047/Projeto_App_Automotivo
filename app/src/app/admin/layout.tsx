@@ -9,12 +9,16 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         titulo="Administração"
         usuario="Desenvolvedor"
         links={[
-          { href: "/admin", rotulo: "Visão geral" },
+          { href: "/admin", rotulo: "Painel geral" },
+          { href: "/admin/aprovacoes", rotulo: "Aprovações" },
+          { href: "/admin/disputas", rotulo: "Disputas" },
+          { href: "/admin/regras", rotulo: "Regras e taxas" },
+          { href: "/admin/aparencia", rotulo: "Aparência" },
           { href: "/admin/ranking", rotulo: "Ranking" },
-          { href: "/admin/revisao", rotulo: "Revisão de categorias" },
+          { href: "/admin/metricas", rotulo: "Métricas de qualidade" },
         ]}
       />
-      <main className="mx-auto w-full max-w-5xl px-4 py-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
     </>
   );
 }

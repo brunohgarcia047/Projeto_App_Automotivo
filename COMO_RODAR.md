@@ -34,9 +34,9 @@ Na tela inicial você escolhe com qual perfil entrar. Não há senha nesta vers�
 
 | Perfil | O que dá para fazer |
 |---|---|
-| **Cliente** (Ana Souza ou Carlos Lima, ou crie o seu) | Cadastrar veículo (com porte e conferência do documento), registrar km, vistoria inicial, alertas de manutenção, buscar prestadores comparando o preço do mesmo serviço na mesma linha de peça, solicitar serviço, trocar a linha da peça dentro da OS, fazer a vistoria de chegada, aprovar ou recusar orçamento e retificação, cancelar sem custo antes da entrada, abrir leilão reverso de lataria, calcular insulfilm, pedir serviços da aba Outros, avaliar. |
-| **Prestador** (15 prestadores de exemplo) | Ver pedidos, aceitar orçamento ou recusar com motivo, vistoria de entrada, registrar a entrada do carro (retém pagamento e encomenda peças), montar orçamento corretivo, retificar a OS com prova, concluir e liberar pagamento, responder chamadas de leilão (latoarias), ver parceiros, propor categorias novas na aba Outros. |
-| **Admin** | Métricas, todas as OS com situação do pagamento, ranking (com penalidade por atraso) e fila de revisão das categorias propostas. |
+| **Cliente** (Ana, Carlos Premium, Garagem Ilha Motors) | Home com busca por texto, emergência, favoritos, promoções, postos, conta e Premium, venda e compra de carros, além do fluxo de OS (vistoria, retificação, aprovar saída, garantia). |
+| **Prestador** (21 de exemplo) | Kanban, funcionários, estoque, compras, financeiro, histórico, avaliações, divulgação, e abas próprias de posto, vistoria e lataria. |
+| **Admin** | Painel geral, aprovações, disputas, regras e taxas, aparência (cores e logo), ranking e métricas. |
 
 ### Roteiro sugerido de teste (20 minutos)
 

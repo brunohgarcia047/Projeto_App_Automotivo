@@ -28,20 +28,20 @@ export default async function OutrosPrestadorPage(props: PageProps<"/prestador/o
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="text-lg font-semibold">{c.nome}</div>
-                    <p className="text-sm text-zinc-700">{c.descricao}</p>
+                    <p className="text-sm text-texto">{c.descricao}</p>
                   </div>
                   <Etiqueta cor={c.status === "aprovado" ? "green" : c.status === "mais_dados" ? "red" : "amber"}>
                     {STATUS_CATEGORIA_LABEL[c.status]}
                   </Etiqueta>
                 </div>
                 {c.resposta_admin && (
-                  <p className="mt-2 rounded bg-zinc-50 p-2 text-xs text-zinc-700">Administrador: {c.resposta_admin}</p>
+                  <p className="mt-2 rounded bg-superficie-2 p-2 text-xs text-texto">Administrador: {c.resposta_admin}</p>
                 )}
                 {c.regulada === 1 && !c.licenca_informada && (
-                  <p className="mt-1 text-xs text-amber-700">Serviço regulado: envie o comprovante de licença para ser aprovado.</p>
+                  <p className="mt-1 text-xs text-amber-400">Serviço regulado: envie o comprovante de licença para ser aprovado.</p>
                 )}
                 {c.status === "mais_dados" && (
-                  <form action={complementarCategoria} className="mt-3 space-y-2 rounded-lg border border-zinc-200 p-3">
+                  <form action={complementarCategoria} className="mt-3 space-y-2 rounded-lg border border-borda p-3">
                     <input type="hidden" name="categoria_id" value={c.id} />
                     <Campo rotulo="Complementar descrição">
                       <textarea name="descricao" rows={2} defaultValue={c.descricao} className={classeInput} />
@@ -56,10 +56,10 @@ export default async function OutrosPrestadorPage(props: PageProps<"/prestador/o
                 <div className="mt-3">
                   <Subtitulo>Serviços ({c.servicos.length})</Subtitulo>
                   {c.servicos.length > 0 && (
-                    <ul className="mb-3 divide-y divide-zinc-100 text-sm">
+                    <ul className="mb-3 divide-y divide-borda text-sm">
                       {c.servicos.map((sv) => (
                         <li key={sv.id} className="flex justify-between py-1">
-                          <span>{sv.nome} <span className="text-xs text-zinc-500">· {sv.tempo_medio_h} h · {sv.area_atendimento}</span></span>
+                          <span>{sv.nome} <span className="text-xs text-texto-suave">· {sv.tempo_medio_h} h · {sv.area_atendimento}</span></span>
                           <span>{sv.tipo_preco === "orcamento" ? TIPO_PRECO_LABEL.orcamento : `${moeda(sv.preco)}${sv.tipo_preco === "hora" ? "/h" : ""}`}</span>
                         </li>
                       ))}
@@ -107,7 +107,7 @@ export default async function OutrosPrestadorPage(props: PageProps<"/prestador/o
               <input type="checkbox" name="licenca" className="h-4 w-4" /> Comprovante de licença anexado
             </label>
             <Botao className="w-full">Enviar para análise</Botao>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-texto-suave">
               Na versão final, a IA propõe campos extras conforme o tipo e compara com as categorias existentes para evitar
               duplicatas. Aqui, a checagem de duplicata é por nome.
             </p>

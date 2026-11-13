@@ -15,7 +15,7 @@ export const ITENS_VISTORIA: [string, string][] = [
 export function ChecklistVistoria({ kmPadrao }: { kmPadrao: number }) {
   return (
     <>
-      <p className="text-xs text-zinc-500">
+      <p className="text-xs text-texto-suave">
         Nesta versão é um checklist. Na versão final cada item pede foto (quatro lados, interior e painel).
       </p>
       {ITENS_VISTORIA.map(([nome, rotulo]) => (
@@ -35,22 +35,22 @@ export function ChecklistVistoria({ kmPadrao }: { kmPadrao: number }) {
 }
 
 function CartaoVistoria({ v, vazio }: { v?: Vistoria; vazio: string }) {
-  if (!v) return <div className="rounded-lg border border-dashed border-zinc-300 p-3 text-sm text-zinc-500">{vazio}</div>;
+  if (!v) return <div className="rounded-lg border border-dashed border-borda p-3 text-sm text-texto-suave">{vazio}</div>;
   const check = JSON.parse(v.checklist) as Record<string, boolean>;
   return (
-    <div className="rounded-lg border border-zinc-200 p-3 text-sm">
+    <div className="rounded-lg border border-borda p-3 text-sm">
       <div className="mb-1 flex justify-between">
         <span className="font-medium">{TIPO_VISTORIA_LABEL[v.tipo]}</span>
-        <span className="text-xs text-zinc-500">{dataHoraBr(v.data)}</span>
+        <span className="text-xs text-texto-suave">{dataHoraBr(v.data)}</span>
       </div>
       <ul className="space-y-0.5 text-xs">
         {ITENS_VISTORIA.map(([nome, rotulo]) => (
-          <li key={nome} className={check[nome] ? "text-emerald-700" : "text-red-700"}>
+          <li key={nome} className={check[nome] ? "text-emerald-400" : "text-red-400"}>
             {check[nome] ? "✓" : "✗"} {rotulo}
           </li>
         ))}
       </ul>
-      {v.observacoes && <p className="mt-1 text-xs text-zinc-700">{v.observacoes}</p>}
+      {v.observacoes && <p className="mt-1 text-xs text-texto">{v.observacoes}</p>}
     </div>
   );
 }
@@ -67,10 +67,10 @@ export function VistoriasLadoALado({ vistorias }: { vistorias: Vistoria[] }) {
       </div>
       {chegada && entrada && <Divergencias a={chegada} b={entrada} />}
       {saida && (
-        <div className="rounded-lg bg-zinc-50 p-3 text-sm">
+        <div className="rounded-lg bg-superficie-2 p-3 text-sm">
           <span className="font-medium">Vistoria de saída</span> · {dataHoraBr(saida.data)}
-          {saida.observacoes && <p className="text-xs text-zinc-700">{saida.observacoes}</p>}
-          <p className="text-xs text-zinc-500">O cliente tem 24 h para contestar; depois vale o aceite tácito.</p>
+          {saida.observacoes && <p className="text-xs text-texto">{saida.observacoes}</p>}
+          <p className="text-xs text-texto-suave">O cliente tem 24 h para contestar; depois vale o aceite tácito.</p>
         </div>
       )}
     </div>
@@ -81,9 +81,9 @@ function Divergencias({ a, b }: { a: Vistoria; b: Vistoria }) {
   const ca = JSON.parse(a.checklist) as Record<string, boolean>;
   const cb = JSON.parse(b.checklist) as Record<string, boolean>;
   const dif = ITENS_VISTORIA.filter(([nome]) => ca[nome] !== cb[nome]);
-  if (dif.length === 0) return <p className="text-xs text-emerald-700">As duas vistorias batem. Nenhuma divergência.</p>;
+  if (dif.length === 0) return <p className="text-xs text-emerald-400">As duas vistorias batem. Nenhuma divergência.</p>;
   return (
-    <div className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs text-amber-800">
+    <div className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-2 text-xs text-amber-300">
       Divergência entre as vistorias em: {dif.map(([, r]) => r).join("; ")}. O app registra as duas e, em disputa, reúne
       as provas; a decisão final é das partes.
     </div>

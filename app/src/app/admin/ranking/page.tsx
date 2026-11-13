@@ -18,7 +18,7 @@ export default async function RankingAdminPage() {
       </Titulo>
       <Cartao>
         <table className="w-full text-sm">
-          <thead className="text-left text-xs text-zinc-500">
+          <thead className="text-left text-xs text-texto-suave">
             <tr>
               <th className="py-1">#</th>
               <th className="py-1">Prestador</th>
@@ -32,7 +32,7 @@ export default async function RankingAdminPage() {
               <th className="py-1 text-right">Pontos</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100">
+          <tbody className="divide-y divide-borda">
             {lista.map((p, i) => (
               <tr key={p.id}>
                 <td className="py-2">{i + 1}</td>

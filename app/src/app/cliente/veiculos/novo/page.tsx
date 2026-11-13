@@ -43,7 +43,7 @@ export default async function NovoVeiculoPage(props: PageProps<"/cliente/veiculo
             <input type="checkbox" name="documento" className="mt-1 h-4 w-4" />
             <span>
               Conferi ano e versão com o documento ou o chassi.
-              <span className="block text-xs text-zinc-500">
+              <span className="block text-xs text-texto-suave">
                 Evita erro de peça incompatível. Na versão final, uma foto do documento faz isso.
               </span>
             </span>

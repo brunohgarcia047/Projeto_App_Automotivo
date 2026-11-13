@@ -19,16 +19,16 @@ export default async function OutrosPage() {
         <div className="grid gap-4 md:grid-cols-2">
           {categorias.map((c) => (
             <Cartao key={c.id}>
-              <Link href={`/cliente/outros/${c.id}`} className="text-lg font-semibold text-blue-700 hover:underline">
+              <Link href={`/cliente/outros/${c.id}`} className="text-lg font-semibold text-primaria hover:underline">
                 {c.nome}
               </Link>
-              <div className="text-sm text-zinc-500">{c.prestador.nome} · {c.prestador.cidade}</div>
-              <p className="mt-1 text-sm text-zinc-700">{c.descricao}</p>
+              <div className="text-sm text-texto-suave">{c.prestador.nome} · {c.prestador.cidade}</div>
+              <p className="mt-1 text-sm text-texto">{c.descricao}</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 {c.atende_domicilio === 1 && <Etiqueta cor="green">Atende a domicílio</Etiqueta>}
                 {c.regulada === 1 && <Etiqueta cor="blue">Serviço regulado (licença conferida)</Etiqueta>}
               </div>
-              <ul className="mt-2 text-xs text-zinc-600">
+              <ul className="mt-2 text-xs text-texto-suave">
                 {c.servicos.slice(0, 3).map((sv) => (
                   <li key={sv.id}>
                     {sv.nome} · {sv.tipo_preco === "orcamento" ? TIPO_PRECO_LABEL.orcamento : `${moeda(sv.preco)}${sv.tipo_preco === "hora" ? "/h" : ""}`}

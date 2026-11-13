@@ -23,11 +23,11 @@ export default async function ParceirosPage() {
             <div className="flex items-start justify-between">
               <div>
                 <div className="font-semibold">{p.nome}</div>
-                <div className="text-xs text-zinc-500">{CATEGORIAS[p.categoria]} · {p.cidade} · {p.distancia} km</div>
+                <div className="text-xs text-texto-suave">{CATEGORIAS[p.categoria]} · {p.cidade} · {p.distancia} km</div>
               </div>
-              <a href={`tel:${p.telefone.replace(/\D/g, "")}`} className="text-sm text-blue-700 hover:underline">{p.telefone}</a>
+              <a href={`tel:${p.telefone.replace(/\D/g, "")}`} className="text-sm text-primaria hover:underline">{p.telefone}</a>
             </div>
-            <p className="mt-1 text-sm text-zinc-700">{p.descricao}</p>
+            <p className="mt-1 text-sm text-texto">{p.descricao}</p>
             <div className="mt-2 flex flex-wrap gap-1">
               {especialidadesDe(p).slice(0, 5).map((e) => (
                 <Etiqueta key={e}>{e}</Etiqueta>

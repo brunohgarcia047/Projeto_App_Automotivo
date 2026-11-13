@@ -1,5 +1,84 @@
 @import "tailwindcss";
 
+/* Tema configurável pelo administrador (seção 5 e 10.7).
+   As variáveis --cor-* são definidas no <html> pelo layout a partir da tabela config.
+   As classes Tailwind (bg-fundo, text-primaria...) apontam para elas. */
+@theme inline {
+  --color-fundo: var(--cor-fundo);
+  --color-superficie: var(--cor-superficie);
+  --color-superficie-2: var(--cor-superficie-2);
+  --color-borda: var(--cor-borda);
+  --color-texto: var(--cor-texto);
+  --color-texto-suave: var(--cor-texto-suave);
+  --color-primaria: var(--cor-primaria);
+  --color-primaria-escura: var(--cor-primaria-escura);
+  --color-primaria-texto: var(--cor-primaria-texto);
+  --color-destaque: var(--cor-destaque);
+  --color-destaque-2: var(--cor-destaque-2);
+  --font-sans: var(--fonte-app), system-ui, sans-serif;
+}
+
+html {
+  --cor-fundo: #0f1115;
+  --cor-superficie: #171a21;
+  --cor-superficie-2: #1f232c;
+  --cor-borda: #2a2f3a;
+  --cor-texto: #f3f4f6;
+  --cor-texto-suave: #a1a7b3;
+  --cor-primaria: #ffd400;
+  --cor-primaria-escura: #e6bf00;
+  --cor-primaria-texto: #111111;
+  --cor-destaque: #16a34a;
+  --cor-destaque-2: #2563eb;
+  --fonte-app: var(--font-montserrat);
+  color-scheme: dark;
+}
+
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--fonte-app), system-ui, sans-serif;
+}
+
+input,
+select,
+textarea {
+  color-scheme: inherit;
+}
+
+select option {
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+/* Logo estilo racing (seção 5): itálico, inclinado, com faixa amarelo-verde-azul. */
+.logo-racing {
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  transform: skewX(-8deg);
+  display: inline-block;
+  text-transform: uppercase;
+}
+.logo-faixa {
+  height: 3px;
+  background: linear-gradient(90deg, var(--cor-primaria) 0 45%, var(--cor-destaque) 45% 75%, var(--cor-destaque-2) 75% 100%);
+  transform: skewX(-20deg);
+}
+
+/* Faixa rotativa de anúncios da Home (seção 4) */
+@keyframes faixa-rolar {
+  0%, 30% { transform: translateX(0); }
+  33%, 63% { transform: translateX(-100%); }
+  66%, 96% { transform: translateX(-200%); }
+  100% { transform: translateX(0); }
+}
+.faixa-anuncios {
+  display: flex;
+  width: 100%;
+  animation: faixa-rolar 15s infinite;
+}
+.faixa-anuncios > * {
+  flex: 0 0 100%;
+}
+.faixa-anuncios:hover {
+  animation-play-state: paused;
 }

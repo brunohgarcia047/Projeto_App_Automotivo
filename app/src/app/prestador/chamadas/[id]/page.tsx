@@ -26,7 +26,7 @@ export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/
         <div className="space-y-6 lg:col-span-2">
           <Cartao>
             <Subtitulo>Dano descrito pelo cliente</Subtitulo>
-            <p className="text-sm text-zinc-700">{chamada.descricao}</p>
+            <p className="text-sm text-texto">{chamada.descricao}</p>
             <div className="mt-2 flex gap-2">
               {chamada.fotos_externas === 1 && <Etiqueta cor="green">fotos externas</Etiqueta>}
               {chamada.fotos_internas === 1 && <Etiqueta cor="green">fotos internas</Etiqueta>}
@@ -35,7 +35,7 @@ export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/
           </Cartao>
           <Cartao>
             <Subtitulo>Concorrência</Subtitulo>
-            <p className="text-sm text-zinc-600">
+            <p className="text-sm text-texto-suave">
               {chamada.propostas.length} proposta(s) enviada(s). Você não vê os valores dos concorrentes, só a quantidade.
             </p>
           </Cartao>
@@ -43,7 +43,7 @@ export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/
         <Cartao>
           <Subtitulo>{minha ? "Sua proposta (pode refazer)" : "Enviar proposta"}</Subtitulo>
           {minha && (
-            <p className="mb-2 text-xs text-zinc-600">
+            <p className="mb-2 text-xs text-texto-suave">
               Atual: {moeda(minha.valor_min)} a {moeda(minha.valor_max)} · {minha.prazo_dias} dia(s)
             </p>
           )}
@@ -65,7 +65,7 @@ export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/
                 <textarea name="observacao" rows={3} className={classeInput} defaultValue={minha?.observacao} placeholder="Ex.: inclui pintura do para-choque e alinhamento do capô" />
               </Campo>
               <Botao className="w-full">Enviar proposta</Botao>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-texto-suave">
                 O teto é o máximo cobrado. Acima disso, só com retificação justificada (foto ou nota fiscal da peça).
               </p>
             </form>

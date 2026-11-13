@@ -19,12 +19,12 @@ export default async function MeusPedidosPage() {
             <Link
               key={o.id}
               href={`/cliente/os/${o.id}`}
-              className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3 hover:bg-zinc-50"
+              className="flex items-center justify-between rounded-lg border border-borda bg-superficie px-4 py-3 hover:bg-superficie-2"
             >
               <div>
                 <span className="font-medium">OS #{o.id}</span>{" "}
-                <span className="text-sm text-zinc-600">{o.servico?.nome ?? o.descricao.slice(0, 40)} · {o.prestador.nome}</span>
-                <div className="text-xs text-zinc-500">
+                <span className="text-sm text-texto-suave">{o.servico?.nome ?? o.descricao.slice(0, 40)} · {o.prestador.nome}</span>
+                <div className="text-xs text-texto-suave">
                   {o.veiculo.marca} {o.veiculo.modelo} · {dataBr(o.data_agendada)}
                 </div>
               </div>

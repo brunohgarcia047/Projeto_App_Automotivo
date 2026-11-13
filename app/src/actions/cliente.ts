@@ -5,27 +5,41 @@ import { revalidatePath } from "next/cache";
 import { exigirSessao } from "@/lib/sessao";
 import {
   aceitarProposta,
+  aceitarSaida,
+  alterarStatusAnuncio,
+  alternarFavorito,
+  alternarPremium,
   aprovarRetificacao,
   atualizarStatusOS,
+  comprarPromocao,
   conferirDocumento,
+  criarAnuncio,
   criarAvaliacao,
   criarChamada,
   criarOS,
+  criarOSEmergencia,
+  criarOSGarantia,
   criarVeiculo,
   criarVistoria,
+  ehFavorito,
+  enviarMensagem,
   itemValorFechado,
+  obterAnuncio,
   obterCategoriaPersonalizada,
   obterOS,
   obterPrestador,
   obterServicoPersonalizado,
   obterVeiculo,
+  prestadoresEmergencia,
   recusarRetificacao,
+  registrarAvariaSaida,
   registrarKm,
+  solicitarLaudo,
   trocarLinhaItem,
   trocarLinhaOS,
 } from "@/lib/repo";
 import { calcularInsulfilm, type AreaInsulfilm, AREAS_INSULFILM } from "@/lib/insulfilm";
-import { LINHAS_PECA, PORTES, type ItemOrcamento, type LinhaPeca, type Porte } from "@/lib/tipos";
+import { EMERGENCIAS, LINHAS_PECA, PORTES, type ItemOrcamento, type LinhaPeca, type Porte, type TipoEmergencia, type TipoLaudo } from "@/lib/tipos";
 
 function linhaValida(v: unknown): LinhaPeca {
   const s = String(v ?? "");
@@ -69,9 +83,10 @@ export async function registrarKmVeiculo(formData: FormData) {
   const s = await exigirSessao("cliente");
   const veiculoId = Number(formData.get("veiculo_id"));
   const km = Number(formData.get("km"));
+  const porFoto = formData.get("foto") === "on";
   const v = obterVeiculo(veiculoId);
   if (!v || v.cliente_id !== s.id) redirect("/cliente");
-  if (km > 0) registrarKm(veiculoId, km, "cliente_foto");
+  if (km > 0) registrarKm(veiculoId, km, porFoto ? "cliente_foto" : "cliente_digitado");
   revalidatePath(`/cliente/veiculos/${veiculoId}`);
   redirect(`/cliente/veiculos/${veiculoId}`);
 }
@@ -103,7 +118,6 @@ export async function registrarVistoriaInicial(formData: FormData) {
   redirect(`/cliente/veiculos/${veiculoId}`);
 }
 
-// Seção 30, passo 2: na chegada o cliente faz a própria vistoria (quatro lados, interna e painel).
 export async function registrarVistoriaChegada(formData: FormData) {
   const s = await exigirSessao("cliente");
   const osId = Number(formData.get("os_id"));
@@ -123,6 +137,23 @@ export async function registrarVistoriaChegada(formData: FormData) {
   redirect(`/cliente/os/${osId}`);
 }
 
+// Favoritos (seção 2). Favorito vindo pelo QR da oficina paga a taxa menor.
+export async function alternarFavoritoAction(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const prestadorId = Number(formData.get("prestador_id"));
+  const voltar = String(formData.get("voltar") ?? `/cliente/prestadores/${prestadorId}`);
+  if (obterPrestador(prestadorId)) alternarFavorito(s.id, prestadorId);
+  revalidatePath(voltar);
+  redirect(voltar);
+}
+
+export async function alternarPremiumAction() {
+  const s = await exigirSessao("cliente");
+  alternarPremium(s.id);
+  revalidatePath("/cliente");
+  redirect("/cliente/conta");
+}
+
 export async function solicitarServico(formData: FormData) {
   const s = await exigirSessao("cliente");
   const prestadorId = Number(formData.get("prestador_id"));
@@ -136,11 +167,12 @@ export async function solicitarServico(formData: FormData) {
     | "avaliacao_presencial";
   const descricao = String(formData.get("descricao") ?? "").trim();
   const dataAgendada = String(formData.get("data_agendada") ?? "");
-  const origem = formData.get("origem") === "qr" ? "qr" : "app";
   const linha = linhaValida(formData.get("linha"));
   const v = obterVeiculo(veiculoId);
   if (!v || v.cliente_id !== s.id) redirect("/cliente");
   if (!dataAgendada) redirect(`/cliente/prestadores/${prestadorId}?erro=Escolha+uma+data`);
+  // Origem: cliente que tem a oficina como favorita (veio pelo QR/link) paga a taxa menor (seção 6.4).
+  const origem = formData.get("origem") === "qr" || ehFavorito(s.id, prestadorId) ? "qr" : "app";
   const id = criarOS({
     cliente_id: s.id,
     veiculo_id: veiculoId,
@@ -155,7 +187,6 @@ export async function solicitarServico(formData: FormData) {
   redirect(`/cliente/os/${id}?criada=1`);
 }
 
-// Seção 25: pedido de insulfilm calculado por porte, áreas e película.
 export async function solicitarInsulfilm(formData: FormData) {
   const s = await exigirSessao("cliente");
   const prestadorId = Number(formData.get("prestador_id"));
@@ -189,14 +220,13 @@ export async function solicitarInsulfilm(formData: FormData) {
     tipo: "preventiva",
     descricao: `Insulfilm: ${calc.itens.map((i) => i.nomeArea).join(", ")} com ${calc.pelicula.nome}.`,
     data_agendada: dataAgendada,
-    origem: "app",
+    origem: ehFavorito(s.id, prestadorId) ? "qr" : "app",
     linha_peca: "primeira",
     itens,
   });
   redirect(`/cliente/os/${id}?criada=1`);
 }
 
-// Seção 31: pedido de serviço de categoria personalizada (aba Outros).
 export async function solicitarServicoPersonalizado(formData: FormData) {
   const s = await exigirSessao("cliente");
   const servicoId = Number(formData.get("servico_personalizado_id"));
@@ -229,7 +259,38 @@ export async function solicitarServicoPersonalizado(formData: FormData) {
   redirect(`/cliente/os/${id}?criada=1`);
 }
 
-// Seção 29: trocar a linha de uma peça (ou de todas) antes da aprovação.
+// Emergência (seção 4): botão vermelho, GPS, tipo do problema, escolha do prestador e destino.
+export async function pedirEmergencia(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const tipo = String(formData.get("tipo") ?? "") as TipoEmergencia;
+  const prestadorId = Number(formData.get("prestador_id"));
+  const veiculoId = Number(formData.get("veiculo_id"));
+  const destino = String(formData.get("destino") ?? "").trim();
+  const descricao = String(formData.get("descricao") ?? "").trim();
+  if (!(tipo in EMERGENCIAS)) redirect("/cliente/emergencia");
+  const v = obterVeiculo(veiculoId);
+  if (!v || v.cliente_id !== s.id) redirect("/cliente");
+  const cliente = (await import("@/lib/repo")).obterCliente(s.id)!;
+  const opcao = prestadoresEmergencia(tipo, cliente).find((p) => p.id === prestadorId);
+  if (!opcao) redirect(`/cliente/emergencia?tipo=${tipo}&erro=Prestador+indisponivel`);
+  const id = criarOSEmergencia({ cliente_id: s.id, veiculo_id: veiculoId, prestador_id: prestadorId, tipo, preco: opcao.preco, destino, descricao });
+  redirect(`/cliente/os/${id}?criada=1`);
+}
+
+// Promoções (seção 3): compra vira OS já aprovada; desconto conta na economia do cliente.
+export async function comprarPromocaoAction(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const campanhaId = Number(formData.get("campanha_id"));
+  const veiculoId = Number(formData.get("veiculo_id"));
+  const dataAgendada = String(formData.get("data_agendada") ?? "");
+  const v = obterVeiculo(veiculoId);
+  if (!v || v.cliente_id !== s.id) redirect("/cliente");
+  if (!dataAgendada) redirect(`/cliente/promocoes?erro=Escolha+uma+data`);
+  const osId = comprarPromocao(campanhaId, s.id, veiculoId, dataAgendada);
+  if (!osId) redirect("/cliente/promocoes?erro=Promocao+indisponivel+ou+esgotada");
+  redirect(`/cliente/os/${osId}?criada=1`);
+}
+
 export async function trocarLinhaPeca(formData: FormData) {
   const s = await exigirSessao("cliente");
   const osId = Number(formData.get("os_id"));
@@ -260,7 +321,6 @@ export async function responderOrcamento(formData: FormData) {
   redirect(`/cliente/os/${osId}`);
 }
 
-// Seção 30: retificação. Aprova a diferença ou recusa (leva o carro sem pagar).
 export async function responderRetificacao(formData: FormData) {
   const s = await exigirSessao("cliente");
   const osId = Number(formData.get("os_id"));
@@ -274,7 +334,24 @@ export async function responderRetificacao(formData: FormData) {
   redirect(`/cliente/os/${osId}`);
 }
 
-// Seção 30, passo 5: até a entrada do veículo nenhum pagamento foi feito; cancelar é sem custo.
+// Seção 6.2 passo 7: cliente aprova a vistoria de saída (libera o pagamento) ou registra avaria (abre disputa).
+export async function responderSaida(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const osId = Number(formData.get("os_id"));
+  const decisao = String(formData.get("decisao"));
+  const os = obterOS(osId);
+  if (!os || os.cliente_id !== s.id) redirect("/cliente");
+  if (os.status !== "pronta") redirect(`/cliente/os/${osId}`);
+  if (decisao === "aprovar") aceitarSaida(osId);
+  else {
+    const descricao = String(formData.get("avaria") ?? "").trim();
+    if (!descricao) redirect(`/cliente/os/${osId}?erro=Descreva+a+avaria`);
+    registrarAvariaSaida(osId, descricao);
+  }
+  revalidatePath(`/cliente/os/${osId}`);
+  redirect(`/cliente/os/${osId}`);
+}
+
 export async function cancelarOS(formData: FormData) {
   const s = await exigirSessao("cliente");
   const osId = Number(formData.get("os_id"));
@@ -287,22 +364,40 @@ export async function cancelarOS(formData: FormData) {
   redirect(`/cliente/os/${osId}`);
 }
 
+// Avaliação com notas por atendimento, preço, prazo e qualidade (seção 7.8).
 export async function avaliarServico(formData: FormData) {
   const s = await exigirSessao("cliente");
   const osId = Number(formData.get("os_id"));
-  const nota = Number(formData.get("nota"));
+  const nota = (k: string) => Math.min(5, Math.max(1, Number(formData.get(k)) || 5));
   const comentario = String(formData.get("comentario") ?? "").trim();
   const os = obterOS(osId);
   if (!os || os.cliente_id !== s.id) redirect("/cliente");
-  // Só quem concluiu serviço pelo app pode avaliar, e uma vez só.
   if (os.status !== "concluida" || os.avaliacao) redirect(`/cliente/os/${osId}`);
-  if (nota < 1 || nota > 5) redirect(`/cliente/os/${osId}?erro=Nota+invalida`);
-  criarAvaliacao({ os_id: osId, prestador_id: os.prestador_id, cliente_id: s.id, nota, comentario });
+  criarAvaliacao({
+    os_id: osId,
+    prestador_id: os.prestador_id,
+    cliente_id: s.id,
+    notas: { atendimento: nota("nota_atendimento"), preco: nota("nota_preco"), prazo: nota("nota_prazo"), qualidade: nota("nota_qualidade") },
+    comentario,
+  });
   revalidatePath(`/cliente/os/${osId}`);
   redirect(`/cliente/os/${osId}`);
 }
 
-// ---------- Leilão reverso (seção 26, médio reparo) ----------
+// OS de garantia (seção 7.5): ligada à original, sem cobrança.
+export async function acionarGarantia(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const osId = Number(formData.get("os_id"));
+  const descricao = String(formData.get("descricao") ?? "").trim();
+  const dataAgendada = String(formData.get("data_agendada") ?? "");
+  const os = obterOS(osId);
+  if (!os || os.cliente_id !== s.id || os.status !== "concluida") redirect("/cliente");
+  if (!descricao || !dataAgendada) redirect(`/cliente/os/${osId}?erro=Descreva+o+problema+e+escolha+a+data`);
+  const nova = criarOSGarantia(os, descricao, dataAgendada);
+  redirect(`/cliente/os/${nova}?criada=1`);
+}
+
+// ---------- Leilão reverso ----------
 export async function abrirChamada(formData: FormData) {
   const s = await exigirSessao("cliente");
   const veiculoId = Number(formData.get("veiculo_id"));
@@ -333,4 +428,59 @@ export async function escolherProposta(formData: FormData) {
   const os = obterOS(osId);
   if (!os || os.cliente_id !== s.id) redirect("/cliente");
   redirect(`/cliente/os/${osId}?criada=1`);
+}
+
+// ---------- Vistoria / laudo (seção 8.10) ----------
+export async function pedirLaudo(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const veiculoId = Number(formData.get("veiculo_id"));
+  const prestadorId = Number(formData.get("prestador_id"));
+  const tipo = String(formData.get("tipo") ?? "cautelar") as TipoLaudo;
+  const dataAgendada = String(formData.get("data_agendada") ?? "");
+  const v = obterVeiculo(veiculoId);
+  const p = obterPrestador(prestadorId);
+  // Vistoria condicionada pode ser pedida pelo comprador para carro de outro.
+  if (!v || !p || p.categoria !== "vistoria") redirect("/cliente");
+  if (tipo !== "condicionada" && v.cliente_id !== s.id) redirect("/cliente");
+  if (!dataAgendada) redirect(`/cliente/veiculos/${veiculoId}?erro=Escolha+a+data`);
+  solicitarLaudo({ veiculo_id: veiculoId, prestador_id: prestadorId, tipo, solicitante_id: s.id, data_agendada: dataAgendada });
+  const voltar = String(formData.get("voltar") ?? `/cliente/veiculos/${veiculoId}`);
+  revalidatePath(voltar);
+  redirect(`${voltar}${voltar.includes("?") ? "&" : "?"}laudo=1`);
+}
+
+// ---------- Venda de veículos (seção 9) ----------
+export async function publicarAnuncio(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const veiculoId = Number(formData.get("veiculo_id"));
+  const preco = Number(formData.get("preco"));
+  const descricao = String(formData.get("descricao") ?? "").trim();
+  const v = obterVeiculo(veiculoId);
+  if (!v || v.cliente_id !== s.id) redirect("/cliente/vender");
+  if (!(preco > 0)) redirect("/cliente/vender?erro=Informe+o+preco");
+  const defeitos = formData.getAll("defeito").map(String);
+  const id = criarAnuncio({ veiculo_id: veiculoId, vendedor_id: s.id, preco, defeitos, descricao, fotos_padrao: formData.get("fotos_padrao") === "on" });
+  redirect(`/cliente/anuncios/${id}?criado=1`);
+}
+
+export async function mudarStatusAnuncio(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const id = Number(formData.get("anuncio_id"));
+  const status = String(formData.get("status")) as "ativo" | "vendido" | "pausado";
+  if (["ativo", "vendido", "pausado"].includes(status)) alterarStatusAnuncio(id, s.id, status);
+  revalidatePath(`/cliente/anuncios/${id}`);
+  redirect(`/cliente/anuncios/${id}`);
+}
+
+export async function enviarMensagemAnuncio(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const id = Number(formData.get("anuncio_id"));
+  const texto = String(formData.get("texto") ?? "").trim();
+  const proposta = Number(formData.get("proposta")) || 0;
+  const a = obterAnuncio(id);
+  if (!a || a.status !== "ativo") redirect("/cliente/anuncios");
+  if (!texto && !proposta) redirect(`/cliente/anuncios/${id}?erro=Escreva+uma+mensagem+ou+proposta`);
+  enviarMensagem(id, s.id, texto, proposta);
+  revalidatePath(`/cliente/anuncios/${id}`);
+  redirect(`/cliente/anuncios/${id}`);
 }

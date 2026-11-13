@@ -25,7 +25,7 @@ export default async function OutrosCategoriaPage(props: PageProps<"/cliente/out
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Cartao>
-            <p className="text-zinc-700">{cat.descricao}</p>
+            <p className="text-texto">{cat.descricao}</p>
             <div className="mt-2 flex gap-1">
               {cat.atende_domicilio === 1 && <Etiqueta cor="green">Atende a domicílio</Etiqueta>}
               {cat.regulada === 1 && <Etiqueta cor="blue">Serviço regulado</Etiqueta>}
@@ -33,14 +33,14 @@ export default async function OutrosCategoriaPage(props: PageProps<"/cliente/out
           </Cartao>
           <Cartao>
             <Subtitulo>Serviços</Subtitulo>
-            <ul className="divide-y divide-zinc-100 text-sm">
+            <ul className="divide-y divide-borda text-sm">
               {cat.servicos.map((sv) => (
                 <li key={sv.id} className="py-2">
                   <div className="flex justify-between">
                     <span className="font-medium">{sv.nome}</span>
                     <span>{sv.tipo_preco === "orcamento" ? TIPO_PRECO_LABEL.orcamento : `${moeda(sv.preco)}${sv.tipo_preco === "hora" ? "/h" : ""}`}</span>
                   </div>
-                  <div className="text-xs text-zinc-500">
+                  <div className="text-xs text-texto-suave">
                     {sv.incluido && <>Inclui: {sv.incluido} · </>}tempo médio {sv.tempo_medio_h} h
                     {sv.area_atendimento && <> · área: {sv.area_atendimento}</>}
                     {sv.garantia && <> · garantia: {sv.garantia}</>}
@@ -53,7 +53,7 @@ export default async function OutrosCategoriaPage(props: PageProps<"/cliente/out
         <Cartao>
           <Subtitulo>Solicitar</Subtitulo>
           {veiculos.length === 0 || cat.servicos.length === 0 ? (
-            <p className="text-sm text-zinc-500">Cadastre um veículo para solicitar.</p>
+            <p className="text-sm text-texto-suave">Cadastre um veículo para solicitar.</p>
           ) : (
             <form action={solicitarServicoPersonalizado} className="space-y-3">
               <Campo rotulo="Serviço">
@@ -77,7 +77,7 @@ export default async function OutrosCategoriaPage(props: PageProps<"/cliente/out
                 <textarea name="descricao" rows={2} className={classeInput} />
               </Campo>
               <Botao className="w-full">Enviar solicitação</Botao>
-              <p className="text-xs text-zinc-500">A categoria foi criada a partir do que o prestador declarou; a responsabilidade pelo serviço é dele.</p>
+              <p className="text-xs text-texto-suave">A categoria foi criada a partir do que o prestador declarou; a responsabilidade pelo serviço é dele.</p>
             </form>
           )}
         </Cartao>

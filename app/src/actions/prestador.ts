@@ -8,21 +8,44 @@ import {
   adicionarItemDePeca,
   adicionarItemMaoDeObra,
   adicionarServicoPersonalizado,
+  alternarAgenda,
+  atribuirFuncionario,
   atualizarCategoriaPersonalizada,
+  atualizarFuncionario,
+  atualizarPrecosPosto,
   atualizarStatusOS,
+  criarCampanha,
   criarCategoriaPersonalizada,
+  criarContaPagar,
+  criarFuncionario,
+  criarItemEstoque,
+  criarPedidoCompra,
   criarProposta,
   criarVistoria,
+  devolverPedidoCompra,
+  emitirLaudo,
+  estatisticasPrestador,
+  iniciarCronometro,
   itemDiagnostico,
+  marcarPronta,
+  movimentarEstoque,
   obterCategoriaPersonalizada,
   obterChamada,
+  obterFuncionario,
+  obterItemEstoque,
   obterOS,
   obterPeca,
+  pagarConta,
+  pararCronometro,
+  precoReferenciaAutopeca,
+  receberPedidoCompra,
   registrarEntradaVeiculo,
   registrarKm,
   removerItem,
+  responderAvaliacao,
 } from "@/lib/repo";
-import type { GrupoItem, MotivoRecusa, TipoPreco } from "@/lib/tipos";
+import { numeroConfig } from "@/lib/db";
+import { LINHAS_PECA, type GrupoItem, type LinhaPeca, type MotivoRecusa, type TipoCampanha, type TipoPreco } from "@/lib/tipos";
 
 async function osDoPrestador(osId: number) {
   const s = await exigirSessao("prestador");
@@ -37,33 +60,47 @@ function voltar(osId: number): never {
   redirect(`/prestador/os/${osId}`);
 }
 
-// Seção 30, passo 4: o mecânico aceita o orçamento confirmando peças e serviço.
 export async function confirmarOS(formData: FormData) {
   const osId = Number(formData.get("os_id"));
   const os = await osDoPrestador(osId);
   if (os.status !== "solicitada") voltar(osId);
-  // Serviço de catálogo: cliente já viu e escolheu o valor; com o ok do mecânico fica aprovado e aguarda a entrada.
-  // Corretiva / avaliação presencial: confirma a agenda e o orçamento é montado depois do diagnóstico.
-  const temOrcamento = os.itens.length > 0 && os.tipo === "preventiva";
+  const temOrcamento = os.itens.length > 0 && ["preventiva", "emergencia"].includes(os.tipo);
   atualizarStatusOS(osId, temOrcamento ? "orcamento_aprovado" : "confirmada", { confirmado: true });
+  const func = Number(formData.get("funcionario_id"));
+  if (func) atribuirFuncionario(osId, func);
   voltar(osId);
 }
 
 export async function recusarOS(formData: FormData) {
   const osId = Number(formData.get("os_id"));
   const motivo = String(formData.get("motivo") ?? "") as MotivoRecusa;
+  const justificativa = String(formData.get("justificativa") ?? "").trim();
   const os = await osDoPrestador(osId);
   if (os.status !== "solicitada") voltar(osId);
   if (!["sem_horario", "orcamento_inconsistente", "nao_faz"].includes(motivo)) {
     redirect(`/prestador/os/${osId}?erro=Informe+o+motivo+da+recusa`);
   }
-  atualizarStatusOS(osId, "recusada", { motivo_recusa: motivo });
+  if (motivo === "orcamento_inconsistente" && !justificativa) {
+    redirect(`/prestador/os/${osId}?erro=Orcamento+inconsistente+exige+justificativa`);
+  }
+  atualizarStatusOS(osId, "recusada", { motivo_recusa: motivo, observacao_prestador: justificativa || undefined });
+  voltar(osId);
+}
+
+export async function atribuirFuncionarioAction(formData: FormData) {
+  const osId = Number(formData.get("os_id"));
+  const os = await osDoPrestador(osId);
+  const funcId = Number(formData.get("funcionario_id")) || null;
+  if (funcId) {
+    const f = obterFuncionario(funcId);
+    if (!f || f.prestador_id !== os.prestador_id) voltar(osId);
+  }
+  atribuirFuncionario(osId, funcId);
   voltar(osId);
 }
 
 const ITENS_VISTORIA = ["frente_ok", "tras_ok", "lado_esq_ok", "lado_dir_ok", "interior_ok", "painel_ok"] as const;
 
-// Seção 30, passo 3: o mecânico faz a própria vistoria (quatro lados e painel).
 export async function registrarVistoriaEntrada(formData: FormData) {
   const osId = Number(formData.get("os_id"));
   const os = await osDoPrestador(osId);
@@ -82,16 +119,25 @@ export async function registrarVistoriaEntrada(formData: FormData) {
   voltar(osId);
 }
 
-// Seção 30, passos 5 e 6: entrada do veículo retém o pagamento e encomenda as peças.
 export async function registrarEntrada(formData: FormData) {
   const osId = Number(formData.get("os_id"));
   const os = await osDoPrestador(osId);
   if (os.status !== "orcamento_aprovado") voltar(osId);
-  if (!os.vistorias.some((v) => v.tipo === "entrada_mecanico")) {
+  if (!os.vistorias.some((v) => v.tipo === "entrada_mecanico") && os.tipo !== "emergencia") {
     redirect(`/prestador/os/${osId}?erro=Faca+a+vistoria+de+entrada+antes+de+registrar+a+entrada`);
   }
   const prazoDias = Number(formData.get("prazo_dias")) || 1;
   registrarEntradaVeiculo(osId, prazoDias);
+  voltar(osId);
+}
+
+// Cronômetro do mecânico (seção 6.3).
+export async function cronometro(formData: FormData) {
+  const osId = Number(formData.get("os_id"));
+  const os = await osDoPrestador(osId);
+  if (os.status !== "em_andamento") voltar(osId);
+  if (String(formData.get("acao")) === "parar") pararCronometro(osId);
+  else iniciarCronometro(osId);
   voltar(osId);
 }
 
@@ -147,11 +193,14 @@ export async function enviarOrcamento(formData: FormData) {
   voltar(osId);
 }
 
-// Seção 30: retificação da OS com prova. Correção simples (sem cobrança de diagnóstico) ou diagnóstico de verdade (2 h).
 export async function abrirRetificacao(formData: FormData) {
   const osId = Number(formData.get("os_id"));
   const os = await osDoPrestador(osId);
   if (os.status !== "em_andamento") voltar(osId);
+  // Permissão (seção 7.3): se a OS está com um funcionário, ele precisa poder aprovar retificação.
+  if (os.funcionario && !os.funcionario.pode_aprovar_retificacao) {
+    redirect(`/prestador/os/${osId}?erro=${encodeURIComponent(`${os.funcionario.nome} não tem permissão para retificar OS. Peça ao mecânico-chefe.`)}`);
+  }
   const tipo = String(formData.get("tipo_retificacao") ?? "correcao_simples");
   const justificativa = String(formData.get("justificativa") ?? "").trim();
   const prova = String(formData.get("prova") ?? "").trim();
@@ -179,6 +228,7 @@ export async function abrirRetificacao(formData: FormData) {
   voltar(osId);
 }
 
+// Seção 6.2 passo 7: fim do serviço com fotos; cliente aprova a saída ou registra avaria.
 export async function concluirServico(formData: FormData) {
   const osId = Number(formData.get("os_id"));
   const os = await osDoPrestador(osId);
@@ -192,12 +242,18 @@ export async function concluirServico(formData: FormData) {
     checklist: { servico_concluido: true, foto_depois: formData.get("foto_depois") === "on", nota_fiscal_pecas: formData.get("nota_fiscal") === "on" },
     observacoes: observacao,
   });
-  // Pagamento é liberado só no final (seção 26). O estorno da mão de obra por prazo estourado depende de validação jurídica.
-  atualizarStatusOS(osId, "concluida", { observacao_prestador: observacao, pagamento: os.pagamento === "retido" ? "liberado" : os.pagamento });
+  marcarPronta(osId, observacao);
   voltar(osId);
 }
 
-// ---------- Leilão reverso (seção 26) ----------
+export async function alternarAgendaAction() {
+  const s = await exigirSessao("prestador");
+  alternarAgenda(s.id);
+  revalidatePath("/prestador");
+  redirect("/prestador");
+}
+
+// ---------- Leilão reverso ----------
 export async function enviarProposta(formData: FormData) {
   const s = await exigirSessao("prestador");
   const chamadaId = Number(formData.get("chamada_id"));
@@ -219,7 +275,7 @@ export async function enviarProposta(formData: FormData) {
   redirect(`/prestador/chamadas/${chamadaId}?enviada=1`);
 }
 
-// ---------- Aba Outros (seção 31) ----------
+// ---------- Aba Outros ----------
 export async function proporCategoria(formData: FormData) {
   const s = await exigirSessao("prestador");
   const nome = String(formData.get("nome") ?? "").trim();
@@ -270,4 +326,203 @@ export async function adicionarServicoOutros(formData: FormData) {
   });
   revalidatePath("/prestador/outros");
   redirect("/prestador/outros");
+}
+
+// ---------- Funcionários (seção 7.3) ----------
+export async function cadastrarFuncionario(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const nome = String(formData.get("nome") ?? "").trim();
+  if (!nome) redirect("/prestador/funcionarios?erro=Informe+o+nome");
+  const id = criarFuncionario({
+    prestador_id: s.id,
+    nome,
+    cpf: String(formData.get("cpf") ?? "").trim(),
+    celular: String(formData.get("celular") ?? "").trim(),
+    funcao: String(formData.get("funcao") ?? "").trim(),
+    pode_aprovar_retificacao: formData.get("pode_aprovar_retificacao") === "on",
+    pode_vistoriar: formData.get("pode_vistoriar") === "on",
+    pode_financeiro: formData.get("pode_financeiro") === "on",
+  });
+  revalidatePath("/prestador/funcionarios");
+  redirect(`/prestador/funcionarios?novo=${id}`);
+}
+
+export async function salvarPermissoes(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const id = Number(formData.get("funcionario_id"));
+  atualizarFuncionario(id, s.id, {
+    ativo: formData.get("ativo") === "on",
+    pode_aprovar_retificacao: formData.get("pode_aprovar_retificacao") === "on",
+    pode_vistoriar: formData.get("pode_vistoriar") === "on",
+    pode_financeiro: formData.get("pode_financeiro") === "on",
+    funcao: String(formData.get("funcao") ?? "").trim(),
+  });
+  revalidatePath("/prestador/funcionarios");
+  redirect("/prestador/funcionarios");
+}
+
+// ---------- Estoque (seção 7.2) ----------
+export async function adicionarItemEstoque(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const nome = String(formData.get("nome") ?? "").trim();
+  if (!nome) redirect("/prestador/estoque?erro=Informe+o+nome+do+item");
+  const linhaBruta = String(formData.get("linha") ?? "");
+  const linha = (linhaBruta in LINHAS_PECA ? linhaBruta : null) as LinhaPeca | null;
+  const familia = String(formData.get("familia") ?? "").trim();
+  const precoVenda = Number(formData.get("preco_venda")) || 0;
+  // Seção 6.1: peça do estoque próprio não pode custar mais que a nova na autopeça.
+  const ref = precoReferenciaAutopeca(familia, linha);
+  if (ref !== null && precoVenda > ref) {
+    redirect(`/prestador/estoque?erro=${encodeURIComponent(`Preço de venda acima do da autopeça parceira (R$ ${ref.toFixed(2)}). Ajuste para no máximo esse valor.`)}`);
+  }
+  criarItemEstoque({
+    prestador_id: s.id,
+    nome,
+    codigo: String(formData.get("codigo") ?? "").trim(),
+    marca: String(formData.get("marca") ?? "").trim(),
+    linha,
+    quantidade: Number(formData.get("quantidade")) || 0,
+    unidade: String(formData.get("unidade") ?? "un"),
+    custo: Number(formData.get("custo")) || 0,
+    preco_venda: precoVenda,
+    minimo: Number(formData.get("minimo")) || 0,
+    familia,
+  });
+  revalidatePath("/prestador/estoque");
+  redirect("/prestador/estoque");
+}
+
+export async function movimentarItemEstoque(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const itemId = Number(formData.get("item_id"));
+  const item = obterItemEstoque(itemId);
+  if (!item || item.prestador_id !== s.id) redirect("/prestador/estoque");
+  const tipo = String(formData.get("tipo")) as "entrada" | "saida" | "ajuste";
+  const quantidade = Number(formData.get("quantidade"));
+  if (!["entrada", "saida", "ajuste"].includes(tipo) || !(quantidade >= 0)) redirect("/prestador/estoque?erro=Quantidade+invalida");
+  movimentarEstoque(itemId, tipo, quantidade, null, String(formData.get("motivo") ?? (tipo === "ajuste" ? "Inventário" : "Manual")));
+  revalidatePath("/prestador/estoque");
+  redirect("/prestador/estoque");
+}
+
+// Inventário: contagem física comparada ao sistema (seção 7.2).
+export async function fecharInventario(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  for (const [k, v] of formData.entries()) {
+    if (!k.startsWith("contagem_")) continue;
+    const itemId = Number(k.replace("contagem_", ""));
+    const item = obterItemEstoque(itemId);
+    const contado = Number(v);
+    if (!item || item.prestador_id !== s.id || !Number.isFinite(contado) || v === "") continue;
+    if (contado !== item.quantidade) movimentarEstoque(itemId, "ajuste", contado, null, `Inventário: sistema ${item.quantidade}, contado ${contado}`);
+  }
+  revalidatePath("/prestador/estoque");
+  redirect("/prestador/estoque?inventario=ok");
+}
+
+// ---------- Compras (seção 7.6) ----------
+export async function pedirPeca(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const pecaId = Number(formData.get("peca_id"));
+  const quantidade = Math.max(1, Number(formData.get("quantidade")) || 1);
+  if (!obterPeca(pecaId)) redirect("/prestador/compras");
+  criarPedidoCompra(s.id, pecaId, quantidade);
+  revalidatePath("/prestador/compras");
+  redirect("/prestador/compras?pedido=1");
+}
+
+export async function atualizarPedido(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const id = Number(formData.get("pedido_id"));
+  const acao = String(formData.get("acao"));
+  if (acao === "receber") receberPedidoCompra(id, s.id);
+  if (acao === "devolver") devolverPedidoCompra(id, s.id);
+  revalidatePath("/prestador/compras");
+  revalidatePath("/prestador/estoque");
+  redirect("/prestador/compras");
+}
+
+// ---------- Financeiro (seção 7.4) ----------
+export async function novaContaPagar(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const descricao = String(formData.get("descricao") ?? "").trim();
+  const valor = Number(formData.get("valor"));
+  const vencimento = String(formData.get("vencimento") ?? "");
+  if (!descricao || !(valor > 0) || !vencimento) redirect("/prestador/financeiro?erro=Preencha+descricao,+valor+e+vencimento");
+  criarContaPagar({ prestador_id: s.id, descricao, valor, vencimento });
+  revalidatePath("/prestador/financeiro");
+  redirect("/prestador/financeiro");
+}
+
+export async function pagarContaAction(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  pagarConta(Number(formData.get("conta_id")), s.id);
+  revalidatePath("/prestador/financeiro");
+  redirect("/prestador/financeiro");
+}
+
+// ---------- Promoções e patrocínio (seção 7.9) ----------
+export async function criarCampanhaAction(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const tipo = String(formData.get("tipo") ?? "promocao") as TipoCampanha;
+  const titulo = String(formData.get("titulo") ?? "").trim();
+  if (!titulo) redirect("/prestador/promocoes?erro=Informe+o+titulo");
+  if (tipo !== "promocao") {
+    const stats = estatisticasPrestador(s.id);
+    const minimo = numeroConfig("min_avaliacoes_patrocinio");
+    if (stats.totalAvaliacoes < minimo) {
+      redirect(`/prestador/promocoes?erro=${encodeURIComponent(`Patrocinar exige pelo menos ${minimo} avaliações. Você tem ${stats.totalAvaliacoes}.`)}`);
+    }
+  }
+  const servicoBruto = String(formData.get("servico_id") ?? "");
+  criarCampanha({
+    prestador_id: s.id,
+    tipo,
+    titulo,
+    descricao: String(formData.get("descricao") ?? "").trim(),
+    servico_id: servicoBruto ? Number(servicoBruto) : null,
+    preco_normal: Number(formData.get("preco_normal")) || 0,
+    preco_promocional: Number(formData.get("preco_promocional")) || 0,
+    lote: Number(formData.get("lote")) || 0,
+    orcamento_diario: Number(formData.get("orcamento_diario")) || 0,
+  });
+  revalidatePath("/prestador/promocoes");
+  redirect("/prestador/promocoes?criada=1");
+}
+
+// ---------- Avaliações (seção 7.8) ----------
+export async function responderAvaliacaoAction(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const id = Number(formData.get("avaliacao_id"));
+  const resposta = String(formData.get("resposta") ?? "").trim();
+  const contestar = formData.get("contestar") === "on";
+  if (!resposta) redirect("/prestador/avaliacoes?erro=Escreva+a+resposta");
+  responderAvaliacao(id, s.id, resposta, contestar);
+  revalidatePath("/prestador/avaliacoes");
+  redirect("/prestador/avaliacoes");
+}
+
+// ---------- Posto (seção 8.8) ----------
+export async function salvarPrecosPosto(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  atualizarPrecosPosto(s.id, {
+    gasolina: Number(formData.get("gasolina")) || 0,
+    etanol: Number(formData.get("etanol")) || 0,
+    diesel: Number(formData.get("diesel")) || 0,
+    recarga_eletrica: formData.get("recarga_eletrica") === "on",
+  });
+  revalidatePath("/prestador/posto");
+  redirect("/prestador/posto?salvo=1");
+}
+
+// ---------- Laudos (seção 8.10) ----------
+export async function emitirLaudoAction(formData: FormData) {
+  const s = await exigirSessao("prestador");
+  const id = Number(formData.get("laudo_id"));
+  const resultado = String(formData.get("resultado")) === "reprovado" ? "reprovado" : "aprovado";
+  const checklist: Record<string, boolean> = {};
+  for (const k of ["estrutura_ok", "pintura_ok", "chassi_ok", "motor_ok", "documentos_ok", "fotos_ok"]) checklist[k] = formData.get(k) === "on";
+  emitirLaudo(id, s.id, resultado, checklist, String(formData.get("observacoes") ?? "").trim());
+  revalidatePath("/prestador/laudos");
+  redirect("/prestador/laudos");
 }

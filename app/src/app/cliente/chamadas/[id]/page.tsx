@@ -32,7 +32,7 @@ export default async function ChamadaPage(props: PageProps<"/cliente/chamadas/[i
 
       <Cartao className="mb-6">
         <Subtitulo>Dano descrito</Subtitulo>
-        <p className="text-sm text-zinc-700">{chamada.descricao}</p>
+        <p className="text-sm text-texto">{chamada.descricao}</p>
         <div className="mt-2 flex gap-2">
           {chamada.fotos_externas === 1 && <Etiqueta cor="green">fotos externas</Etiqueta>}
           {chamada.fotos_internas === 1 && <Etiqueta cor="green">fotos internas</Etiqueta>}
@@ -50,17 +50,17 @@ export default async function ChamadaPage(props: PageProps<"/cliente/chamadas/[i
               <div className="flex items-start justify-between">
                 <div>
                   <div className="text-lg font-semibold">{p.prestador.nome}</div>
-                  <div className="text-xs text-zinc-500">{p.prestador.cidade} · {p.distancia} km</div>
+                  <div className="text-xs text-texto-suave">{p.prestador.cidade} · {p.distancia} km</div>
                 </div>
                 <Estrelas nota={p.stats.mediaAvaliacao} />
               </div>
               <div className="mt-3 text-sm">
                 <div>
                   Faixa: <span className="font-medium">{moeda(p.valor_min)}</span> a{" "}
-                  <span className="font-semibold text-emerald-800">{moeda(p.valor_max)} (teto)</span>
+                  <span className="font-semibold text-emerald-400">{moeda(p.valor_max)} (teto)</span>
                 </div>
-                <div className="text-xs text-zinc-500">Prazo: {p.prazo_dias} dia(s) · {p.stats.concluidos} serviços concluídos{p.stats.atrasados ? ` · ${p.stats.atrasados} atrasado(s)` : ""}</div>
-                {p.observacao && <p className="mt-1 text-zinc-700">{p.observacao}</p>}
+                <div className="text-xs text-texto-suave">Prazo: {p.prazo_dias} dia(s) · {p.stats.concluidos} serviços concluídos{p.stats.atrasados ? ` · ${p.stats.atrasados} atrasado(s)` : ""}</div>
+                {p.observacao && <p className="mt-1 text-texto">{p.observacao}</p>}
               </div>
               {chamada.status === "aberta" && (
                 <form action={escolherProposta} className="mt-3 flex items-end gap-2">
@@ -76,7 +76,7 @@ export default async function ChamadaPage(props: PageProps<"/cliente/chamadas/[i
           ))}
         </div>
       )}
-      <p className="mt-4 text-xs text-zinc-500">
+      <p className="mt-4 text-xs text-texto-suave">
         O teto é o máximo cobrado. Aumento só com justificativa e prova (foto ou nota fiscal da peça), aprovado por você.
       </p>
     </>

@@ -25,16 +25,16 @@ export default async function ChamadasPrestadorPage() {
             return (
               <Cartao key={c.id}>
                 <div className="flex items-start justify-between">
-                  <Link href={`/prestador/chamadas/${c.id}`} className="text-lg font-semibold text-blue-700 hover:underline">
+                  <Link href={`/prestador/chamadas/${c.id}`} className="text-lg font-semibold text-primaria hover:underline">
                     Chamada #{c.id}
                   </Link>
                   {minha ? <Etiqueta cor="green">Proposta enviada</Etiqueta> : <Etiqueta cor="amber">Sem proposta</Etiqueta>}
                 </div>
-                <div className="text-xs text-zinc-500">
+                <div className="text-xs text-texto-suave">
                   {c.veiculo.marca} {c.veiculo.modelo} {c.veiculo.ano} · {dist} km · {dataHoraBr(c.criado_em)}
                 </div>
-                <p className="mt-2 text-sm text-zinc-700">{c.descricao}</p>
-                <div className="mt-2 text-xs text-zinc-500">{c.propostas.length} proposta(s) de concorrentes</div>
+                <p className="mt-2 text-sm text-texto">{c.descricao}</p>
+                <div className="mt-2 text-xs text-texto-suave">{c.propostas.length} proposta(s) de concorrentes</div>
               </Cartao>
             );
           })}

@@ -29,13 +29,13 @@ export default async function AgendaPage() {
           {[...porDia.entries()].map(([dia, lista]) => (
             <Cartao key={dia}>
               <div className="mb-2 font-semibold">{dataBr(dia)}</div>
-              <ul className="divide-y divide-zinc-100 text-sm">
+              <ul className="divide-y divide-borda text-sm">
                 {lista.map((o) => (
                   <li key={o.id} className="flex items-center justify-between py-2">
-                    <Link href={`/prestador/os/${o.id}`} className="text-blue-700 hover:underline">
+                    <Link href={`/prestador/os/${o.id}`} className="text-primaria hover:underline">
                       OS #{o.id} · {o.servico?.nome ?? "Diagnóstico"} · {o.veiculo.marca} {o.veiculo.modelo}
                     </Link>
-                    <span className="flex items-center gap-2 text-xs text-zinc-500">
+                    <span className="flex items-center gap-2 text-xs text-texto-suave">
                       {o.servico ? `${o.servico.tempo_padrao_h} h` : "a definir"} <EtiquetaStatus status={o.status} />
                     </span>
                   </li>

@@ -33,7 +33,7 @@ export default async function NovaChamadaPage(props: PageProps<"/cliente/chamada
             <label className="flex items-center gap-2"><input type="checkbox" name="fotos_externas" defaultChecked className="h-4 w-4" /> Fotos externas anexadas (obrigatório)</label>
             <label className="flex items-center gap-2"><input type="checkbox" name="fotos_internas" className="h-4 w-4" /> Fotos internas anexadas (se possível)</label>
             <label className="flex items-center gap-2"><input type="checkbox" name="video" className="h-4 w-4" /> Vídeo anexado</label>
-            <p className="text-xs text-zinc-500">Nesta versão as fotos são simuladas por checkbox.</p>
+            <p className="text-xs text-texto-suave">Nesta versão as fotos são simuladas por checkbox.</p>
           </div>
           <Botao className="w-full">Enviar para as latoarias próximas</Botao>
         </form>
