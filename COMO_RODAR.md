@@ -78,3 +78,24 @@ Quando a estrutura do banco muda em uma nova versão, o app faz isso sozinho na 
 - **"npm não é reconhecido"**: feche e abra o terminal de novo (o Node foi instalado hoje e o terminal antigo não enxerga).
 - **Porta 3000 ocupada**: já existe um app rodando. Feche a outra janela preta e tente de novo.
 - **Tela em branco ou erro vermelho**: copie a mensagem da janela preta e cole na conversa com o Claude.
+
+### Atalhos de teste (sem senha)
+
+Só no modo de desenvolvimento (este computador). Escreva a palavra no campo e clique em entrar; a senha e o nome podem ficar em branco.
+
+| Cartão | Escreva no campo | Entra como |
+|---|---|---|
+| Cliente (campo CPF) | `cliente` | Ana Souza |
+| | `premium` | Carlos Lima (Premium) |
+| | `garagem` | Garagem Ilha Motors |
+| | `locador` | Rafael Dias (alugou um carro) |
+| | `locatario` | João Pereira (dono dos carros, vê faturamento) |
+| | `policial` | Sd. Marcos Teixeira (vê "Viaturas (PM)") |
+| | `novo` | Marina Costa (pedido de aluguel pendente) |
+| Prestador (campo CNPJ) | `prestador` | AutoCenter Trindade: Admin = Roberta, Funcionário = Marcelo |
+| | `oficina` | Oficina do Zé: Admin, Funcionário = Marcos |
+| Frotista (campo CNPJ) | `locadora` | Car Locações: Admin = Luciana, Funcionário = Beto |
+| | `pm` | 1º BPM: Admin = Cap. Almeida (comando), Funcionário = Sd. Paulo |
+| | `empresa` | Rota Sul: Admin = Marta, Funcionário = Joel |
+
+Nos cartões Prestador e Frotista, marque **Admin** ou **Funcionário** antes de entrar. Esses atalhos ficam em `app/src/lib/acesso.ts` e devem ser apagados antes de usar o app com gente de verdade.

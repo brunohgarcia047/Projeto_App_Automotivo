@@ -12,11 +12,38 @@ const norm = (t: string) =>
   t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 const agora = () => new Date().toISOString();
 
+// ---------- ATALHOS DE TESTE (provisório) ----------
+// Em desenvolvimento, digitar a palavra no campo CPF/CNPJ entra direto no perfil, sem senha.
+// Antes de qualquer piloto com gente de verdade: apagar este bloco e os "if (atalho...)" abaixo.
+const TESTE_ATIVO = process.env.NODE_ENV !== "production";
+const ATALHO_CLIENTE: Record<string, string> = {
+  cliente: "123.456.789-00", // Ana Souza
+  premium: "987.654.321-00", // Carlos Lima (Premium)
+  garagem: "12.345.678/0001-90", // Garagem Ilha Motors
+  locador: "444.555.666-77", // Rafael Dias: alugou o carro
+  locatario: "111.222.333-44", // João Pereira: dono dos carros, vê faturamento
+  proprietario: "111.222.333-44",
+  policial: "101.101.101-01", // Sd. Marcos Teixeira
+  novo: "555.666.777-88", // Marina Costa: pedido de aluguel pendente
+};
+const ATALHO_PRESTADOR: Record<string, [string, string]> = { prestador: ["11.111.111/0001-11", "Roberta|Marcelo"], oficina: ["01.000.000/0001-00", "Admin|Marcos"] };
+const ATALHO_FROTA: Record<string, [string, string]> = {
+  locadora: ["Luciana Prado", "Beto Mecânico"], // Car Locações
+  pm: ["Cap. Almeida", "Sd. Paulo"], // 1º BPM
+  empresa: ["Marta Souza", "Joel Mecânico"], // Rota Sul
+};
+const chaveAtalho = (t: string) => norm(t).replace(/[^a-z]/g, "");
+
 export type PapelLogin = "admin" | "funcionario";
 export interface Resultado<T> { ok: boolean; erro?: string; dado?: T }
 
 // ---------- Cliente (CPF ou CNPJ de garagem + senha) ----------
 export function loginCliente(documento: string, senha: string): Resultado<number> {
+  const atalho = TESTE_ATIVO ? ATALHO_CLIENTE[chaveAtalho(documento)] : undefined;
+  if (atalho) {
+    const c = clientePorDocumento(atalho);
+    if (c) return { ok: true, dado: c.id };
+  }
   const dig = soDigitos(documento);
   if (dig.length < 11) return { ok: false, erro: "Informe o CPF completo." };
   const linhas = db().prepare("SELECT id, documento, senha_hash FROM clientes WHERE documento != ''").all() as unknown as { id: number; documento: string; senha_hash: string }[];
@@ -43,6 +70,17 @@ export function clientePorDocumento(documento: string): { id: number; senha_hash
 
 // ---------- Prestador (CNPJ + Admin ou Funcionário) ----------
 export function loginPrestador(cnpj: string, papel: PapelLogin, nome: string, senha: string): Resultado<{ prestadorId: number; funcionarioId?: number }> {
+  const atalho = TESTE_ATIVO ? ATALHO_PRESTADOR[chaveAtalho(cnpj)] : undefined;
+  if (atalho) {
+    const [doc, nomes] = atalho;
+    const [nomeAdmin, nomeFunc] = nomes.split("|");
+    const p = (db().prepare("SELECT id, documento FROM prestadores WHERE documento != ''").all() as unknown as { id: number; documento: string }[]).find((x) => soDigitos(x.documento) === soDigitos(doc));
+    if (p) {
+      if (papel === "admin") return { ok: true, dado: { prestadorId: p.id } };
+      const f = (db().prepare("SELECT id, nome FROM funcionarios WHERE prestador_id = ? AND ativo = 1").all(p.id) as unknown as { id: number; nome: string }[]).find((x) => norm(x.nome).startsWith(norm(nomeFunc || nomeAdmin)));
+      if (f) return { ok: true, dado: { prestadorId: p.id, funcionarioId: f.id } };
+    }
+  }
   const dig = soDigitos(cnpj);
   const erroGeral = "CNPJ, nome ou senha incorretos.";
   if (dig.length < 14) return { ok: false, erro: "Informe o CNPJ completo." };
@@ -81,6 +119,12 @@ export function definirSenhaFuncionario(id: number, senha: string) {
 
 // ---------- Frotista (CNPJ + Admin ou Funcionário) ----------
 export function loginFrota(cnpj: string, papel: PapelLogin, nome: string, senha: string): Resultado<number> {
+  const atalho = TESTE_ATIVO ? ATALHO_FROTA[chaveAtalho(cnpj)] : undefined;
+  if (atalho) {
+    const alvo = norm(papel === "admin" ? atalho[0] : atalho[1]);
+    const u = (db().prepare("SELECT id, nome FROM usuarios_frota WHERE ativo = 1").all() as unknown as { id: number; nome: string }[]).find((x) => norm(x.nome) === alvo);
+    if (u) return { ok: true, dado: u.id };
+  }
   const dig = soDigitos(cnpj);
   const erroGeral = "CNPJ, nome ou senha incorretos.";
   if (dig.length < 14) return { ok: false, erro: "Informe o CNPJ completo." };

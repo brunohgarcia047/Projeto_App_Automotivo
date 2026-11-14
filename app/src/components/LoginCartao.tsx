@@ -50,19 +50,19 @@ export function LoginCartao({
       {erro && <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-xs text-red-300">{erro}</p>}
       {aberto && modo === "cliente" && (
         <>
-          <input name="documento" required inputMode="numeric" autoComplete="username" placeholder="CPF" className={classeInput} />
-          <input name="senha" type="password" required autoComplete="current-password" placeholder="Senha" className={classeInput} />
+          <input name="documento" required autoComplete="username" placeholder="CPF" className={classeInput} />
+          <input name="senha" type="password" autoComplete="current-password" placeholder="Senha" className={classeInput} />
         </>
       )}
       {aberto && modo === "empresa" && (
         <>
-          <input name="cnpj" required inputMode="numeric" value={cnpj} onChange={(e) => setCnpj(e.target.value)} placeholder="CNPJ da empresa" className={classeInput} />
+          <input name="cnpj" required value={cnpj} onChange={(e) => setCnpj(e.target.value)} placeholder="CNPJ da empresa" className={classeInput} />
           <div className="flex gap-4 text-sm">
             <label className="flex items-center gap-1.5"><input type="radio" name="papel" value="admin" checked={papel === "admin"} onChange={() => setPapel("admin")} /> Admin</label>
             <label className="flex items-center gap-1.5"><input type="radio" name="papel" value="funcionario" checked={papel === "funcionario"} onChange={() => setPapel("funcionario")} /> Funcionário</label>
           </div>
-          <input name="nome" required autoComplete="username" placeholder="Seu nome" className={classeInput} />
-          <input name="senha" type="password" required autoComplete="current-password" placeholder="Senha" className={classeInput} />
+          <input name="nome" autoComplete="username" placeholder="Seu nome" className={classeInput} />
+          <input name="senha" type="password" autoComplete="current-password" placeholder="Senha" className={classeInput} />
         </>
       )}
       <button
