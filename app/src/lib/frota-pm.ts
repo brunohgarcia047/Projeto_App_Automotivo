@@ -68,10 +68,10 @@ export function obterPolicialPorConvite(codigo: string): Policial | undefined {
   return db().prepare("SELECT * FROM policiais WHERE convite = ?").get(codigo.trim()) as unknown as Policial | undefined;
 }
 
-export function ativarPolicial(codigo: string, senha: string): boolean {
+export function ativarPolicial(codigo: string, senha: string, cpf?: string): boolean {
   const p = obterPolicialPorConvite(codigo);
   if (!p || !p.ativo || p.senha_hash || senha.length < 6) return false;
-  db().prepare("UPDATE policiais SET senha_hash = ?, ativado_em = ? WHERE id = ?").run(hashSenha(senha), agora(), p.id);
+  db().prepare("UPDATE policiais SET senha_hash = ?, ativado_em = ?, cpf = CASE WHEN cpf = '' THEN ? ELSE cpf END WHERE id = ?").run(hashSenha(senha), agora(), cpf ?? "", p.id);
   return true;
 }
 

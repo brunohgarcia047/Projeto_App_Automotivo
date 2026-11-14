@@ -21,8 +21,14 @@ export default async function CadastroPage(props: PageProps<"/cadastro">) {
           <Campo rotulo="Telefone (WhatsApp)">
             <input name="telefone" required className={classeInput} placeholder="(48) 99999-0000" />
           </Campo>
-          <Campo rotulo="CPF ou CNPJ" ajuda="CNPJ identifica garagem ou frota.">
-            <input name="documento" className={classeInput} placeholder="000.000.000-00" defaultValue={inv?.cpf} />
+          <Campo rotulo="CPF ou CNPJ" ajuda="É o seu login. CNPJ identifica garagem ou frota.">
+            <input name="documento" required className={classeInput} placeholder="000.000.000-00" defaultValue={inv?.cpf} />
+          </Campo>
+          <Campo rotulo="Crie sua senha (mínimo 6 caracteres)">
+            <input name="senha" type="password" required minLength={6} autoComplete="new-password" className={classeInput} />
+          </Campo>
+          <Campo rotulo="Repita a senha">
+            <input name="confirma" type="password" required minLength={6} autoComplete="new-password" className={classeInput} />
           </Campo>
           <Campo rotulo="Convite da locadora (opcional)" ajuda="Link ou QR code que a locadora gerou para você.">
             <input name="convite" className={classeInput} defaultValue={typeof convite === "string" ? convite : ""} placeholder="BALCAO-..." />

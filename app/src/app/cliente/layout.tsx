@@ -2,25 +2,30 @@ import Link from "next/link";
 import { Navegacao } from "@/components/Navegacao";
 import { obterCliente } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
+import { policialDoCliente, proprietarioDoCliente } from "@/lib/acesso";
 
 export default async function ClienteLayout({ children }: LayoutProps<"/cliente">) {
   const s = await exigirSessao("cliente");
   const cliente = obterCliente(s.id);
+  const links = [
+    { href: "/cliente", rotulo: "Início" },
+    { href: "/cliente/buscar", rotulo: "Buscar" },
+    { href: "/cliente/favoritos", rotulo: "Favoritos" },
+    { href: "/cliente/promocoes", rotulo: "Promoções" },
+    { href: "/cliente/anuncios", rotulo: "Comprar carro" },
+    { href: "/cliente/locacao", rotulo: "Alugar" },
+    { href: "/cliente/os", rotulo: "Meus pedidos" },
+    { href: "/cliente/conta", rotulo: "Conta" },
+  ];
+  // Abas extras que só aparecem para quem tem o vínculo (mesmo CPF): carro cadastrado por locadora e perfil PM.
+  if (proprietarioDoCliente(s.id)) links.splice(6, 0, { href: "/cliente/locadora", rotulo: "Meus carros na locadora" });
+  if (policialDoCliente(s.id)) links.splice(6, 0, { href: "/policial", rotulo: "Viaturas (PM)" });
   return (
     <>
       <Navegacao
         titulo="Cliente"
         usuario={cliente?.nome ?? ""}
-        links={[
-          { href: "/cliente", rotulo: "Início" },
-          { href: "/cliente/buscar", rotulo: "Buscar" },
-          { href: "/cliente/favoritos", rotulo: "Favoritos" },
-          { href: "/cliente/promocoes", rotulo: "Promoções" },
-          { href: "/cliente/anuncios", rotulo: "Comprar carro" },
-          { href: "/cliente/locacao", rotulo: "Alugar" },
-          { href: "/cliente/os", rotulo: "Meus pedidos" },
-          { href: "/cliente/conta", rotulo: "Conta" },
-        ]}
+        links={links}
       />
       <main className="mx-auto w-full max-w-6xl px-4 py-8 pb-24">{children}</main>
       {/* Botão vermelho fixo de Emergência (seção 4) */}

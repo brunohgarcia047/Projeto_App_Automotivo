@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { definirSenhaFuncionario } from "@/lib/acesso";
 import { revalidatePath } from "next/cache";
 import { exigirSessao } from "@/lib/sessao";
 import {
@@ -332,7 +333,9 @@ export async function adicionarServicoOutros(formData: FormData) {
 export async function cadastrarFuncionario(formData: FormData) {
   const s = await exigirSessao("prestador");
   const nome = String(formData.get("nome") ?? "").trim();
+  const senha = String(formData.get("senha") ?? "");
   if (!nome) redirect("/prestador/funcionarios?erro=Informe+o+nome");
+  if (senha.length < 6) redirect("/prestador/funcionarios?erro=A+senha+do+funcionario+precisa+ter+pelo+menos+6+caracteres");
   const id = criarFuncionario({
     prestador_id: s.id,
     nome,
@@ -343,6 +346,7 @@ export async function cadastrarFuncionario(formData: FormData) {
     pode_vistoriar: formData.get("pode_vistoriar") === "on",
     pode_financeiro: formData.get("pode_financeiro") === "on",
   });
+  definirSenhaFuncionario(id, senha);
   revalidatePath("/prestador/funcionarios");
   redirect(`/prestador/funcionarios?novo=${id}`);
 }

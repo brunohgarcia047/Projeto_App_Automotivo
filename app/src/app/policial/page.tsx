@@ -1,15 +1,14 @@
 import { entregarViaturaAction, paneAction, relatarProblemaPolicialAction, retirarViaturaAction } from "@/actions/frota-pm";
 import { obterFrotista, vinculoAtual } from "@/lib/frota";
-import { TIPO_PROBLEMA_LABEL, obterPolicial, viaturaDoPolicial, type TipoProblema } from "@/lib/frota-pm";
-import { exigirSessao } from "@/lib/sessao";
+import { TIPO_PROBLEMA_LABEL, viaturaDoPolicial, type TipoProblema } from "@/lib/frota-pm";
+import { exigirPolicial } from "@/lib/sessao-frota";
 import { dataHoraBr } from "@/lib/orcamento";
 import { ChecklistFrota } from "@/components/VistoriaFrota";
 import { Aviso, Botao, Campo, Cartao, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 // Tela do policial: bem simples. Retirar viatura (QR code), relatar problema, botão PANE e entregar viatura.
 export default async function PolicialHome(props: PageProps<"/policial">) {
-  const s = await exigirSessao("policial");
-  const p = obterPolicial(s.id)!;
+  const p = await exigirPolicial();
   const f = obterFrotista(p.frotista_id)!;
   const sp = await props.searchParams;
   const v = viaturaDoPolicial(p.id);

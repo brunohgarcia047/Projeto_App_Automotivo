@@ -2,19 +2,19 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { definirSessao, exigirSessao } from "@/lib/sessao";
-import { exigirComando, exigirFrota } from "@/lib/sessao-frota";
+import { exigirComando, exigirFrota, exigirPolicial } from "@/lib/sessao-frota";
+import { clientePorDocumento, definirSenhaCliente, soDigitos } from "@/lib/acesso";
+import { criarCliente } from "@/lib/repo";
 import { obterTarefa } from "@/lib/frota";
 import {
   acionarPane,
   alternarPolicial,
   ativarPolicial,
   atualizarContatoMecanico,
-  autenticarPolicial,
   encaminharParaLicitacao,
   entregarViatura,
   importarPoliciais,
-  obterPolicial,
+  obterPolicialPorConvite,
   relatarProblemaPolicial,
   retirarViatura,
   type TipoProblema,
@@ -27,31 +27,32 @@ function check(f: FormData): Record<string, boolean> {
   return c;
 }
 
-// ---------- Acesso do policial (perfil PM, separado do perfil pessoal) ----------
-export async function entrarComoPolicial(formData: FormData) {
-  const id = Number(formData.get("id"));
-  const r = autenticarPolicial(id, String(formData.get("senha") ?? ""));
-  if (!r.ok) redirect(`/?erro_pm=${encodeURIComponent(r.erro ?? "Acesso negado.")}`);
-  await definirSessao({ perfil: "policial", id });
-  redirect("/policial");
-}
-
-// O comando cadastra; cada policial recebe um convite para ativar o acesso e criar a senha.
+// O comando (sargento) cadastra; o policial recebe o convite, aceita criando a senha e passa a entrar
+// pelo login de Cliente (CPF e senha). O perfil PM aparece como uma área extra dentro do perfil dele.
 export async function ativarAcessoAction(formData: FormData) {
   const codigo = String(formData.get("codigo") ?? "").trim();
   const senha = String(formData.get("senha") ?? "");
   const confirma = String(formData.get("confirma") ?? "");
-  if (senha !== confirma) redirect(`/ativar?codigo=${encodeURIComponent(codigo)}&erro=As+senhas+nao+conferem`);
-  if (!ativarPolicial(codigo, senha)) redirect(`/ativar?codigo=${encodeURIComponent(codigo)}&erro=Convite+invalido,+ja+usado,+perfil+desativado+ou+senha+com+menos+de+6+caracteres`);
+  const cpf = String(formData.get("cpf") ?? "").trim();
+  const volta = (erro: string) => redirect(`/ativar?codigo=${encodeURIComponent(codigo)}&erro=${encodeURIComponent(erro)}`);
+  const p = obterPolicialPorConvite(codigo);
+  if (!p) volta("Convite inválido.");
+  if (soDigitos(cpf).length < 11) volta("Informe o CPF completo.");
+  if (p!.cpf && soDigitos(p!.cpf) !== soDigitos(cpf)) volta("O CPF não confere com o cadastro feito pelo comando.");
+  if (senha !== confirma) volta("As senhas não conferem.");
+  if (!ativarPolicial(codigo, senha, cpf)) volta("Convite já usado, perfil desativado ou senha com menos de 6 caracteres.");
+  // Cria o perfil de cliente com o mesmo CPF (se ainda não existir) para o policial entrar pelo login de Cliente.
+  const existente = clientePorDocumento(cpf);
+  if (!existente) {
+    const id = criarCliente({ nome: p!.nome, telefone: "", email: "", documento: cpf, cidade: "Blumenau" });
+    definirSenhaCliente(id, senha);
+  } else if (!existente.senha_hash) {
+    definirSenhaCliente(existente.id, senha);
+  }
   redirect("/?ativado=1");
 }
 
-async function policialLogado() {
-  const s = await exigirSessao("policial");
-  const p = obterPolicial(s.id);
-  if (!p || !p.ativo) redirect("/");
-  return p;
-}
+const policialLogado = exigirPolicial;
 
 export async function retirarViaturaAction(formData: FormData) {
   const p = await policialLogado();

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { definirSenhaUsuarioFrota } from "@/lib/acesso";
 import { revalidatePath } from "next/cache";
 import { exigirFrota } from "@/lib/sessao-frota";
 import {
@@ -318,7 +319,10 @@ export async function criarUsuarioFrotaAction(formData: FormData) {
   const nome = String(formData.get("nome") ?? "").trim();
   const papel = String(formData.get("papel")) as PapelFrota;
   if (!nome || !["admin", "mecanico"].includes(papel)) redirect("/frota/usuarios?erro=Informe+nome+e+perfil");
+  const senha = String(formData.get("senha") ?? "");
+  if (senha.length < 6) redirect("/frota/usuarios?erro=A+senha+precisa+ter+pelo+menos+6+caracteres");
   const id = criarUsuarioFrota({ frotista_id: ctx.frota.id, nome, cpf: String(formData.get("cpf") ?? "").trim(), papel });
+  definirSenhaUsuarioFrota(id, senha);
   revalidatePath("/frota/usuarios");
   redirect(`/frota/usuarios?novo=${id}`);
 }

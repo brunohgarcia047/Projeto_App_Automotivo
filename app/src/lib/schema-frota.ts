@@ -33,6 +33,7 @@ export const TABELAS_FROTA = `
     papel TEXT NOT NULL,
     ativo INTEGER NOT NULL DEFAULT 1,
     convite TEXT NOT NULL DEFAULT '',
+    senha_hash TEXT NOT NULL DEFAULT '',
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS proprietarios (

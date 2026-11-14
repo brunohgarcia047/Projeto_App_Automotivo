@@ -318,3 +318,22 @@ Decisões técnicas: banco versão 4; oficina própria é um prestador marcado c
 
 Fora do escopo (pendências do arquivo, não programadas): Pix Cobrança com baixa automática; periodicidade da taxa fixa do proprietário (hoje configurável: semanal, mensal ou trimestral) a confirmar com a Car Locações; autorização por escrito da PM para usar o nome na divulgação; formato de contratação da PM por órgão público.
 Simplificações que continuam: fotos, vídeos e PDF são nomes de arquivo ou caixas de marcação; leitura de documentos por IA é uma comparação de campos digitados; QR code é o código impresso digitado; GPS é fixo; não há notificações push.
+
+## 8. Sessão de 2026-11-13/14: nova tela de entrada (documento `atualização_pagina.inicial.do.app.md`)
+
+Alterações de textos, ícones e login da tela de entrada, todas concluídas e testadas:
+
+| # | Alteração | Situação |
+|---|---|---|
+| 1 | Cartão **Cliente**: texto novo, seletor de perfis apagado, botão "Entrar como cliente" abre CPF + senha, link de cadastro mantido | feito |
+| 2 | Cartão **Prestador de serviço**: título, texto, seletor apagado, login por CNPJ (salvo no aparelho) + Admin ou Funcionário + nome + senha, link "Sou novo, quero me cadastrar" levando a `/cadastro/prestador` | feito |
+| 3 | Cartão **Frotista**: texto, seletor apagado, botão azul "Entrar como Frotista", mesmo login por CNPJ, link para `/cadastro/frotista` | feito |
+| 4 | Cartão **Policial** e cartão **Proprietário** retirados da tela. Os dois entram pelo login de Cliente (mesmo CPF) | feito |
+| 5 | Proprietário: nova aba "Meus carros na locadora" no perfil do cliente, só aparece para quem tem carro cadastrado por locadora | feito |
+| 6 | Policial: aba "Viaturas (PM)" no perfil do cliente, só para policial com convite aceito. Ativação em `/ativar` agora pede o CPF e cria o perfil de cliente com a mesma senha | feito |
+| 7 | Cartão **Administrador**: texto apagado, botão mantido | feito |
+| 8 | Acessos de teste guardados no seed (`seed-frota.ts`), nunca na tela; senhas listadas em `COMO_RODAR.md` | feito |
+
+Decisões técnicas: banco versão 5 (colunas `senha_hash` em clientes, funcionarios e usuarios_frota; `documento`, `admin_nome` e `admin_senha_hash` em prestadores); senhas só com hash (scrypt); login por CPF/CNPJ comparado só pelos números; arquivo novo `src/lib/acesso.ts` concentra os logins e os vínculos (policial e proprietário por CPF); sessão ganhou `funcionario` opcional para o prestador; funcionário do prestador vê menu reduzido (painel, agenda e financeiro se tiver permissão); Admin do frotista vale para administrador e comando da PM, Funcionário vale para mecânico; formulários de funcionário (prestador) e de usuário (frotista) passaram a pedir senha.
+
+Pendências conhecidas: o funcionário do prestador só tem o menu reduzido, as telas de administrador ainda abrem se ele digitar o endereço (bloqueio de verdade fica para a autenticação final); o texto de topo "Protótipo v0.3 (spec v9)... Não há senha nesta versão." foi mantido por pedido do documento.

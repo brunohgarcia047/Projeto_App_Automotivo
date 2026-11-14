@@ -38,8 +38,8 @@ export function semearFrota(db: DatabaseSync) {
   const insU = "INSERT INTO usuarios_frota (frotista_id, nome, cpf, papel, ativo, convite, criado_em) VALUES (?,?,?,?,1,?,?)";
   run(insU, f1, "Luciana Prado", "100.100.100-10", "admin", "FR1-0001", agora);
   run(insU, f1, "Beto Mecânico", "100.100.100-11", "mecanico", "FR1-0002", agora);
-  run(insU, f2, "Cap. Almeida (comando)", "200.200.200-20", "comando", "FR2-0001", agora);
-  run(insU, f2, "Sd. Paulo (mecânico do batalhão)", "200.200.200-21", "mecanico", "FR2-0002", agora);
+  run(insU, f2, "Cap. Almeida", "200.200.200-20", "comando", "FR2-0001", agora);
+  run(insU, f2, "Sd. Paulo", "200.200.200-21", "mecanico", "FR2-0002", agora);
   run(insU, f3, "Marta Souza", "300.300.300-30", "admin", "FR3-0001", agora);
   run(insU, f3, "Joel Mecânico", "300.300.300-31", "mecanico", "FR3-0002", agora);
 
@@ -207,4 +207,29 @@ export function semearFrota(db: DatabaseSync) {
 
   // ---------- Pedido direto de peça do mecânico (aparece no financeiro do administrador) ----------
   db.prepare("INSERT INTO pedidos_compra (prestador_id, peca_id, quantidade, status, os_id, veiculo_frota_id, tarefa_id, criado_em) VALUES (?,?,?,'pedido',NULL,?,?,?)").run(of1, 10, 1, v3, t1, iso(-1));
+
+  // ---------- Acessos de teste (login por CPF/CNPJ + senha). Ficam só aqui, não aparecem na tela. ----------
+  // Cliente: Ana Souza (CPF 123.456.789-00) · senha cliente123
+  db.prepare("UPDATE clientes SET senha_hash = ? WHERE documento = ?").run(hashSenha("cliente123"), "123.456.789-00");
+  // Proprietário de carro da locadora entra como cliente: João Pereira (CPF 111.222.333-44) · senha cliente123
+  const joao = run(insC, "João Pereira", "(47) 99111-0001", "joao@exemplo.com", "111.222.333-44", "Blumenau", -26.9194, -49.0661, -26.92, -49.07, 0, "JOAO0001", agora);
+  db.prepare("UPDATE clientes SET senha_hash = ? WHERE id = ?").run(hashSenha("cliente123"), joao);
+  // Policial com convite aceito entra como cliente: Sd. Marcos Teixeira (CPF 101.101.101-01) · senha pm1234
+  const marcos = run(insC, "Sd. Marcos Teixeira", "(47) 99111-0101", "", "101.101.101-01", "Blumenau", -26.9194, -49.0661, -26.92, -49.07, 0, "MARCOS01", agora);
+  db.prepare("UPDATE clientes SET senha_hash = ? WHERE id = ?").run(hashSenha("pm1234"), marcos);
+  // Os demais clientes de exemplo (Carlos, Garagem Ilha Motors, Rafael, Marina, Ricardo) também usam a senha cliente123
+  db.prepare("UPDATE clientes SET senha_hash = ? WHERE senha_hash = ''").run(hashSenha("cliente123"));
+  // Prestador: AutoCenter Trindade (CNPJ 11.111.111/0001-11) · admin Roberta / prestador123 · funcionário Marcelo / func1234
+  db.prepare("UPDATE prestadores SET documento = ?, admin_nome = ?, admin_senha_hash = ? WHERE id = 2").run("11.111.111/0001-11", "Roberta", hashSenha("prestador123"));
+  // Demais prestadores de exemplo: CNPJ NN.000.000/0001-00 (NN = número do prestador, 01 a 21), administrador "Admin", senha prestador123
+  {
+    const hashPrest = hashSenha("prestador123");
+    const lista = db.prepare("SELECT id FROM prestadores WHERE frotista_id IS NULL AND documento = ''").all() as unknown as { id: number }[];
+    for (const p of lista) db.prepare("UPDATE prestadores SET documento = ?, admin_nome = ?, admin_senha_hash = ? WHERE id = ?").run(`${String(p.id).padStart(2, "0")}.000.000/0001-00`, "Admin", hashPrest, p.id);
+  }
+  const marcelo = run("INSERT INTO funcionarios (prestador_id, nome, cpf, celular, funcao, ativo, pode_aprovar_retificacao, pode_vistoriar, pode_financeiro, codigo_convite, criado_em) VALUES (2,?,?,?,?,1,0,1,0,?,?)", "Marcelo", "555.555.555-55", "(48) 99999-0005", "Mecânico", "AC-0002", agora);
+  db.prepare("UPDATE funcionarios SET senha_hash = ? WHERE id = ?").run(hashSenha("func1234"), marcelo);
+  // Frotistas (Car Locações, 1º BPM, Rota Sul): todos os usuários de exemplo com a senha frota123
+  const hashFrota = hashSenha("frota123");
+  db.prepare("UPDATE usuarios_frota SET senha_hash = ?").run(hashFrota);
 }

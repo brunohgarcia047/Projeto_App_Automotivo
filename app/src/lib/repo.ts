@@ -72,7 +72,7 @@ export function alternarPremium(clienteId: number) {
   db().prepare("UPDATE clientes SET premium = CASE WHEN premium = 1 THEN 0 ELSE 1 END WHERE id = ?").run(clienteId);
 }
 
-function coordenadasCidade(cidade: string): { lat: number; lng: number } {
+export function coordenadasCidade(cidade: string): { lat: number; lng: number } {
   const c = cidade.toLowerCase();
   if (c.includes("são josé") || c.includes("sao jose")) return { lat: -27.6136, lng: -48.6366 };
   if (c.includes("palhoça") || c.includes("palhoca")) return { lat: -27.6386, lng: -48.6703 };

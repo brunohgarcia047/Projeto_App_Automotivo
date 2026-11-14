@@ -1,19 +1,23 @@
 import { carrosDoProprietario, extratoProprietario, obterProprietario } from "@/lib/frota-locacao";
 import { obterFrotista } from "@/lib/frota";
 import { exigirSessao } from "@/lib/sessao";
+import { proprietarioDoCliente } from "@/lib/acesso";
+import { redirect } from "next/navigation";
 import { dataBr, moeda } from "@/lib/orcamento";
 import { Cartao, Etiqueta, Subtitulo, Titulo } from "@/components/ui";
 
 // Perfil do proprietário: só consulta. Sem localização, sem dados dos motoristas e sem dados da operação.
-export default async function ProprietarioHome() {
-  const s = await exigirSessao("proprietario");
-  const p = obterProprietario(s.id)!;
+export default async function MeusCarrosNaLocadora() {
+  const s = await exigirSessao("cliente");
+  const achado = proprietarioDoCliente(s.id);
+  const p = achado ? obterProprietario(achado.id) : undefined;
+  if (!p) redirect("/cliente");
   const f = obterFrotista(p.frotista_id)!;
   const carros = carrosDoProprietario(p.id);
   const semanas = extratoProprietario(p.id, 4);
   return (
     <>
-      <Titulo sub="Consulta dos seus carros e do extrato semanal. Você não vê localização, motoristas nem dados da operação.">Olá, {p.nome.split(" ")[0]}</Titulo>
+      <Titulo sub="Consulta dos seus carros e do extrato semanal. Você não vê localização, motoristas nem dados da operação.">Meus carros na locadora · {f.nome}</Titulo>
       <div className="mb-6 grid gap-3 sm:grid-cols-2">
         {carros.map((c) => (
           <Cartao key={c.id}>

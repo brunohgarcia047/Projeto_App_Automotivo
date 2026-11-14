@@ -1,5 +1,5 @@
 import { Navegacao } from "@/components/Navegacao";
-import { obterPrestador } from "@/lib/repo";
+import { obterFuncionario, obterPrestador } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
 import { ABAS_PRESTADOR } from "@/lib/tipos";
 
@@ -7,6 +7,7 @@ import { ABAS_PRESTADOR } from "@/lib/tipos";
 export default async function PrestadorLayout({ children }: LayoutProps<"/prestador">) {
   const s = await exigirSessao("prestador");
   const p = obterPrestador(s.id);
+  const func = s.funcionario ? obterFuncionario(s.funcionario) : undefined;
   const cat = p?.categoria ?? "oficina";
   const links: { href: string; rotulo: string }[] = [{ href: "/prestador", rotulo: "Painel" }];
   if (cat === "posto") {
@@ -15,6 +16,16 @@ export default async function PrestadorLayout({ children }: LayoutProps<"/presta
     links.push({ href: "/prestador/laudos", rotulo: "Laudos" });
   } else {
     links.push({ href: "/prestador/agenda", rotulo: "Agenda" });
+  }
+  if (func) {
+    // Funcionário: vê o trabalho do dia; financeiro só com a permissão dada pelo administrador.
+    if (func.pode_financeiro) links.push({ href: "/prestador/financeiro", rotulo: "Financeiro" });
+    return (
+      <>
+        <Navegacao titulo="Prestador · funcionário" usuario={`${func.nome} · ${p?.nome ?? ""}`} links={links} />
+        <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
+      </>
+    );
   }
   if (ABAS_PRESTADOR.chamadas.includes(cat)) links.push({ href: "/prestador/chamadas", rotulo: "Chamadas (leilão)" });
   if (ABAS_PRESTADOR.estoque.includes(cat)) links.push({ href: "/prestador/estoque", rotulo: "Estoque" });

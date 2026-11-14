@@ -1,6 +1,8 @@
 // Contexto do usuário de frotista logado: usuário, empresa, módulos ligados e permissões do papel.
 import { redirect } from "next/navigation";
 import { exigirSessao } from "./sessao";
+import { policialDoCliente } from "./acesso";
+import { obterPolicial } from "./frota-pm";
 import { modulosAtivos, obterFrotista, obterUsuarioFrota, permissoesDe } from "./frota";
 import type { Frotista, Permissoes, UsuarioFrota } from "./frota-tipos";
 
@@ -29,4 +31,13 @@ export async function exigirComando(): Promise<ContextoFrota> {
   const ctx = await exigirFrota({ modulo: "turno" });
   if (ctx.usuario.papel !== "comando" && !ctx.perm.gestao) redirect("/frota");
   return ctx;
+}
+
+// O policial entra pelo login de Cliente (CPF e senha). Se o CPF tem perfil PM ativo, ele vê as viaturas.
+export async function exigirPolicial() {
+  const s = await exigirSessao("cliente");
+  const achado = policialDoCliente(s.id);
+  const p = achado ? obterPolicial(achado.id) : undefined;
+  if (!p || !p.ativo) redirect("/cliente");
+  return p;
 }

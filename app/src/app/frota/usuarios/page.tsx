@@ -15,7 +15,7 @@ export default async function UsuariosFrotaPage(props: PageProps<"/frota/usuario
         Usuários da empresa
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {novo && <Aviso tipo="sucesso">Login criado para {novo.nome}. Código de ativação: <span className="font-mono font-bold">{novo.convite}</span> (na versão final vai por convite).</Aviso>}
+      {novo && <Aviso tipo="sucesso">Login criado para {novo.nome}. Ele entra pelo CNPJ da empresa com o nome e a senha definidos.</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <Cartao className="lg:col-span-2">
           <table className="w-full text-sm">
@@ -42,6 +42,7 @@ export default async function UsuariosFrotaPage(props: PageProps<"/frota/usuario
           <form action={criarUsuarioFrotaAction} className="space-y-2">
             <Campo rotulo="Nome"><input name="nome" required className={classeInput} /></Campo>
             <Campo rotulo="CPF"><input name="cpf" className={classeInput} /></Campo>
+            <Campo rotulo="Senha (mínimo 6 caracteres)"><input name="senha" type="password" required minLength={6} autoComplete="new-password" className={classeInput} /></Campo>
             <Campo rotulo="Perfil">
               <select name="papel" className={classeInput}>{(["admin", "mecanico"] as PapelFrota[]).map((p) => <option key={p} value={p}>{PAPEL_LABEL[p]}</option>)}</select>
             </Campo>

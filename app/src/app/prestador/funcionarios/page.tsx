@@ -73,6 +73,7 @@ export default async function FuncionariosPage(props: PageProps<"/prestador/func
             <Campo rotulo="CPF"><input name="cpf" className={classeInput} /></Campo>
             <Campo rotulo="Celular"><input name="celular" className={classeInput} /></Campo>
             <Campo rotulo="Função"><input name="funcao" className={classeInput} placeholder="Mecânico, auxiliar, atendente..." /></Campo>
+            <Campo rotulo="Senha de acesso (mínimo 6 caracteres)" ajuda="Ele entra pelo CNPJ da empresa, escolhendo Funcionário, com o nome e esta senha."><input name="senha" type="password" required minLength={6} autoComplete="new-password" className={classeInput} /></Campo>
             <div className="space-y-1 text-sm">
               <label className="flex items-center gap-2"><input type="checkbox" name="pode_aprovar_retificacao" className="h-4 w-4" /> Pode retificar OS</label>
               <label className="flex items-center gap-2"><input type="checkbox" name="pode_vistoriar" defaultChecked className="h-4 w-4" /> Pode fazer vistorias</label>

@@ -6,7 +6,7 @@ import { CONFIG_PADRAO } from "./config";
 import { TABELAS_FROTA } from "./schema-frota";
 import { semearFrota } from "./seed-frota";
 
-export const VERSAO_SCHEMA = 4;
+export const VERSAO_SCHEMA = 5;
 
 export function versaoAtual(db: DatabaseSync): number {
   db.exec("CREATE TABLE IF NOT EXISTS meta (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)");
@@ -41,6 +41,7 @@ export function criarTabelas(db: DatabaseSync) {
     premium INTEGER NOT NULL DEFAULT 0,
     codigo_indicacao TEXT NOT NULL DEFAULT '',
     indicado_por INTEGER,
+    senha_hash TEXT NOT NULL DEFAULT '',
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS veiculos (
@@ -91,6 +92,9 @@ export function criarTabelas(db: DatabaseSync) {
     tempo_resposta_min INTEGER NOT NULL DEFAULT 30,
     agenda_aberta INTEGER NOT NULL DEFAULT 1,
     frotista_id INTEGER,
+    documento TEXT NOT NULL DEFAULT '',
+    admin_nome TEXT NOT NULL DEFAULT '',
+    admin_senha_hash TEXT NOT NULL DEFAULT '',
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS servicos (
@@ -252,6 +256,7 @@ export function criarTabelas(db: DatabaseSync) {
     pode_vistoriar INTEGER NOT NULL DEFAULT 1,
     pode_financeiro INTEGER NOT NULL DEFAULT 0,
     codigo_convite TEXT NOT NULL DEFAULT '',
+    senha_hash TEXT NOT NULL DEFAULT '',
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS estoque (

@@ -7,6 +7,7 @@ import type { Perfil } from "./tipos";
 export interface Sessao {
   perfil: Perfil;
   id: number;
+  funcionario?: number; // prestador: quando quem entrou é funcionário (e não o admin)
 }
 
 export async function obterSessao(): Promise<Sessao | null> {

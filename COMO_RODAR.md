@@ -30,13 +30,17 @@ Depois abra `http://localhost:3000` no navegador.
 
 ## Como testar
 
-Na tela inicial você escolhe com qual perfil entrar. Não há senha nesta versão.
+Na tela inicial há quatro cartões: **Cliente**, **Prestador de serviço**, **Frotista** e **Administrador**. Clique em "Entrar como..." para abrir os campos de login. O administrador entra direto, sem senha (provisório, só para testes). Os dados de teste abaixo ficam só neste guia e no arquivo de dados iniciais do projeto, não aparecem na tela.
 
-| Perfil | O que dá para fazer |
-|---|---|
-| **Cliente** (Ana, Carlos Premium, Garagem Ilha Motors) | Home com busca por texto, emergência, favoritos, promoções, postos, conta e Premium, venda e compra de carros, além do fluxo de OS (vistoria, retificação, aprovar saída, garantia). |
-| **Prestador** (21 de exemplo) | Kanban, funcionários, estoque, compras, financeiro, histórico, avaliações, divulgação, e abas próprias de posto, vistoria e lataria. |
-| **Admin** | Painel geral, aprovações, disputas, regras e taxas, aparência (cores e logo), ranking e métricas. |
+| Cartão | Como entrar | Contas de teste |
+|---|---|---|
+| **Cliente** | CPF + senha | Todos com a senha **cliente123**. Ana Souza 123.456.789-00, Carlos Lima (Premium) 987.654.321-00, Garagem Ilha Motors 12.345.678/0001-90, Rafael Dias (motorista alugado) 444.555.666-77, Marina Costa (pedido de aluguel) 555.666.777-88 |
+| **Prestador de serviço** | CNPJ + Admin ou Funcionário + nome + senha | AutoCenter Trindade, CNPJ 11.111.111/0001-11. Admin: Roberta / **prestador123**. Funcionário: Marcelo / **func1234**. Os outros prestadores do roteiro entram com CNPJ NN.000.000/0001-00 (NN = número do prestador: Oficina do Zé 01, Som & Film Center 10, Lataria Mestre 12, Pintura & Cia 13), Admin, nome **Admin**, senha **prestador123** |
+| **Frotista** | CNPJ + Admin ou Funcionário + nome + senha | Todos com a senha **frota123**. Car Locações, CNPJ 12.345.000/0001-10 (Admin: Luciana Prado; Funcionário: Beto Mecânico). 1º BPM Blumenau, CNPJ 00.394.000/0001-00 (Admin: Cap. Almeida; Funcionário: Sd. Paulo). Rota Sul, CNPJ 55.222.111/0001-77 (Admin: Marta Souza; Funcionário: Joel Mecânico) |
+| **Policial** (entra pelo cartão Cliente) | CPF + senha | Sd. Marcos Teixeira: 101.101.101-01 / **pm1234**. Vê a aba "Viaturas (PM)" |
+| **Proprietário de carro da locadora** (entra pelo cartão Cliente) | CPF + senha | João Pereira: 111.222.333-44 / **cliente123**. Vê a aba "Meus carros na locadora" |
+
+O CNPJ digitado nos cartões Prestador e Frotista fica salvo no navegador para os próximos logins. Quem é novo usa o link "Sou novo, quero me cadastrar" de cada cartão. Convite de policial de exemplo: código PM-CONV-004 em /ativar (CPF 104.104.104-04), depois entra pelo cartão Cliente.
 
 ### Roteiro sugerido de teste (20 minutos)
 
@@ -53,21 +57,7 @@ Na tela inicial você escolhe com qual perfil entrar. Não há senha nesta vers�
 
 ### Módulo de Frotas (locadora, Polícia Militar e empresa com frota)
 
-Na tela inicial há cartões novos: **Frotista**, **Policial**, **Proprietário de veículo**. Contas de exemplo:
-
-| Quem | Como entrar | O que ver |
-|---|---|---|
-| Luciana (admin da Car Locações) | Frotista > Car Locações · Luciana Prado | Painel, veículos, locação (clientes, contratos, pagamentos, limite de km, manutenção, devolução, entrada de veículo, proprietários, configurações), financeiro, usuários |
-| Beto (mecânico da Car Locações) | Frotista > Beto Mecânico | Só a fila de trabalho, a minha oficina e os veículos; sem financeiro |
-| Cap. Almeida (comando da PM) | Frotista > 1º BPM · Cap. Almeida | Painel do comando, quadro, policiais, busca por placa; só consulta |
-| Sd. Paulo (mecânico do batalhão) | Frotista > 1º BPM · Sd. Paulo | Quadro das viaturas, fila, vistorias diárias, manutenções futuras |
-| Sd. Marcos, Cb. Ana, Sgt. Ricardo (policiais) | Policial, senha **pm1234** | Retirar viatura (QR: VTR-0007 a VTR-0014), relatar, PANE, entregar |
-| Cb. Rodrigo (policial sem acesso) | Convite PM-CONV-004 em /ativar | Cria a senha e entra |
-| Rafael Dias (motorista alugado) | Cliente > Rafael Dias > Alugar | Pagamento semanal, km, vistoria mensal, problema, devolução |
-| Marina Costa (cliente novo) | Cliente > Marina Costa > Alugar | Pedido de aluguel pendente de aprovação |
-| João Pereira (proprietário) | Proprietário | Carros e extrato semanal |
-
-O administrador do app liga e desliga módulos de cada frotista em **Admin > Frotistas**.
+Contas de teste do Módulo de Frotas estão na tabela acima. Roteiros logo abaixo. O administrador do app liga e desliga módulos de cada frotista em **Admin > Frotistas**.
 
 Roteiro rápido da locadora: (1) como Luciana aprove o pedido da Marina em *Clientes e liberações*; (2) crie o contrato dela em *Contratos* e anexe um PDF (nome terminando em .pdf); (3) como Marina digite a placa PLK2B22; (4) em *Pagamentos* confira um comprovante; (5) registre uma devolução com lavação e veja a tarefa na fila do Beto; (6) em *Entrada de veículo* cadastre um carro com um documento divergente e veja o bloqueio.
 
