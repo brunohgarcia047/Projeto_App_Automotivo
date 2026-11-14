@@ -33,13 +33,19 @@ const ATALHO_FROTA: Record<string, [string, string]> = {
   empresa: ["Marta Souza", "Joel Mecânico"], // Rota Sul
 };
 const chaveAtalho = (t: string) => norm(t).replace(/[^a-z]/g, "");
+// Aceita a palavra em qualquer campo do formulário (CPF/CNPJ, nome ou senha), com ou sem maiúsculas.
+function acharAtalho<T>(mapa: Record<string, T>, campos: string[]): T | undefined {
+  if (!TESTE_ATIVO) return undefined;
+  for (const c of campos) { const k = chaveAtalho(c); if (k && mapa[k]) return mapa[k]; }
+  return undefined;
+}
 
 export type PapelLogin = "admin" | "funcionario";
 export interface Resultado<T> { ok: boolean; erro?: string; dado?: T }
 
 // ---------- Cliente (CPF ou CNPJ de garagem + senha) ----------
-export function loginCliente(documento: string, senha: string): Resultado<number> {
-  const atalho = TESTE_ATIVO ? ATALHO_CLIENTE[chaveAtalho(documento)] : undefined;
+export function loginCliente(documento: string, senha: string, extras: string[] = []): Resultado<number> {
+  const atalho = acharAtalho(ATALHO_CLIENTE, [documento, senha, ...extras]);
   if (atalho) {
     const c = clientePorDocumento(atalho);
     if (c) return { ok: true, dado: c.id };
@@ -70,7 +76,7 @@ export function clientePorDocumento(documento: string): { id: number; senha_hash
 
 // ---------- Prestador (CNPJ + Admin ou Funcionário) ----------
 export function loginPrestador(cnpj: string, papel: PapelLogin, nome: string, senha: string): Resultado<{ prestadorId: number; funcionarioId?: number }> {
-  const atalho = TESTE_ATIVO ? ATALHO_PRESTADOR[chaveAtalho(cnpj)] : undefined;
+  const atalho = acharAtalho(ATALHO_PRESTADOR, [cnpj, nome, senha]);
   if (atalho) {
     const [doc, nomes] = atalho;
     const [nomeAdmin, nomeFunc] = nomes.split("|");
@@ -119,7 +125,7 @@ export function definirSenhaFuncionario(id: number, senha: string) {
 
 // ---------- Frotista (CNPJ + Admin ou Funcionário) ----------
 export function loginFrota(cnpj: string, papel: PapelLogin, nome: string, senha: string): Resultado<number> {
-  const atalho = TESTE_ATIVO ? ATALHO_FROTA[chaveAtalho(cnpj)] : undefined;
+  const atalho = acharAtalho(ATALHO_FROTA, [cnpj, nome, senha]);
   if (atalho) {
     const alvo = norm(papel === "admin" ? atalho[0] : atalho[1]);
     const u = (db().prepare("SELECT id, nome FROM usuarios_frota WHERE ativo = 1").all() as unknown as { id: number; nome: string }[]).find((x) => norm(x.nome) === alvo);
