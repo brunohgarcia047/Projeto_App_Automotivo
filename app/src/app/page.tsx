@@ -6,6 +6,26 @@ import { obterSessao } from "@/lib/sessao";
 import { Cartao, Botao, Logo } from "@/components/ui";
 import { LoginCartao } from "@/components/LoginCartao";
 
+// Perfis de teste (provisório): aparecem como lista ao clicar no campo de login. Ver atalhos em lib/acesso.ts.
+const ATALHOS_CLIENTE = [
+  { valor: "cliente", rotulo: "Ana Souza (cliente)" },
+  { valor: "premium", rotulo: "Carlos Lima (Premium)" },
+  { valor: "garagem", rotulo: "Garagem Ilha Motors" },
+  { valor: "locador", rotulo: "Rafael Dias (alugou um carro)" },
+  { valor: "locatario", rotulo: "João Pereira (dono dos carros, faturamento)" },
+  { valor: "policial", rotulo: "Sd. Marcos (policial, viaturas)" },
+  { valor: "novo", rotulo: "Marina Costa (pedido de aluguel)" },
+];
+const ATALHOS_PRESTADOR = [
+  { valor: "prestador", rotulo: "AutoCenter Trindade (Admin Roberta / Func. Marcelo)" },
+  { valor: "oficina", rotulo: "Oficina do Zé (Admin / Func. Marcos)" },
+];
+const ATALHOS_FROTA = [
+  { valor: "locadora", rotulo: "Car Locações (Admin Luciana / Func. Beto)" },
+  { valor: "pm", rotulo: "1º BPM Polícia Militar (Cap. Almeida / Sd. Paulo)" },
+  { valor: "empresa", rotulo: "Rota Sul Transportes (Marta / Joel)" },
+];
+
 export default async function Home(props: PageProps<"/">) {
   const sp = await props.searchParams;
   const sessao = await obterSessao();
@@ -37,7 +57,7 @@ export default async function Home(props: PageProps<"/">) {
         <Cartao>
           <h2 className="mb-1 text-lg font-semibold">Cliente</h2>
           <p className="mb-4 text-sm text-texto-suave">Faça seu login com CPF e senha. É novo por aqui? Cadastre-se já!</p>
-          <LoginCartao modo="cliente" acao={loginClienteAction} rotulo="Entrar como cliente" estilo="primario" erro={erro("erro_cliente")} />
+          <LoginCartao modo="cliente" acao={loginClienteAction} rotulo="Entrar como cliente" estilo="primario" erro={erro("erro_cliente")} atalhos={ATALHOS_CLIENTE} />
           <Link href="/cadastro" className="mt-3 block text-center text-sm text-primaria hover:underline">
             Sou novo, quero me cadastrar
           </Link>
@@ -46,7 +66,7 @@ export default async function Home(props: PageProps<"/">) {
         <Cartao>
           <h2 className="mb-1 text-lg font-semibold">Prestador de serviço</h2>
           <p className="mb-4 text-sm text-texto-suave">Faça seu login com CNPJ e senha. É novo por aqui? Cadastre-se já!</p>
-          <LoginCartao modo="empresa" acao={loginPrestadorAction} rotulo="Entrar como prestador" estilo="sucesso" erro={erro("erro_prestador")} chaveCnpj="cnpj_prestador" />
+          <LoginCartao modo="empresa" acao={loginPrestadorAction} rotulo="Entrar como prestador" estilo="sucesso" erro={erro("erro_prestador")} chaveCnpj="cnpj_prestador" atalhos={ATALHOS_PRESTADOR} />
           <Link href="/cadastro/prestador" className="mt-3 block text-center text-sm text-primaria hover:underline">
             Sou novo, quero me cadastrar
           </Link>
@@ -55,7 +75,7 @@ export default async function Home(props: PageProps<"/">) {
         <Cartao>
           <h2 className="mb-1 text-lg font-semibold">Frotista</h2>
           <p className="mb-4 text-sm text-texto-suave">Faça seu login com CNPJ e senha. É novo por aqui? Cadastre-se já!</p>
-          <LoginCartao modo="empresa" acao={loginFrotaAction} rotulo="Entrar como Frotista" estilo="azul" erro={erro("erro_frota")} chaveCnpj="cnpj_frota" />
+          <LoginCartao modo="empresa" acao={loginFrotaAction} rotulo="Entrar como Frotista" estilo="azul" erro={erro("erro_frota")} chaveCnpj="cnpj_frota" atalhos={ATALHOS_FROTA} />
           <Link href="/cadastro/frotista" className="mt-3 block text-center text-sm text-primaria hover:underline">
             Sou novo, quero me cadastrar
           </Link>

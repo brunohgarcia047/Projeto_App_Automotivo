@@ -19,6 +19,7 @@ export function LoginCartao({
   estilo,
   erro,
   chaveCnpj,
+  atalhos = [],
 }: {
   modo: "cliente" | "empresa";
   acao: (formData: FormData) => void | Promise<void>;
@@ -26,17 +27,19 @@ export function LoginCartao({
   estilo: Estilo;
   erro?: string;
   chaveCnpj?: string;
+  atalhos?: { valor: string; rotulo: string }[];
 }) {
   const [aberto, setAberto] = useState(Boolean(erro));
   const [cnpj, setCnpj] = useState("");
+  const [salvo, setSalvo] = useState("");
   const [papel, setPapel] = useState<"admin" | "funcionario">("admin");
 
   // O CNPJ fica salvo no aparelho para os próximos logins.
   useEffect(() => {
     if (modo !== "empresa" || !chaveCnpj) return;
-    const salvo = window.localStorage.getItem(chaveCnpj);
+    const salvo_ = window.localStorage.getItem(chaveCnpj);
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (salvo) setCnpj(salvo);
+    if (salvo_) setSalvo(salvo_);
   }, [modo, chaveCnpj]);
 
   return (
@@ -50,13 +53,18 @@ export function LoginCartao({
       {erro && <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-xs text-red-300">{erro}</p>}
       {aberto && modo === "cliente" && (
         <>
-          <input name="documento" required autoComplete="username" placeholder="CPF" className={classeInput} />
+          <input name="documento" required list="atalhos-cliente" autoComplete="off" placeholder="CPF (ou clique para ver os perfis de teste)" className={classeInput} />
+          <datalist id="atalhos-cliente">{atalhos.map((a) => <option key={a.valor} value={a.valor}>{a.rotulo}</option>)}</datalist>
           <input name="senha" type="password" autoComplete="current-password" placeholder="Senha" className={classeInput} />
         </>
       )}
       {aberto && modo === "empresa" && (
         <>
-          <input name="cnpj" required value={cnpj} onChange={(e) => setCnpj(e.target.value)} placeholder="CNPJ da empresa" className={classeInput} />
+          <input name="cnpj" required list={`atalhos-${chaveCnpj}`} autoComplete="off" value={cnpj} onChange={(e) => setCnpj(e.target.value)} placeholder="CNPJ (ou clique para ver os perfis de teste)" className={classeInput} />
+          <datalist id={`atalhos-${chaveCnpj}`}>
+            {salvo && <option value={salvo}>CNPJ usado por último neste aparelho</option>}
+            {atalhos.map((a) => <option key={a.valor} value={a.valor}>{a.rotulo}</option>)}
+          </datalist>
           <div className="flex gap-4 text-sm">
             <label className="flex items-center gap-1.5"><input type="radio" name="papel" value="admin" checked={papel === "admin"} onChange={() => setPapel("admin")} /> Admin</label>
             <label className="flex items-center gap-1.5"><input type="radio" name="papel" value="funcionario" checked={papel === "funcionario"} onChange={() => setPapel("funcionario")} /> Funcionário</label>
