@@ -17,7 +17,7 @@ export default async function MeusCarrosNaLocadora() {
   const semanas = extratoProprietario(p.id, 4);
   return (
     <>
-      <Titulo sub="Consulta dos seus carros e do extrato semanal. Você não vê localização, motoristas nem dados da operação.">Meus carros na locadora · {f.nome}</Titulo>
+      <Titulo sub="Consulta dos seus carros e do extrato semanal. Você não vê localização, motoristas nem dados da operação.">Meus carros e faturamento · {f.nome}</Titulo>
       <div className="mb-6 grid gap-3 sm:grid-cols-2">
         {carros.map((c) => (
           <Cartao key={c.id}>

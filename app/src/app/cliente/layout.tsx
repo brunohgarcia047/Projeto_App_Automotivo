@@ -18,7 +18,11 @@ export default async function ClienteLayout({ children }: LayoutProps<"/cliente"
     { href: "/cliente/conta", rotulo: "Conta" },
   ];
   // Abas extras que só aparecem para quem tem o vínculo (mesmo CPF): carro cadastrado por locadora e perfil PM.
-  if (proprietarioDoCliente(s.id)) links.splice(6, 0, { href: "/cliente/locadora", rotulo: "Meus carros na locadora" });
+  if (proprietarioDoCliente(s.id)) {
+    // Dono do carro: troca a aba "Alugar" pela de faturamento dos carros dele.
+    const i = links.findIndex((x) => x.href === "/cliente/locacao");
+    links.splice(i, 1, { href: "/cliente/locadora", rotulo: "Meus carros e faturamento" });
+  }
   if (policialDoCliente(s.id)) links.splice(6, 0, { href: "/policial", rotulo: "Viaturas (PM)" });
   return (
     <>

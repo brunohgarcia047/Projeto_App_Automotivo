@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { proprietarioDoCliente } from "@/lib/acesso";
 import {
   autorizarOfertasAction,
   confirmarPlacaAction,
@@ -36,6 +37,8 @@ export default async function LocacaoClientePage(props: PageProps<"/cliente/loca
   const s = await exigirSessao("cliente");
   const cliente = obterCliente(s.id);
   if (!cliente) notFound();
+  // Dono de carro da locadora só consulta os carros dele e o faturamento: não aluga carro.
+  if (proprietarioDoCliente(s.id)) redirect("/cliente/locadora");
   const sp = await props.searchParams;
   const contrato = contratoAtivoDoCliente(s.id);
   const solicitacoes = listarSolicitacoesDoCliente(s.id);

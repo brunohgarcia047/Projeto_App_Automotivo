@@ -38,7 +38,7 @@ Na tela inicial há quatro cartões: **Cliente**, **Prestador de serviço**, **F
 | **Prestador de serviço** | CNPJ + Admin ou Funcionário + nome + senha | AutoCenter Trindade, CNPJ 11.111.111/0001-11. Admin: Roberta / **prestador123**. Funcionário: Marcelo / **func1234**. Os outros prestadores do roteiro entram com CNPJ NN.000.000/0001-00 (NN = número do prestador: Oficina do Zé 01, Som & Film Center 10, Lataria Mestre 12, Pintura & Cia 13), Admin, nome **Admin**, senha **prestador123** |
 | **Frotista** | CNPJ + Admin ou Funcionário + nome + senha | Todos com a senha **frota123**. Car Locações, CNPJ 12.345.000/0001-10 (Admin: Luciana Prado; Funcionário: Beto Mecânico). 1º BPM Blumenau, CNPJ 00.394.000/0001-00 (Admin: Cap. Almeida; Funcionário: Sd. Paulo). Rota Sul, CNPJ 55.222.111/0001-77 (Admin: Marta Souza; Funcionário: Joel Mecânico) |
 | **Policial** (entra pelo cartão Cliente) | CPF + senha | Sd. Marcos Teixeira: 101.101.101-01 / **pm1234**. Vê a aba "Viaturas (PM)" |
-| **Proprietário de carro da locadora** (entra pelo cartão Cliente) | CPF + senha | João Pereira: 111.222.333-44 / **cliente123**. Vê a aba "Meus carros na locadora" |
+| **Proprietário de carro da locadora** (entra pelo cartão Cliente) | CPF + senha | João Pereira: 111.222.333-44 / **cliente123**. Vê só a aba "Meus carros e faturamento" (no lugar de "Alugar") |
 
 O CNPJ digitado nos cartões Prestador e Frotista fica salvo no navegador para os próximos logins. Quem é novo usa o link "Sou novo, quero me cadastrar" de cada cartão. Convite de policial de exemplo: código PM-CONV-004 em /ativar (CPF 104.104.104-04), depois entra pelo cartão Cliente.
 
