@@ -16,12 +16,12 @@ export default async function ContratosPage(props: PageProps<"/frota/locacao/con
   const clientes = listarClientes();
   return (
     <>
-      <Titulo sub="O contrato continua em papel: o funcionário escaneia e sobe o PDF. O vínculo do carro só é liberado depois do PDF anexado. Busca por nome, CPF ou placa.">Contratos</Titulo>
+      <Titulo>Contratos</Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/contratos" />
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {sp.novo && <Aviso tipo="sucesso">Contrato #{String(sp.novo)} criado. Anexe o PDF escaneado para liberar o vínculo do carro.</Aviso>}
-      {sp.ok && <Aviso tipo="sucesso">PDF anexado. Vínculo contínuo criado e carro liberado ao motorista.</Aviso>}
-      {sp.encerrado && <Aviso tipo="sucesso">Contrato encerrado. A conta do cliente foi mantida; saiu só o vínculo com o carro.</Aviso>}
+      {sp.ok && <Aviso tipo="sucesso">Contrato anexado</Aviso>}
+      {sp.encerrado && <Aviso tipo="sucesso">Contrato encerrado</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-3 lg:col-span-2">
           <form className="flex gap-2"><input name="q" defaultValue={busca} className={classeInput} placeholder="Nome, CPF ou placa" /><Botao variante="secundario">Buscar</Botao></form>
@@ -38,12 +38,12 @@ export default async function ContratosPage(props: PageProps<"/frota/locacao/con
               {c.status === "aguardando_pdf" && (
                 <form action={anexarPdfAction} className="mt-3 flex flex-wrap items-end gap-2">
                   <input type="hidden" name="contrato_id" value={c.id} />
-                  <div className="min-w-48 flex-1"><Campo rotulo="Arquivo PDF escaneado" ajuda="Nesta versão digite o nome do arquivo."><input name="pdf" className={classeInput} placeholder="contrato-fulano.pdf" /></Campo></div>
-                  <Botao variante="sucesso">Anexar PDF e liberar o carro</Botao>
+                  <div className="min-w-48 flex-1"><Campo rotulo="Contrato (PDF)"><input name="pdf" className={classeInput} /></Campo></div>
+                  <Botao variante="sucesso">Anexar contrato</Botao>
                 </form>
               )}
               {c.status === "ativo" && (
-                <form action={encerrarContratoAction} className="mt-3"><input type="hidden" name="contrato_id" value={c.id} /><Botao variante="secundario">Encerrar contrato (sem apagar a conta)</Botao></form>
+                <form action={encerrarContratoAction} className="mt-3"><input type="hidden" name="contrato_id" value={c.id} /><Botao variante="secundario">Encerrar contrato</Botao></form>
               )}
             </Cartao>
           ))}

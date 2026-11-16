@@ -11,10 +11,10 @@ export default async function FrotasPrestadorPage(props: PageProps<"/prestador/f
   const tarefas = listarTarefasDoParceiro(s.id);
   return (
     <>
-      <Titulo sub="Serviços encaminhados por frotistas parceiros. Em manutenção, faça o diagnóstico com fotos e envie o orçamento separado em peças e mão de obra. Lavação: conclua quando o carro estiver pronto.">Frotas parceiras</Titulo>
+      <Titulo>Frotas parceiras</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.enviado && <Aviso tipo="sucesso">Orçamento enviado ao frotista. Aguarde a aprovação.</Aviso>}
-      {sp.concluido && <Aviso tipo="sucesso">Serviço concluído. O status do veículo foi atualizado.</Aviso>}
+      {sp.enviado && <Aviso tipo="sucesso">Orçamento enviado</Aviso>}
+      {sp.concluido && <Aviso tipo="sucesso">Serviço concluído</Aviso>}
       {tarefas.length === 0 ? <Vazio>Nenhum serviço encaminhado.</Vazio> : (
         <div className="space-y-4">
           {tarefas.map((t) => (

@@ -22,7 +22,7 @@ export default async function LaudosPage() {
 
   return (
     <>
-      <Titulo sub="App do vistoriador: agenda de pedidos, checklist guiado com fotos obrigatórias e laudo na hora enviado às partes. Cautelar aprovada dá o selo Certificado ao veículo.">
+      <Titulo>
         Laudos de vistoria
       </Titulo>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -48,7 +48,7 @@ export default async function LaudosPage() {
                     ))}
                     <Campo rotulo="Observações"><textarea name="observacoes" rows={2} className={classeInput} /></Campo>
                     <div className="flex gap-2">
-                      <Botao name="resultado" value="aprovado" variante="sucesso" className="flex-1">Aprovar e emitir laudo</Botao>
+                      <Botao name="resultado" value="aprovado" variante="sucesso" className="flex-1">Aprovar</Botao>
                       <Botao name="resultado" value="reprovado" variante="perigo" className="flex-1">Reprovar</Botao>
                     </div>
                   </form>
@@ -75,7 +75,6 @@ export default async function LaudosPage() {
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-texto-suave">Financeiro com a comissão do app por laudo aparece na aba Financeiro.</p>
         </div>
       </div>
     </>

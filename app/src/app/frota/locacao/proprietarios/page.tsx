@@ -11,7 +11,7 @@ export default async function ProprietariosPage(props: PageProps<"/frota/locacao
   const lista = listarProprietarios(ctx.frota.id);
   return (
     <>
-      <Titulo sub="Cada proprietário cria uma conta no app e vê apenas os seus carros e o extrato. Sem localização, sem dados dos motoristas e sem dados da operação.">Proprietários</Titulo>
+      <Titulo>Proprietários</Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/proprietarios" />
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">

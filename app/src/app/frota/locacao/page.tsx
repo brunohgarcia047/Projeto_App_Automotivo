@@ -10,7 +10,7 @@ export default async function LocacaoHome() {
   const p = painelLocadora(ctx.frota.id);
   return (
     <>
-      <Titulo sub="Funções de locadora ligadas a este frotista: entrada do cliente, contrato, pagamento semanal, limite de km, manutenção, devolução e proprietários.">Locação</Titulo>
+      <Titulo>Locação</Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao" />
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Estatistica rotulo="Pagamentos atrasados (vermelho)" valor={p.pagamentos.vermelho} destaque />
@@ -21,8 +21,8 @@ export default async function LocacaoHome() {
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <Cartao>
-          <Subtitulo>Atrasos do motorista (aviso à locadora)</Subtitulo>
-          {p.atrasos.length === 0 ? <p className="text-sm text-texto-suave">Nenhum atraso de km semanal ou vistoria mensal. Não há penalidade automática.</p> : (
+          <Subtitulo>Atrasos</Subtitulo>
+          {p.atrasos.length === 0 ? <p className="text-sm text-texto-suave">Nenhum atraso</p> : (
             <ul className="space-y-1 text-sm">{p.atrasos.map((c) => <li key={c.id}>{c.cliente.nome} · {c.veiculo.placa} <Etiqueta cor="amber">km ou vistoria atrasados</Etiqueta></li>)}</ul>
           )}
         </Cartao>

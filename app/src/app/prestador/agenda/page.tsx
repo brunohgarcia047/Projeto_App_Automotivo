@@ -19,7 +19,7 @@ export default async function AgendaPage() {
 
   return (
     <>
-      <Titulo sub="Pedidos confirmados bloqueiam o horário automaticamente. Versão simples: um bloco por dia.">
+      <Titulo>
         Agenda
       </Titulo>
       {porDia.size === 0 ? (

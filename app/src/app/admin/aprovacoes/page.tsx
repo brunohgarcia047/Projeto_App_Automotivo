@@ -10,7 +10,7 @@ export default async function AprovacoesPage(props: PageProps<"/admin/aprovacoes
   const campanhas = listarCampanhasParaAprovar();
   return (
     <>
-      <Titulo sub="Cadastros, categorias da aba Outros e pedidos de patrocínio. Serviços regulados exigem licença antes da aprovação.">Aprovações</Titulo>
+      <Titulo>Aprovações</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -76,13 +76,12 @@ export default async function AprovacoesPage(props: PageProps<"/admin/aprovacoes
                     <input type="hidden" name="categoria_id" value={c.id} />
                     <div className="min-w-48 flex-1"><Campo rotulo="Resposta ao prestador"><input name="resposta" className={classeInput} defaultValue={c.resposta_admin} /></Campo></div>
                     <Botao name="decisao" value="aprovado" variante="sucesso">Aprovar</Botao>
-                    <Botao name="decisao" value="mais_dados" variante="secundario">Mais dados</Botao>
+                    <Botao name="decisao" value="mais_dados" variante="secundario">Pedir mais dados</Botao>
                   </form>
                 </Cartao>
               ))}
             </div>
           )}
-          <p className="mt-3 text-xs text-texto-suave">Cadastros de prestadores novos: aprovação automática nesta versão (todos os prestadores são de exemplo).</p>
         </div>
       </div>
     </>

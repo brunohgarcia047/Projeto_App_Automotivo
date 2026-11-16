@@ -14,7 +14,7 @@ export default async function ParceirosPage() {
 
   return (
     <>
-      <Titulo sub="Aba visível só a prestadores. Um serviço complementa o outro: combine encaminhamentos e trabalhos em conjunto. Chat interno vem na próxima versão.">
+      <Titulo>
         Parceiros entre prestadores
       </Titulo>
       <div className="grid gap-4 md:grid-cols-2">

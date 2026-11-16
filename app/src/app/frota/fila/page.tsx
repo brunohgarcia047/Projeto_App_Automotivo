@@ -17,7 +17,7 @@ export default async function FilaPage(props: PageProps<"/frota/fila">) {
 
   return (
     <>
-      <Titulo sub="Tarefas vêm das lavações pedidas na devolução, das preventivas pelo km e dos agendamentos ou relatos dos usuários. O cartão abre o histórico do carro e o problema relatado.">
+      <Titulo>
         Fila de trabalho
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}

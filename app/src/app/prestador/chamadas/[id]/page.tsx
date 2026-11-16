@@ -18,7 +18,7 @@ export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/
       <Titulo sub={`${chamada.veiculo.marca} ${chamada.veiculo.modelo} ${chamada.veiculo.ano} · ${chamada.cliente.cidade} · ${dataHoraBr(chamada.criado_em)}`}>
         Chamada #{chamada.id}
       </Titulo>
-      {sp.enviada && <Aviso tipo="sucesso">Proposta enviada. O cliente compara e escolhe.</Aviso>}
+      {sp.enviada && <Aviso tipo="sucesso">Proposta enviada</Aviso>}
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {chamada.status !== "aberta" && <Aviso tipo="info">Esta chamada já foi fechada.</Aviso>}
 
@@ -36,7 +36,7 @@ export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/
           <Cartao>
             <Subtitulo>Concorrência</Subtitulo>
             <p className="text-sm text-texto-suave">
-              {chamada.propostas.length} proposta(s) enviada(s). Você não vê os valores dos concorrentes, só a quantidade.
+              {chamada.propostas.length} proposta(s)
             </p>
           </Cartao>
         </div>
@@ -58,16 +58,13 @@ export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/
                   <input name="valor_max" type="number" min={1} step="10" required className={classeInput} defaultValue={minha?.valor_max} />
                 </Campo>
               </div>
-              <Campo rotulo="Prazo (dias)" ajuda="Atraso sobre o prazo que você informa pesa no ranking.">
+              <Campo rotulo="Prazo (dias)">
                 <input name="prazo_dias" type="number" min={1} defaultValue={minha?.prazo_dias ?? 3} className={classeInput} />
               </Campo>
               <Campo rotulo="Observação">
-                <textarea name="observacao" rows={3} className={classeInput} defaultValue={minha?.observacao} placeholder="Ex.: inclui pintura do para-choque e alinhamento do capô" />
+                <textarea name="observacao" rows={3} className={classeInput} defaultValue={minha?.observacao} placeholder="O que está incluído" />
               </Campo>
               <Botao className="w-full">Enviar proposta</Botao>
-              <p className="text-xs text-texto-suave">
-                O teto é o máximo cobrado. Acima disso, só com retificação justificada (foto ou nota fiscal da peça).
-              </p>
             </form>
           )}
         </Cartao>

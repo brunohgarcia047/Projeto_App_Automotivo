@@ -22,7 +22,7 @@ export default async function ChamadaPage(props: PageProps<"/cliente/chamadas/[i
       <Titulo sub={`${chamada.veiculo.marca} ${chamada.veiculo.modelo} · aberta em ${dataHoraBr(chamada.criado_em)}`}>
         Chamada #{chamada.id} · {chamada.status === "aberta" ? "aguardando propostas" : "fechada"}
       </Titulo>
-      {sp.criada && <Aviso tipo="sucesso">Chamada enviada às latoarias próximas. As propostas aparecem aqui.</Aviso>}
+      {sp.criada && <Aviso tipo="sucesso">Chamada enviada</Aviso>}
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {chamada.status === "fechada" && chamada.os_id && (
         <Aviso tipo="sucesso">
@@ -42,7 +42,7 @@ export default async function ChamadaPage(props: PageProps<"/cliente/chamadas/[i
 
       <Subtitulo>Propostas ({chamada.propostas.length})</Subtitulo>
       {chamada.propostas.length === 0 ? (
-        <Vazio>Nenhuma proposta ainda. As latoarias respondem com faixa de valor e teto.</Vazio>
+        <Vazio>Nenhuma proposta ainda</Vazio>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {chamada.propostas.map((p) => (
@@ -76,9 +76,6 @@ export default async function ChamadaPage(props: PageProps<"/cliente/chamadas/[i
           ))}
         </div>
       )}
-      <p className="mt-4 text-xs text-texto-suave">
-        O teto é o máximo cobrado. Aumento só com justificativa e prova (foto ou nota fiscal da peça), aprovado por você.
-      </p>
     </>
   );
 }

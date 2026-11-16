@@ -31,22 +31,20 @@ export default async function VenderPage(props: PageProps<"/cliente/vender">) {
               ))}
             </select>
           </Campo>
-          <Campo rotulo="Preço pedido (R$)" ajuda="O app mostra uma faixa estimada e dicas; o preço final é seu.">
+          <Campo rotulo="Preço pedido (R$)">
             <input name="preco" type="number" min={1000} step="100" required className={classeInput} placeholder="Ex.: 65000" />
           </Campo>
           <Campo rotulo="Descrição">
-            <textarea name="descricao" rows={3} className={classeInput} placeholder="Único dono, revisões em dia, pneus novos..." />
+            <textarea name="descricao" rows={3} className={classeInput} placeholder="Descrição" />
           </Campo>
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" name="fotos_padrao" defaultChecked className="mt-1 h-4 w-4" />
             <span>
-              Fotos no padrão do app (frente, traseira, laterais, painel, interior, estofamento)
-              <span className="block text-xs text-texto-suave">Nesta versão as fotos são simuladas.</span>
+              Fotos
             </span>
           </label>
           <div>
-            <div className="mb-1 text-sm font-medium">Oportunidade de repasse: marque os defeitos (opcional)</div>
-            <p className="mb-2 text-xs text-texto-suave">O app mostra o custo estimado de cada reparo nos parceiros para o comprador calcular a margem.</p>
+            <div className="mb-1 text-sm font-medium">Defeitos (opcional)</div>
             <div className="grid gap-1 sm:grid-cols-2">
               {DEFEITOS_REPASSE.map(([chave, nome, custo]) => (
                 <label key={chave} className="flex items-center gap-2 text-sm">
@@ -57,7 +55,7 @@ export default async function VenderPage(props: PageProps<"/cliente/vender">) {
             </div>
           </div>
           <div className="rounded-lg bg-superficie-2 p-3 text-xs text-texto-suave">
-            <div className="mb-1 font-semibold text-texto">Como o anúncio será classificado</div>
+            <div className="mb-1 font-semibold text-texto">Classificação</div>
             {Object.entries(CLASSIFICACAO_LABEL).map(([k, v]) => (
               <div key={k}><span className="font-medium text-texto">{v.nome}:</span> {v.explicacao}</div>
             ))}

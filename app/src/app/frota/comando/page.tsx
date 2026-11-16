@@ -18,8 +18,8 @@ export default async function ComandoPage(props: PageProps<"/frota/comando">) {
   const podeEditar = ctx.usuario.papel === "comando" || ctx.perm.gestao;
   return (
     <>
-      <Titulo sub="Consulta do comando. A previsão anual serve para pedir a verba ao governo. O app não substitui a licitação.">Painel do comando</Titulo>
-      {sp.contato && <Aviso tipo="sucesso">Contato do mecânico atualizado. O botão PANE passa a usar o novo número.</Aviso>}
+      <Titulo>Painel do comando</Titulo>
+      {sp.contato && <Aviso tipo="sucesso">Contato atualizado</Aviso>}
       <div className="mb-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Estatistica rotulo="Viaturas" valor={r.total} destaque />
         <Estatistica rotulo="Verde" valor={r.porCor.verde} />
@@ -34,8 +34,8 @@ export default async function ComandoPage(props: PageProps<"/frota/comando">) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Cartao>
-          <Subtitulo>Tempo parado por viatura e etapa</Subtitulo>
-          {parados.length === 0 ? <p className="text-sm text-texto-suave">Nenhuma viatura parada.</p> : (
+          <Subtitulo>Tempo parado</Subtitulo>
+          {parados.length === 0 ? <p className="text-sm text-texto-suave">Nenhuma viatura parada</p> : (
             <table className="w-full text-sm">
               <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Viatura</th><th className="py-1">Etapa em que travou</th><th className="py-1 text-right">Agora</th><th className="py-1 text-right">90 dias</th></tr></thead>
               <tbody className="divide-y divide-borda">
@@ -52,7 +52,7 @@ export default async function ComandoPage(props: PageProps<"/frota/comando">) {
           )}
         </Cartao>
         <Cartao>
-          <Subtitulo>Previsão anual de manutenções (próximos 12 meses)</Subtitulo>
+          <Subtitulo>Previsão anual</Subtitulo>
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Item</th><th className="py-1 text-right">Quantidade</th><th className="py-1 text-right">Custo unitário</th><th className="py-1 text-right">Total</th></tr></thead>
             <tbody className="divide-y divide-borda">
@@ -60,10 +60,9 @@ export default async function ComandoPage(props: PageProps<"/frota/comando">) {
             </tbody>
           </table>
           <div className="mt-2 flex justify-between border-t border-borda pt-2 text-base font-semibold"><span>Verba estimada para {prev.viaturas} viaturas</span><span className="text-primaria">{moeda(prev.total)}</span></div>
-          <p className="mt-1 text-xs text-texto-suave">Calculada pela média de km por dia de cada viatura e pelo plano de manutenção (Manutenções futuras).</p>
         </Cartao>
         <Cartao>
-          <Subtitulo>Prontuário e custo total por viatura</Subtitulo>
+          <Subtitulo>Custo por viatura</Subtitulo>
           <table className="w-full text-sm">
             <tbody className="divide-y divide-borda">
               {custos.map((c) => <tr key={c.veiculo.id}><td className="py-1"><Link href={`/frota/veiculos/${c.veiculo.id}`} className="text-primaria hover:underline">{c.veiculo.placa}</Link> <span className="text-xs text-texto-suave">{c.veiculo.modelo}</span></td><td className="py-1 text-right">{moeda(c.total)}</td></tr>)}
@@ -72,7 +71,7 @@ export default async function ComandoPage(props: PageProps<"/frota/comando">) {
         </Cartao>
         <div className="space-y-6">
           <Cartao>
-            <Subtitulo>Contato do mecânico (botão PANE)</Subtitulo>
+            <Subtitulo>Contato do mecânico</Subtitulo>
             <p className="mb-2 text-sm">Atual: <span className="font-semibold">{ctx.frota.contato_mecanico || "não definido"}</span></p>
             {podeEditar ? (
               <form action={salvarContatoMecanicoAction} className="flex items-end gap-2"><div className="flex-1"><Campo rotulo="Novo número"><input name="contato" className={classeInput} placeholder="(47) 99999-0000" /></Campo></div><Botao variante="secundario">Alterar</Botao></form>

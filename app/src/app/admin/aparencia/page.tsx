@@ -22,10 +22,10 @@ export default async function AparenciaPage(props: PageProps<"/admin/aparencia">
   const cfg = obterConfig();
   return (
     <>
-      <Titulo sub="Cores, fontes, logo e banners editáveis sem mexer no código. Ponto de partida: fundo escuro com amarelo de destaque, inspirado no capacete do Senna (amarelo, verde e azul), sem copiar o desenho.">
+      <Titulo>
         Aparência
       </Titulo>
-      {sp.salvo && <Aviso tipo="sucesso">Aparência salva. Recarregue qualquer tela para ver.</Aviso>}
+      {sp.salvo && <Aviso tipo="sucesso">Aparência salva</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -33,14 +33,14 @@ export default async function AparenciaPage(props: PageProps<"/admin/aparencia">
             <Cartao>
               <Subtitulo>Identidade</Subtitulo>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Campo rotulo="Nome do app (logo)" ajuda="Nome ainda não definido na spec."><input name="nome_app" defaultValue={cfg.nome_app} className={classeInput} /></Campo>
+                <Campo rotulo="Nome do app (logo)"><input name="nome_app" defaultValue={cfg.nome_app} className={classeInput} /></Campo>
                 <Campo rotulo="Slogan"><input name="slogan" defaultValue={cfg.slogan} className={classeInput} /></Campo>
                 <Campo rotulo="Fonte">
                   <select name="fonte" defaultValue={cfg.fonte} className={classeInput}>
                     {Object.entries(FONTES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
                 </Campo>
-                <Campo rotulo="Tema pronto" ajuda="Escolher um tema substitui as cores abaixo.">
+                <Campo rotulo="Tema pronto">
                   <select name="tema_pronto" defaultValue="" className={classeInput}>
                     <option value="">Manter cores abaixo</option>
                     {Object.entries(TEMAS_PRONTOS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}
@@ -90,7 +90,6 @@ export default async function AparenciaPage(props: PageProps<"/admin/aparencia">
               </div>
               <div className="mt-3 rounded-lg border border-borda bg-superficie p-3 text-xs text-texto-suave">Cartão com texto secundário e <span className="text-primaria">link</span>.</div>
             </div>
-            <p className="mt-2 text-xs text-texto-suave">Logomarca: fonte itálica com sensação de velocidade e faixa amarelo-verde-azul. Upload de imagem entra na próxima versão.</p>
           </Cartao>
         </div>
       </div>

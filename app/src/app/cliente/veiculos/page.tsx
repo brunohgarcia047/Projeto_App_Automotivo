@@ -9,7 +9,7 @@ export default async function VeiculosPage() {
   const veiculos = listarVeiculosDoCliente(s.id);
   return (
     <>
-      <Titulo sub="Prontuário de cada veículo: km, vistorias, serviços, garantias e laudos.">Meus veículos</Titulo>
+      <Titulo>Meus veículos</Titulo>
       <div className="mb-6"><BotaoLink href="/cliente/veiculos/adicionar">Adicionar veículo</BotaoLink></div>
       {veiculos.length === 0 ? (
         <Vazio>Nenhum veículo cadastrado.</Vazio>

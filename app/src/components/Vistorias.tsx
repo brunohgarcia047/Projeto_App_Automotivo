@@ -15,9 +15,6 @@ export const ITENS_VISTORIA: [string, string][] = [
 export function ChecklistVistoria({ kmPadrao }: { kmPadrao: number }) {
   return (
     <>
-      <p className="text-xs text-texto-suave">
-        Nesta versão é um checklist. Na versão final cada item pede foto (quatro lados, interior e painel).
-      </p>
       {ITENS_VISTORIA.map(([nome, rotulo]) => (
         <label key={nome} className="flex items-center gap-2 text-sm">
           <input type="checkbox" name={nome} defaultChecked className="h-4 w-4" />
@@ -28,7 +25,7 @@ export function ChecklistVistoria({ kmPadrao }: { kmPadrao: number }) {
         <input name="km" type="number" min={0} defaultValue={kmPadrao} className={classeInput} />
       </Campo>
       <Campo rotulo="Observações">
-        <textarea name="observacoes" rows={2} className={classeInput} placeholder="Ex.: risco na porta direita" />
+        <textarea name="observacoes" rows={2} className={classeInput} placeholder="Observações" />
       </Campo>
     </>
   );
@@ -70,7 +67,6 @@ export function VistoriasLadoALado({ vistorias }: { vistorias: Vistoria[] }) {
         <div className="rounded-lg bg-superficie-2 p-3 text-sm">
           <span className="font-medium">Vistoria de saída</span> · {dataHoraBr(saida.data)}
           {saida.observacoes && <p className="text-xs text-texto">{saida.observacoes}</p>}
-          <p className="text-xs text-texto-suave">O cliente tem 24 h para contestar; depois vale o aceite tácito.</p>
         </div>
       )}
     </div>
@@ -81,7 +77,7 @@ function Divergencias({ a, b }: { a: Vistoria; b: Vistoria }) {
   const ca = JSON.parse(a.checklist) as Record<string, boolean>;
   const cb = JSON.parse(b.checklist) as Record<string, boolean>;
   const dif = ITENS_VISTORIA.filter(([nome]) => ca[nome] !== cb[nome]);
-  if (dif.length === 0) return <p className="text-xs text-emerald-400">As duas vistorias batem. Nenhuma divergência.</p>;
+  if (dif.length === 0) return <p className="text-xs text-emerald-400">Sem divergências</p>;
   return (
     <div className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-2 text-xs text-amber-300">
       Divergência entre as vistorias em: {dif.map(([, r]) => r).join("; ")}. O app registra as duas e, em disputa, reúne

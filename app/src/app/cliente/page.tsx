@@ -75,7 +75,7 @@ export default async function ClienteHome() {
 
       {/* Lupa de busca com IA (seção 4) */}
       <form action="/cliente/buscar" className="mb-8 flex flex-col gap-2 sm:flex-row">
-        <input name="q" className={`${classeInput} sm:flex-1`} placeholder="O que seu carro precisa? Ex.: trocar pneus, barulho ao frear, insulfilm..." />
+        <input name="q" className={`${classeInput} sm:flex-1`} placeholder="O que seu carro precisa?" />
         <select name="veiculo" className={`${classeInput} sm:w-56`} defaultValue={veiculos[0]?.id}>
           {veiculos.map((v) => (
             <option key={v.id} value={v.id}>{v.marca} {v.modelo}</option>
@@ -132,7 +132,7 @@ export default async function ClienteHome() {
           <section>
             <Subtitulo>Em andamento</Subtitulo>
             {ordens.length === 0 ? (
-              <Vazio>Nenhum pedido em andamento. Use a busca acima para começar.</Vazio>
+              <Vazio>Nenhum pedido em andamento</Vazio>
             ) : (
               <div className="space-y-2">
                 {ordens.map((o) => (
@@ -207,7 +207,7 @@ export default async function ClienteHome() {
               <Link href="/cliente/favoritos" className="text-xs text-primaria hover:underline">ver todos</Link>
             </div>
             {favoritos.length === 0 ? (
-              <p className="text-sm text-texto-suave">Marque seus prestadores favoritos para agendar mais rápido.</p>
+              <p className="text-sm text-texto-suave">Nenhum favorito</p>
             ) : (
               <ul className="space-y-1 text-sm">
                 {favoritos.map((f) => (

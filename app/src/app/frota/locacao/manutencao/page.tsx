@@ -16,13 +16,12 @@ export default async function ManutencaoLocacaoPage(props: PageProps<"/frota/loc
   const pecas = listarPecas();
   return (
     <>
-      <Titulo sub="O motorista relata o problema e agenda numa oficina liberada pela locadora. A oficina diagnostica com fotos e manda o orçamento separado em peças e mão de obra. Você aprova e define quem paga.">
+      <Titulo>
         Manutenção do carro alugado
       </Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/manutencao" />
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.reserva && <Aviso tipo="sucesso">Carro reserva liberado com vínculo temporário, vistoria e ligação com a OS do carro principal.</Aviso>}
-      <Aviso tipo="info">Não existe campo “desgaste ou mau uso” para o motorista: quem decide é a locadora. Desgaste fica com a locadora, que depois desconta do proprietário. Mau uso fica com o motorista, que recebe o valor no app para pagar.</Aviso>
+      {sp.reserva && <Aviso tipo="sucesso">Carro reserva liberado</Aviso>}
       {tarefas.length === 0 ? <Vazio>Nenhum relato ou orçamento em aberto.</Vazio> : (
         <div className="space-y-4">
           {tarefas.map((t) => {
@@ -34,7 +33,7 @@ export default async function ManutencaoLocacaoPage(props: PageProps<"/frota/loc
                     <div className="font-semibold"><Link href={`/frota/veiculos/${t.veiculo_id}`} className="text-primaria hover:underline">{t.veiculo.placa}</Link> · {t.titulo}</div>
                     <div className="text-xs text-texto-suave">{t.solicitante} · {dataHoraBr(t.criado_em)} · {t.parceiro ? `oficina: ${t.parceiro.nome}` : "oficina própria"}</div>
                     <p className="mt-1 text-sm text-texto">{t.descricao}</p>
-                    {t.diagnostico && <p className="mt-1 rounded bg-superficie-2 p-2 text-sm">Diagnóstico da oficina (com fotos): {t.diagnostico}</p>}
+                    {t.diagnostico && <p className="mt-1 rounded bg-superficie-2 p-2 text-sm">Diagnóstico: {t.diagnostico}</p>}
                   </div>
                   <Etiqueta cor={t.aprov_status === "enviado" ? "amber" : t.aprov_status === "aprovado" ? "green" : t.aprov_status === "recusado" ? "red" : "zinc"}>{t.aprov_status === "nenhum" ? "aguardando diagnóstico" : `orçamento ${t.aprov_status}`}</Etiqueta>
                 </div>
@@ -47,11 +46,11 @@ export default async function ManutencaoLocacaoPage(props: PageProps<"/frota/loc
                       <div className="rounded bg-superficie-2 p-2"><div className="text-xs text-texto-suave">Total</div><div className="font-bold text-primaria">{moeda(t.orc_pecas + t.orc_mao_obra)}</div></div>
                     </div>
                     <Campo rotulo="Quem paga">
-                      <select name="quem_paga" className={classeInput}><option value="locadora">Desgaste: locadora (depois desconta do proprietário)</option><option value="motorista">Mau uso: motorista (recebe o valor no app)</option></select>
+                      <select name="quem_paga" className={classeInput}><option value="locadora">Desgaste</option><option value="motorista">Mau uso</option></select>
                     </Campo>
                     {t.parceiro && (
                       <div className="grid gap-2 sm:grid-cols-3">
-                        <label className="flex items-center gap-2 text-sm sm:col-span-3"><input type="checkbox" name="pecas_locadora" defaultChecked className="h-4 w-4" /> A locadora compra as peças de um lojista do app (entrega na oficina); a oficina cobra só a mão de obra</label>
+                        <label className="flex items-center gap-2 text-sm sm:col-span-3"><input type="checkbox" name="pecas_locadora" defaultChecked className="h-4 w-4" /> Peças compradas pela locadora</label>
                         <Campo rotulo="Peça do lojista"><select name="peca_id" className={classeInput}><option value="">Escolher...</option>{pecas.map((p) => <option key={p.id} value={p.id}>{p.familia} · {p.marca} ({LINHAS_PECA[p.linha].nome})</option>)}</select></Campo>
                         <Campo rotulo="Quantidade"><input name="quantidade" type="number" min={1} defaultValue={1} className={classeInput} /></Campo>
                       </div>
@@ -65,7 +64,6 @@ export default async function ManutencaoLocacaoPage(props: PageProps<"/frota/loc
                 {t.aprov_status === "aprovado" && (
                   <div className="mt-2 text-sm">
                     Aprovado · paga: <span className="font-semibold">{t.quem_paga === "motorista" ? "motorista" : "locadora"}</span>
-                    {t.quem_paga === "locadora" && <span className="text-xs text-texto-suave"> · depois desconta do proprietário</span>}
                     {t.quem_paga === "motorista" && <span> · valor {moeda(t.valor_motorista)} {t.motorista_pagou ? <Etiqueta cor="green">motorista pagou</Etiqueta> : <Etiqueta cor="amber">aguardando o motorista</Etiqueta>}</span>}
                   </div>
                 )}
@@ -83,7 +81,6 @@ export default async function ManutencaoLocacaoPage(props: PageProps<"/frota/loc
           })}
         </div>
       )}
-      <p className="mt-4 text-xs text-texto-suave">A oficina parceira responde na aba Frotas do painel do prestador.</p>
       <Subtitulo> </Subtitulo>
     </>
   );

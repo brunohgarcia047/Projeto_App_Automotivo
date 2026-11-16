@@ -10,14 +10,14 @@ export default async function AtivarPage(props: PageProps<"/ativar">) {
   const p = codigo ? obterPolicialPorConvite(codigo) : undefined;
   return (
     <main className="mx-auto w-full max-w-md px-4 py-10">
-      <Titulo sub="Convite enviado pelo comando. Ao aceitar, você passa a ver as viaturas liberadas pela PM dentro do seu perfil de cliente.">Ativar acesso (perfil PM)</Titulo>
+      <Titulo>Ativar acesso</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {p && p.senha_hash && <Aviso tipo="info">Este convite já foi usado. Entre pelo cartão Cliente, com CPF e senha.</Aviso>}
+      {p && p.senha_hash && <Aviso tipo="info">Convite já usado</Aviso>}
       <Cartao>
         <form action={ativarAcessoAction} className="space-y-3">
           <Campo rotulo="Código do convite"><input name="codigo" defaultValue={codigo} required className={classeInput} placeholder="PM-CONV-..." /></Campo>
           {p && <p className="text-sm text-texto">{p.nome} · registro {p.registro}</p>}
-          <Campo rotulo="Seu CPF" ajuda="Depois de ativar, você entra pelo cartão Cliente com este CPF e a senha."><input name="cpf" required defaultValue={p?.cpf ?? ""} className={classeInput} /></Campo>
+          <Campo rotulo="Seu CPF"><input name="cpf" required defaultValue={p?.cpf ?? ""} className={classeInput} /></Campo>
           <Campo rotulo="Crie sua senha (mínimo 6 caracteres)"><input name="senha" type="password" required minLength={6} className={classeInput} /></Campo>
           <Campo rotulo="Repita a senha"><input name="confirma" type="password" required minLength={6} className={classeInput} /></Campo>
           <Botao className="w-full">Ativar acesso</Botao>

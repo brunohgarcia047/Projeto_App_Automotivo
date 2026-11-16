@@ -54,9 +54,9 @@ export default async function PrestadorHome() {
   const fraco = diaMaisFraco(p.id);
 
   const colunas: [string, OSCompleta[], string][] = [
-    ["Aguardando aprovação / entrada", aguardando, "text-texto"],
+    ["Aguardando", aguardando, "text-texto"],
     ["Em andamento", andamento, "text-blue-400"],
-    ["Prontos (aguardando cliente)", prontas, "text-purple-400"],
+    ["Prontos", prontas, "text-purple-400"],
     ["Em atraso", atrasadas, "text-red-400"],
   ];
 
@@ -65,7 +65,7 @@ export default async function PrestadorHome() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <Titulo sub={`${CATEGORIAS[p.categoria]} · ${p.cidade} · hoje ${dataBr(hoje)}`}>{p.nome}</Titulo>
         <form action={alternarAgendaAction}>
-          <Botao variante={p.agenda_aberta ? "secundario" : "primario"}>{p.agenda_aberta ? "Agenda aberta hoje (fechar)" : "Agenda fechada (abrir)"}</Botao>
+          <Botao variante={p.agenda_aberta ? "secundario" : "primario"}>{p.agenda_aberta ? "Fechar agenda" : "Abrir agenda"}</Botao>
         </form>
       </div>
 
@@ -88,10 +88,6 @@ export default async function PrestadorHome() {
         )}
       </div>
 
-      {/* Patrocínio B2B no painel (seção 7.1) */}
-      <div className="mb-6 rounded-lg border border-borda bg-superficie-2 px-4 py-2 text-xs text-texto-suave">
-        <span className="font-semibold text-texto">Patrocinado:</span> Motul Lubrificantes · óleo a granel com entrega em 24 h para parceiros do app. Equipamentos: scanner com retorno em 14 meses pela demanda da região.
-      </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {colunas.map(([titulo, lista, cor]) => (

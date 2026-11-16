@@ -6,7 +6,7 @@ export default async function MetricasPage() {
   const lista = metricasQualidade();
   return (
     <>
-      <Titulo sub="Ranking, eficiência pelo cronômetro, retificações frequentes e alertas de serviço desnecessário. Monitoramento educa antes de punir; punição exige revisão humana e direito de defesa.">
+      <Titulo>
         Métricas de qualidade
       </Titulo>
       <Cartao>

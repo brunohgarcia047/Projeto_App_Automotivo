@@ -20,7 +20,7 @@ export default async function AdminHome() {
 
   return (
     <>
-      <Titulo sub="Painel geral: clientes, prestadores, OS do dia, faturamento, comissões, Premium. Valores retidos ficam no gateway; o app só instrui a liberação.">
+      <Titulo>
         Painel geral
       </Titulo>
       <div className="mb-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -55,10 +55,6 @@ export default async function AdminHome() {
         </Cartao>
         <Cartao className="lg:col-span-2">
           <Subtitulo>Benefícios (pontos internos)</Subtitulo>
-          <p className="text-sm text-texto-suave">
-            Os pontos são métrica interna do lucro gerado por cliente. A central de negociação com parceiros ociosos sugeridos pela IA entra na próxima versão.
-            Hoje a Home sugere promoções em dias fracos para os prestadores e o cliente vê só quanto economizou.
-          </p>
         </Cartao>
       </div>
 

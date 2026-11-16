@@ -11,7 +11,7 @@ export default async function DisputasPage(props: PageProps<"/admin/disputas">) 
   const disputas = listarDisputas();
   return (
     <>
-      <Titulo sub="Contestações, avarias, atrasos, estornos e golpes. O app reúne as provas (vistorias lado a lado, fotos, notas); a decisão final é das partes ou da justiça. Punição exige revisão humana.">
+      <Titulo>
         Disputas
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
@@ -42,8 +42,8 @@ export default async function DisputasPage(props: PageProps<"/admin/disputas">) 
                   <Campo rotulo="Efeito no pagamento">
                     <select name="efeito" className={classeInput}>
                       <option value="nenhum">Nenhum</option>
-                      <option value="liberar">Liberar ao prestador (conclui a OS)</option>
-                      <option value="estornar">Estornar ao cliente (cancela a OS)</option>
+                      <option value="liberar">Liberar ao prestador</option>
+                      <option value="estornar">Estornar ao cliente</option>
                     </select>
                   </Campo>
                   <Botao>Resolver</Botao>

@@ -20,7 +20,7 @@ export default async function HistoricoPage(props: PageProps<"/prestador/histori
 
   return (
     <>
-      <Titulo sub="OS finalizadas com busca por placa ou nome. Ficha completa com vistorias, peças, retificações e tempo. Garantias com prazo e aviso de retorno.">
+      <Titulo>
         Serviços prestados e histórico
       </Titulo>
       <form className="mb-4 flex gap-2">
@@ -55,7 +55,7 @@ export default async function HistoricoPage(props: PageProps<"/prestador/histori
           <Cartao>
             <Subtitulo>Garantias vigentes</Subtitulo>
             {garantias.length === 0 ? (
-              <p className="text-sm text-texto-suave">Nenhuma.</p>
+              <p className="text-sm text-texto-suave">Nenhuma</p>
             ) : (
               <ul className="space-y-1 text-sm">
                 {garantias.slice(0, 8).map((g) => (
@@ -66,12 +66,11 @@ export default async function HistoricoPage(props: PageProps<"/prestador/histori
                 ))}
               </ul>
             )}
-            <p className="mt-2 text-xs text-texto-suave">OS de garantia é ligada à original e sem cobrança.</p>
           </Cartao>
           <Cartao>
             <Subtitulo>Aviso de retorno</Subtitulo>
             {retornos.length === 0 ? (
-              <p className="text-sm text-texto-suave">Nenhum cliente perto da próxima revisão.</p>
+              <p className="text-sm text-texto-suave">Nenhum cliente perto da próxima revisão</p>
             ) : (
               <ul className="space-y-1 text-sm">
                 {retornos.map((r) => (
@@ -81,7 +80,6 @@ export default async function HistoricoPage(props: PageProps<"/prestador/histori
                 ))}
               </ul>
             )}
-            <p className="mt-2 text-xs text-texto-suave">Na versão final o app notifica o cliente e sugere agendar com você.</p>
           </Cartao>
         </div>
       </div>

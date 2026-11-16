@@ -337,3 +337,22 @@ Alterações de textos, ícones e login da tela de entrada, todas concluídas e 
 Decisões técnicas: banco versão 5 (colunas `senha_hash` em clientes, funcionarios e usuarios_frota; `documento`, `admin_nome` e `admin_senha_hash` em prestadores); senhas só com hash (scrypt); login por CPF/CNPJ comparado só pelos números; arquivo novo `src/lib/acesso.ts` concentra os logins e os vínculos (policial e proprietário por CPF); sessão ganhou `funcionario` opcional para o prestador; funcionário do prestador vê menu reduzido (painel, agenda e financeiro se tiver permissão); Admin do frotista vale para administrador e comando da PM, Funcionário vale para mecânico; formulários de funcionário (prestador) e de usuário (frotista) passaram a pedir senha.
 
 Pendências conhecidas: o funcionário do prestador só tem o menu reduzido, as telas de administrador ainda abrem se ele digitar o endereço (bloqueio de verdade fica para a autenticação final); o texto de topo "Protótipo v0.3 (spec v9)... Não há senha nesta versão." foi mantido por pedido do documento.
+
+## 9. Sessão de 2026-11-16: limpeza dos textos das telas (documento `limpeza-textos-das-telas.md`)
+
+Regra adotada a partir de agora: a especificação explica o comportamento; a tela mostra só o nome objetivo do que o botão faz. Botão = verbo + objeto (1 a 3 palavras), sem explicação entre parênteses.
+
+| Etapa | Resultado |
+|---|---|
+| Levantamento | `levantamento-textos-das-telas.md` (87 telas, cerca de 230 textos), aprovado pelo usuário |
+| Ponto de retorno | commit `cc26d5c` e tag `antes-limpeza-textos` (para voltar: `git checkout antes-limpeza-textos -- app/src`) |
+| Entrada e cadastros | 20 trocas: texto de topo com versão/spec removido, ajudas de campo removidas, botões "Criar conta" e "Cadastrar" |
+| Cliente | 134 trocas: subtítulos explicativos, regras de pagamento/retificação/garantia, exemplos da spec, botões curtos ("Aprovar saída", "Registrar avaria", "Enviar chamada", "Anexar comprovante") |
+| Prestador | 82 trocas: cronômetro/ranking/comissões fora da tela, cartão de patrocínio de exemplo removido, botões "Iniciar", "Concluir", "Registrar entrada", "Serviço pronto", link de indicação virou campo |
+| Frotista, PM, Admin e componentes | 150 trocas: legendas de cores, explicação da IA na entrada, "o app não substitui a licitação", fórmula do ranking, avisos "nesta versão" |
+| Regras preservadas | `REGRAS.md` novo na raiz, por tela, com o arquivo e a função onde cada regra vive. Nenhum comportamento foi alterado, só texto |
+| Testes | `tsc` sem erros; 70 páginas de todos os perfis respondendo 200 após a limpeza |
+
+Textos mantidos por exceção do documento: aviso anti-golpe, "Informações declaradas pelo vendedor", responsabilidade da oficina no orçamento, responsabilidade do prestador na categoria Outros, acessório não homologado, consentimento de ofertas, benefícios do Premium, mensagens de erro, telas vazias de uma linha, alertas com dado real.
+
+Pendências: os comentários de regra junto de cada função ainda não foram escritos no código (as regras estão em `REGRAS.md` com o apontamento do arquivo e da função); ao mexer em cada função, copiar a regra como comentário. Erros de lint pré-existentes (EditorVisual, financeiro do prestador, frota-pm) não são desta sessão.

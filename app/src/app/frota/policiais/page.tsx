@@ -12,7 +12,7 @@ export default async function PoliciaisPage(props: PageProps<"/frota/policiais">
   const ignorados = typeof sp.ignorados === "string" && sp.ignorados ? sp.ignorados.split(" | ") : [];
   return (
     <>
-      <Titulo sub="O comando cadastra os policiais por planilha (importação em lote). Cada policial recebe um convite para ativar o acesso e criar a senha. Guarda só o necessário: nome, registro e CPF. Cada policial tem 2 perfis separados: pessoal e PM; ao sair da corporação, o comando desativa só o perfil PM.">
+      <Titulo>
         Policiais
       </Titulo>
       {sp.criados && <Aviso tipo="sucesso">{String(sp.criados)} policial(is) cadastrado(s). Envie o convite de ativação a cada um.</Aviso>}
@@ -30,7 +30,7 @@ export default async function PoliciaisPage(props: PageProps<"/frota/policiais">
                   <td className="py-2">
                     {!p.ativo ? <Etiqueta cor="zinc">perfil PM desativado</Etiqueta> : p.senha_hash ? <Etiqueta cor="green">ativo desde {dataHoraBr(p.ativado_em).slice(0, 10)}</Etiqueta> : <><Etiqueta cor="amber">aguardando ativação</Etiqueta><div className="font-mono text-xs">convite {p.convite}</div></>}
                   </td>
-                  <td className="py-2 text-right">{pode && <form action={alternarPolicialAction}><input type="hidden" name="policial_id" value={p.id} /><button className="text-xs text-primaria hover:underline">{p.ativo ? "desativar PM" : "reativar PM"}</button></form>}</td>
+                  <td className="py-2 text-right">{pode && <form action={alternarPolicialAction}><input type="hidden" name="policial_id" value={p.id} /><button className="text-xs text-primaria hover:underline">{p.ativo ? "Desativar" : "Reativar"}</button></form>}</td>
                 </tr>
               ))}
             </tbody>
@@ -40,8 +40,8 @@ export default async function PoliciaisPage(props: PageProps<"/frota/policiais">
           <Cartao>
             <Subtitulo>Importar planilha</Subtitulo>
             <form action={importarPoliciaisAction} className="space-y-2">
-              <Campo rotulo="Uma linha por policial: nome;registro;CPF" ajuda="Cole as linhas da planilha. Registro repetido é ignorado."><textarea name="planilha" rows={8} required className={`${classeInput} font-mono text-xs`} placeholder={"Sd. Fulano de Tal;PM-50001-1;111.111.111-11\nCb. Beltrana;PM-50002-2;222.222.222-22"} /></Campo>
-              <Botao className="w-full">Importar e gerar convites</Botao>
+              <Campo rotulo="Uma linha por policial: nome;registro;CPF"><textarea name="planilha" rows={8} required className={`${classeInput} font-mono text-xs`} placeholder={"Sd. Fulano de Tal;PM-50001-1;111.111.111-11\nCb. Beltrana;PM-50002-2;222.222.222-22"} /></Campo>
+              <Botao className="w-full">Importar</Botao>
             </form>
           </Cartao>
         )}

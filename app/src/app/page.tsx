@@ -42,14 +42,11 @@ export default async function Home(props: PageProps<"/">) {
       <div className="mb-10 text-center">
         <Logo nome={cfg.nome_app} tamanho="lg" />
         <p className="mt-4 text-lg text-texto">{cfg.slogan}</p>
-        <p className="mt-1 text-sm text-texto-suave">
-          Protótipo v0.3 (spec v9). Escolha com qual perfil quer entrar para testar as telas. Não há senha nesta versão.
-        </p>
       </div>
 
       {sp.ativado && (
         <p className="mx-auto mb-6 max-w-xl rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-center text-sm text-emerald-300">
-          Acesso ativado. Entre pelo cartão Cliente com seu CPF e a senha que você criou.
+          Acesso ativado
         </p>
       )}
 

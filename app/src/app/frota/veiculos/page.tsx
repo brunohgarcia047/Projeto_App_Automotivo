@@ -18,7 +18,7 @@ export default async function VeiculosFrotaPage(props: PageProps<"/frota/veiculo
 
   return (
     <>
-      <Titulo sub="Cada veículo tem um status único, que muda só por ações no app, com data, hora e responsável.">Inventário de veículos</Titulo>
+      <Titulo>Veículos</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       <div className="mb-4 flex flex-wrap gap-2 text-sm">
         <Link href="/frota/veiculos" className={`rounded-full px-3 py-1 ${!filtro ? "bg-primaria text-primaria-texto" : "border border-borda bg-superficie"}`}>Todos</Link>
@@ -68,10 +68,8 @@ export default async function VeiculosFrotaPage(props: PageProps<"/frota/veiculo
                 <Campo rotulo="RENAVAM"><input name="renavam" className={classeInput} /></Campo>
                 {locadora && <Campo rotulo="Aluguel semanal (R$)"><input name="valor_semanal" type="number" className={classeInput} /></Campo>}
               </div>
-              <p className="text-xs text-texto-suave">Documentos, fotos e vistoria de entrada ficam no prontuário.</p>
               <ChecklistFrota kmPadrao={0} />
-              <Botao className="w-full">Cadastrar com vistoria de entrada</Botao>
-              {locadora && <p className="text-xs text-texto-suave">Carros de proprietários parceiros entram por Locação &gt; Entrada de veículo (com conferência dos documentos).</p>}
+              <Botao className="w-full">Cadastrar veículo</Botao>
             </form>
           </Cartao>
         )}

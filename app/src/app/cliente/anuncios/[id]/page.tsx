@@ -33,7 +33,7 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
         </span>
       </Titulo>
       {sp.criado && <Aviso tipo="sucesso">Anúncio publicado. Classificação automática: {CLASSIFICACAO_LABEL[a.classificacao].nome}.</Aviso>}
-      {sp.laudo && <Aviso tipo="sucesso">Vistoria solicitada. A empresa parceira agenda e emite o laudo na hora; as partes recebem.</Aviso>}
+      {sp.laudo && <Aviso tipo="sucesso">Vistoria solicitada</Aviso>}
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -56,7 +56,7 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
 
           {a.classificacao === "repasse" && (
             <Cartao>
-              <Subtitulo>Defeitos declarados e custo estimado nos parceiros</Subtitulo>
+              <Subtitulo>Defeitos declarados</Subtitulo>
               <ul className="divide-y divide-borda text-sm">
                 {a.defeitosLista.map((d) => (
                   <li key={d.chave} className="flex justify-between py-1"><span>{d.nome}</span><span>{moeda(d.custo)}</span></li>
@@ -70,7 +70,7 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
           <Cartao>
             <Subtitulo>Histórico de serviços no app</Subtitulo>
             {historico.length === 0 ? (
-              <p className="text-sm text-texto-suave">Nenhum serviço registrado no app.</p>
+              <p className="text-sm text-texto-suave">Nenhum serviço registrado</p>
             ) : (
               <ul className="divide-y divide-borda text-sm">
                 {historico.map((o) => (
@@ -151,9 +151,6 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
             <>
               <Cartao>
                 <Subtitulo>Vistoria condicionada</Subtitulo>
-                <p className="mb-2 text-xs text-texto-suave">
-                  Direito do comprador. Os dois deixam o valor retido: aprovado, paga o comprador; reprovado, paga o vendedor. Se o vendedor recusar, o app mostra os riscos.
-                </p>
                 <form action={pedirLaudo} className="space-y-2">
                   <input type="hidden" name="veiculo_id" value={a.veiculo_id} />
                   <input type="hidden" name="tipo" value="condicionada" />
@@ -169,9 +166,6 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
               </Cartao>
               <Cartao>
                 <Subtitulo>Avaliação na oficina de confiança</Subtitulo>
-                <p className="text-xs text-texto-suave">
-                  Você escolhe a oficina e pede que o vendedor leve o carro. Preço tabelado de 1 hora + scanner, pago por você; o app fica com 10%.
-                </p>
                 <ul className="mt-2 text-sm">
                   {oficinas.slice(0, 3).map((o) => (
                     <li key={o.id}><Link href={`/cliente/prestadores/${o.id}?servico=5`} className="text-primaria hover:underline">{o.nome}</Link> <span className="text-xs text-texto-suave">· {moeda(o.valor_hora * 1.1)}</span></li>
@@ -184,15 +178,13 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
           <Cartao>
             <Subtitulo>Fechamento entre particulares</Subtitulo>
             <ol className="list-decimal space-y-1 pl-4 text-sm text-texto">
-              <li>Visita agendada pelo app e negociação.</li>
-              <li>Despachante (intenção de venda) e cartório.</li>
-              <li>Nenhum dinheiro retido antes do cartório. Lá, o comprador paga pelo app antes de assinar.</li>
-              <li>Os dois confirmam no app com foto do documento e o valor é liberado ao vendedor.</li>
-              <li>O comprador recebe indicações de vistoria e troca de placa até a transferência.</li>
+              <li>Visita</li>
+              <li>Despachante e cartório</li>
+              <li>Pagamento pelo app no cartório</li>
+              <li>Confirmação dos dois com foto do documento</li>
             </ol>
-            <p className="mt-2 text-xs text-texto-suave">Financiamento pelo app com banco parceiro: regras de correspondente bancário a verificar.</p>
           </Cartao>
-          {meusVeiculos.length === 0 && <p className="text-xs text-texto-suave">Cadastre seu veículo para anunciar.</p>}
+          {meusVeiculos.length === 0 && <p className="text-xs text-texto-suave">Nenhum veículo cadastrado</p>}
         </div>
       </div>
     </>

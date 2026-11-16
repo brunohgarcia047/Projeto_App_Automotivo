@@ -11,7 +11,7 @@ export default async function PostosPage() {
 
   return (
     <>
-      <Titulo sub="Preços atualizados diariamente pelos postos parceiros. Distância a partir de casa ou trabalho. Mapa entra na próxima versão.">
+      <Titulo>
         Postos e eletropostos
       </Titulo>
       {postos.length === 0 ? (

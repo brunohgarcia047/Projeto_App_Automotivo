@@ -15,14 +15,14 @@ export default async function EntradaPage(props: PageProps<"/frota/locacao/entra
   const entradas = listarEntradas(ctx.frota.id);
   return (
     <>
-      <Titulo sub="Os carros pertencem a proprietários parceiros e ficam com a locadora por procuração. Vistoria inicial e três documentos: do veículo, do proprietário e a procuração. A IA lê e compara nome, CPF, placa e RENAVAM; se algo não bater, o carro fica bloqueado com aviso.">
+      <Titulo>
         Entrada de veículo
       </Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/entrada" />
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {sp.veiculo && (Number(sp.incons) > 0
-        ? <Aviso tipo="erro">Carro cadastrado e BLOQUEADO: {String(sp.incons)} inconsistência(s) entre os documentos. Veja o aviso no prontuário.</Aviso>
-        : <Aviso tipo="sucesso">Carro cadastrado: documentos conferem. Disponível na frota.</Aviso>)}
+        ? <Aviso tipo="erro">Carro bloqueado: {String(sp.incons)} inconsistência(s) nos documentos</Aviso>
+        : <Aviso tipo="sucesso">Carro cadastrado</Aviso>)}
       <div className="grid gap-6 lg:grid-cols-3">
         <Cartao className="lg:col-span-2">
           <form action={entradaProprietarioAction} className="space-y-3">
@@ -36,16 +36,15 @@ export default async function EntradaPage(props: PageProps<"/frota/locacao/entra
               <Campo rotulo="Aluguel semanal (R$)"><input name="valor_semanal" type="number" defaultValue={650} className={classeInput} /></Campo>
             </div>
             <div className="rounded-lg border border-borda p-3">
-              <div className="mb-2 text-sm font-semibold">Dados lidos pela IA dos 3 documentos (simulado: digite o que está escrito em cada um)</div>
+              <div className="mb-2 text-sm font-semibold">Documentos</div>
               <div className="grid gap-2 sm:grid-cols-3">
                 <div className="space-y-1"><div className="text-xs font-semibold text-texto-suave">Documento do veículo</div><input name="v_nome" className={classeInput} placeholder="Nome" /><input name="v_cpf" className={classeInput} placeholder="CPF" /><input name="v_placa" className={classeInput} placeholder="Placa" /><input name="v_renavam" className={classeInput} placeholder="RENAVAM" /></div>
                 <div className="space-y-1"><div className="text-xs font-semibold text-texto-suave">Documento do proprietário</div><input name="p_nome" className={classeInput} placeholder="Nome" /><input name="p_cpf" className={classeInput} placeholder="CPF" /></div>
                 <div className="space-y-1"><div className="text-xs font-semibold text-texto-suave">Procuração</div><input name="pr_nome" className={classeInput} placeholder="Nome" /><input name="pr_cpf" className={classeInput} placeholder="CPF" /><input name="pr_placa" className={classeInput} placeholder="Placa" /><input name="pr_renavam" className={classeInput} placeholder="RENAVAM" /></div>
               </div>
-              <p className="mt-1 text-xs text-texto-suave">Campo em branco não é comparado.</p>
             </div>
             <div className="rounded-lg border border-borda p-3"><div className="mb-2 text-sm font-semibold">Vistoria inicial</div><ChecklistFrota kmPadrao={0} /></div>
-            <Botao>Cadastrar carro e conferir documentos</Botao>
+            <Botao>Cadastrar carro</Botao>
           </form>
         </Cartao>
         <Cartao>
@@ -64,7 +63,6 @@ export default async function EntradaPage(props: PageProps<"/frota/locacao/entra
               );
             })}
           </ul>
-          <p className="mt-2 text-xs text-texto-suave">A locadora pode desbloquear no prontuário do veículo; o app registra quem desbloqueou e quando.</p>
         </Cartao>
       </div>
     </>

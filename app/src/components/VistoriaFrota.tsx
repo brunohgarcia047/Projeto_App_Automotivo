@@ -6,7 +6,6 @@ import { Campo, Etiqueta, classeInput } from "./ui";
 export function ChecklistFrota({ kmPadrao, comVideo = false }: { kmPadrao: number; comVideo?: boolean }) {
   return (
     <>
-      <p className="text-xs text-texto-suave">Nesta versão é um checklist. Na versão final cada item pede foto (4 lados, pneus e painel).</p>
       {ITENS_VISTORIA_FROTA.map(([nome, rotulo]) => (
         <label key={nome} className="flex items-center gap-2 text-sm">
           <input type="checkbox" name={nome} defaultChecked className="h-4 w-4" />
@@ -22,7 +21,7 @@ export function ChecklistFrota({ kmPadrao, comVideo = false }: { kmPadrao: numbe
         <input name="km" type="number" min={0} defaultValue={kmPadrao} className={classeInput} />
       </Campo>
       <Campo rotulo="Observações">
-        <textarea name="observacoes" rows={2} className={classeInput} placeholder="Ex.: risco na porta direita" />
+        <textarea name="observacoes" rows={2} className={classeInput} placeholder="Observações" />
       </Campo>
     </>
   );
@@ -79,7 +78,7 @@ export function ParVistoriasFrota({ retirada, devolucao, contestacoes }: { retir
       </div>
       {retirada && devolucao && (
         dif.length === 0 ? (
-          <p className="text-xs text-emerald-400">As duas vistorias batem. Nenhuma divergência.</p>
+          <p className="text-xs text-emerald-400">Sem divergências</p>
         ) : (
           <div className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-2 text-xs text-amber-300">
             Divergência entre retirada e devolução em: {dif.join("; ")}. O usuário pode concordar ou contestar; o frotista revê e decide. Sem acordo, resolvem fora do app.

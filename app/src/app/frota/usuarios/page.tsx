@@ -11,11 +11,11 @@ export default async function UsuariosFrotaPage(props: PageProps<"/frota/usuario
   const novo = typeof sp.novo === "string" ? usuarios.find((u) => u.id === Number(sp.novo)) : undefined;
   return (
     <>
-      <Titulo sub="O administrador cria os logins dos funcionários. Administrador vê tudo; mecânico vê só a fila, as manutenções, as lavações e os agendamentos, sem o financeiro. A estrutura aceita novos perfis no futuro.">
+      <Titulo>
         Usuários da empresa
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {novo && <Aviso tipo="sucesso">Login criado para {novo.nome}. Ele entra pelo CNPJ da empresa com o nome e a senha definidos.</Aviso>}
+      {novo && <Aviso tipo="sucesso">Login criado para {novo.nome}</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <Cartao className="lg:col-span-2">
           <table className="w-full text-sm">

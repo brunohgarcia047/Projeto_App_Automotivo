@@ -47,15 +47,15 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
           {veiculo.certificado === 1 && <Etiqueta cor="green">Certificado (cautelar aprovada)</Etiqueta>}
         </span>
       </Titulo>
-      {sp.novo && <Aviso tipo="sucesso">Veículo cadastrado! Faça a vistoria inicial para começar o prontuário.</Aviso>}
-      {sp.laudo && <Aviso tipo="sucesso">Vistoria solicitada à empresa parceira.</Aviso>}
+      {sp.novo && <Aviso tipo="sucesso">Veículo cadastrado</Aviso>}
+      {sp.laudo && <Aviso tipo="sucesso">Vistoria solicitada</Aviso>}
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {!veiculo.documento_conferido && (
         <Aviso tipo="info">
-          Ano e versão ainda não foram conferidos com o documento. Isso evita peça incompatível e retificação na oficina.
+          Ano e versão não conferidos
           <form action={conferirDocumentoVeiculo} className="mt-2">
             <input type="hidden" name="veiculo_id" value={veiculo.id} />
-            <Botao variante="secundario">Conferi com o documento / chassi</Botao>
+            <Botao variante="secundario">Conferi com o documento</Botao>
           </form>
         </Aviso>
       )}
@@ -63,9 +63,9 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Cartao>
-            <Subtitulo>Alertas de manutenção (manual pela km)</Subtitulo>
+            <Subtitulo>Alertas de manutenção</Subtitulo>
             {alertas.length === 0 ? (
-              <p className="text-sm text-texto-suave">Nenhum alerta no momento. Continue registrando o km.</p>
+              <p className="text-sm text-texto-suave">Nenhum alerta</p>
             ) : (
               <ul className="space-y-2">
                 {alertas.map((a) => (
@@ -80,13 +80,12 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
                 ))}
               </ul>
             )}
-            <p className="mt-2 text-xs text-texto-suave">Referência do manual do fabricante, sem venda casada. A decisão técnica é da oficina.</p>
           </Cartao>
 
           <Cartao>
             <Subtitulo>Histórico de serviços</Subtitulo>
             {ordens.length === 0 ? (
-              <Vazio>Nenhum serviço registrado para este veículo. O histórico no app valoriza o carro na revenda.</Vazio>
+              <Vazio>Nenhum serviço registrado</Vazio>
             ) : (
               <ul className="divide-y divide-borda">
                 {ordens.map((o) => (
@@ -103,7 +102,7 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
             <Cartao>
               <Subtitulo>Garantias vigentes</Subtitulo>
               {garantias.length === 0 ? (
-                <p className="text-sm text-texto-suave">Nenhuma garantia ativa.</p>
+                <p className="text-sm text-texto-suave">Nenhuma garantia ativa</p>
               ) : (
                 <ul className="space-y-1 text-sm">
                   {garantias.map((g) => (
@@ -118,7 +117,7 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
             <Cartao>
               <Subtitulo>Laudos de vistoria</Subtitulo>
               {laudos.length === 0 ? (
-                <p className="text-sm text-texto-suave">Nenhum laudo.</p>
+                <p className="text-sm text-texto-suave">Nenhum laudo</p>
               ) : (
                 <ul className="space-y-1 text-sm">
                   {laudos.map((l) => (
@@ -135,7 +134,7 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
           <Cartao>
             <Subtitulo>Vistorias</Subtitulo>
             {vistorias.length === 0 ? (
-              <p className="text-sm text-texto-suave">Nenhuma vistoria ainda.</p>
+              <p className="text-sm text-texto-suave">Nenhuma vistoria</p>
             ) : (
               <ul className="divide-y divide-borda text-sm">
                 {vistorias.map((v) => {
@@ -161,7 +160,7 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
           <Cartao>
             <Subtitulo>Registrar km</Subtitulo>
             <p className="mb-3 text-xs text-texto-suave">
-              Km semanal por foto do painel ou digitado. {mediaSemanal !== null ? `Média estimada: ${mediaSemanal.toLocaleString("pt-BR")} km/semana.` : "Com dois registros o app estima a média."}
+              {mediaSemanal !== null ? `Média: ${mediaSemanal.toLocaleString("pt-BR")} km/semana` : ""}
             </p>
             <form action={registrarKmVeiculo} className="space-y-3">
               <input type="hidden" name="veiculo_id" value={veiculo.id} />
@@ -190,7 +189,6 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
           {empresasVistoria.length > 0 && (
             <Cartao>
               <Subtitulo>Pedir cautelar</Subtitulo>
-              <p className="mb-2 text-xs text-texto-suave">Cautelar aprovada dá o selo Certificado e valoriza o carro na venda.</p>
               <form action={pedirLaudo} className="space-y-2">
                 <input type="hidden" name="veiculo_id" value={veiculo.id} />
                 <input type="hidden" name="tipo" value="cautelar" />
@@ -207,7 +205,6 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
 
           <Cartao>
             <Subtitulo>Vender este carro</Subtitulo>
-            <p className="mb-2 text-xs text-texto-suave">Particular anuncia grátis. O histórico de serviços no app vai junto.</p>
             <Link href="/cliente/vender" className="block rounded-lg bg-primaria px-4 py-2 text-center text-sm font-bold text-primaria-texto">Anunciar</Link>
           </Cartao>
         </div>

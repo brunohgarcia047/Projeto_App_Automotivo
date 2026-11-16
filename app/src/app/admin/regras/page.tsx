@@ -10,10 +10,10 @@ export default async function RegrasPage(props: PageProps<"/admin/regras">) {
   const servicos = listarServicos();
   return (
     <>
-      <Titulo sub="Comissões, preço do Premium, tempos padrão, adicionais do guincho, limite de anúncios das garagens e pesos do ranking. Muda-se o número, não o código.">
+      <Titulo>
         Regras e taxas
       </Titulo>
-      {sp.salvo && <Aviso tipo="sucesso">Regras salvas. Já valem para novos cálculos.</Aviso>}
+      {sp.salvo && <Aviso tipo="sucesso">Regras salvas</Aviso>}
       <form action={salvarRegras} className="space-y-6">
         <div className="grid gap-6 lg:grid-cols-2">
           {GRUPOS_CONFIG.map((g) => (
@@ -49,7 +49,6 @@ export default async function RegrasPage(props: PageProps<"/admin/regras">) {
               ))}
             </tbody>
           </table>
-          <p className="mt-2 text-xs text-texto-suave">Edição dos tempos padrão pela tela entra na próxima versão; hoje vêm dos dados de exemplo.</p>
         </Cartao>
       </div>
     </>

@@ -16,11 +16,11 @@ export default async function OficinaPropriaPage(props: PageProps<"/frota/oficin
   const baixos = itens.filter((i) => i.quantidade <= i.minimo);
   return (
     <>
-      <Titulo sub="Oficina própria com o selo de oficina própria, em primeiro lugar para os usuários da frota. Aceita produto a granel em litros; cada serviço desconta o que foi usado.">
+      <Titulo>
         Minha oficina <Etiqueta cor="primaria">oficina própria</Etiqueta>
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {baixos.length > 0 && <Aviso tipo="info">Estoque baixo: {baixos.map((b) => `${b.nome} (${b.quantidade} ${b.unidade})`).join(", ")}. Encomende peças pela fila ou em Compras.</Aviso>}
+      {baixos.length > 0 && <Aviso tipo="info">Estoque baixo: {baixos.map((b) => `${b.nome} (${b.quantidade} ${b.unidade})`).join(", ")}</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Cartao>

@@ -17,7 +17,7 @@ export default async function AvaliacoesPrestadorPage(props: PageProps<"/prestad
 
   return (
     <>
-      <Titulo sub="Só quem fez o serviço pelo app avalia. Você responde publicamente e pode contestar com provas; o administrador decide.">Avaliações e reputação</Titulo>
+      <Titulo>Avaliações</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       <div className="mb-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Cartao className="py-4"><div className="text-xs text-texto-suave">Média geral</div><Estrelas nota={stats.mediaAvaliacao} /></Cartao>
@@ -59,7 +59,6 @@ export default async function AvaliacoesPrestadorPage(props: PageProps<"/prestad
       )}
       <div className="mt-6">
         <Subtitulo>Avaliar clientes e parceiros</Subtitulo>
-        <p className="text-sm text-texto-suave">Prestador avalia o cliente (visível só a prestadores) e avalia outros prestadores parceiros. Entra na próxima versão.</p>
       </div>
     </>
   );

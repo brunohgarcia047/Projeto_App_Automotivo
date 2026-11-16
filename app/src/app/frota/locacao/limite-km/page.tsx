@@ -14,12 +14,12 @@ export default async function LimiteKmPage() {
   const totalExcedente = fech.reduce((s, x) => s + x.resumo.custoExcedente, 0);
   return (
     <>
-      <Titulo sub={`Limite mensal de ${f.limite_km_mensal.toLocaleString("pt-BR")} km. Avisos aos ${f.alerta_km_1.toLocaleString("pt-BR")} e aos ${f.alerta_km_2.toLocaleString("pt-BR")} km, com o que falta, o custo do km excedente (${moeda(f.custo_km_excedente)}) e a previsão de quando o limite será ultrapassado.`}>
+      <Titulo sub={`Limite mensal: ${f.limite_km_mensal.toLocaleString("pt-BR")} km`}>
         Limite de km e troca de óleo
       </Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/limite-km" />
       <Cartao className="mb-6">
-        <div className="mb-2 flex items-center justify-between"><Subtitulo>Fechamento do mês: valor excedente por motorista</Subtitulo><Etiqueta cor={totalExcedente > 0 ? "red" : "green"}>total a conferir e cobrar: {moeda(totalExcedente)}</Etiqueta></div>
+        <div className="mb-2 flex items-center justify-between"><Subtitulo>Excedente do mês</Subtitulo><Etiqueta cor={totalExcedente > 0 ? "red" : "green"}>total: {moeda(totalExcedente)}</Etiqueta></div>
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Motorista</th><th className="py-1">Carro</th><th className="py-1 text-right">Km no mês</th><th className="py-1 text-right">Falta</th><th className="py-1 text-right">Previsão do mês</th><th className="py-1 text-right">Excedente</th><th className="py-1 text-right">A cobrar</th></tr></thead>
           <tbody className="divide-y divide-borda">
@@ -38,8 +38,7 @@ export default async function LimiteKmPage() {
         </table>
       </Cartao>
       <Cartao>
-        <Subtitulo>Troca de óleo e obrigações do motorista</Subtitulo>
-        <p className="mb-2 text-xs text-texto-suave">O aviso vai ao motorista e insiste para agendar. Passou de 500 a 1.000 km do prazo, ou de 5 a 7 dias, o alerta vai para o administrativo. Km semanal e vistoria mensal atrasados geram lembretes e depois aviso à locadora, sem penalidade automática.</p>
+        <Subtitulo>Troca de óleo e obrigações</Subtitulo>
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Carro</th><th className="py-1 text-right">Rodado desde a troca</th><th className="py-1">Óleo</th><th className="py-1">Km semanal</th><th className="py-1">Vistoria mensal</th></tr></thead>
           <tbody className="divide-y divide-borda">

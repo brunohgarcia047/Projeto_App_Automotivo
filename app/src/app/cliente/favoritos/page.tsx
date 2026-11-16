@@ -15,11 +15,11 @@ export default async function FavoritosPage() {
 
   return (
     <>
-      <Titulo sub="Seus prestadores favoritos: solicite serviços, acompanhe agendamentos e veja promoções. Favorito vindo pelo QR da oficina paga a taxa menor (5%).">
+      <Titulo>
         Favoritos
       </Titulo>
       {favoritos.length === 0 ? (
-        <Vazio>Nenhum favorito ainda. Marque a estrela no perfil de um prestador.</Vazio>
+        <Vazio>Nenhum favorito</Vazio>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {favoritos.map((p) => {

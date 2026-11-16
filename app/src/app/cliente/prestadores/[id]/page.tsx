@@ -64,8 +64,7 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
         </span>
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.laudo && <Aviso tipo="sucesso">Vistoria solicitada. O laudo sai na hora e vai para o prontuário do veículo.</Aviso>}
-      {favorito && <Aviso tipo="info">Prestador favorito: seus pedidos aqui pagam a taxa menor do app (cliente trazido pela oficina).</Aviso>}
+      {sp.laudo && <Aviso tipo="sucesso">Vistoria solicitada</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -103,12 +102,8 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
           )}
 
           {prestador.categoria === "eletrica" && (
-            <Aviso tipo="info">Instalação de acessório não homologado pode afetar a garantia de carro novo. A oficina registra fotos da fiação e dá garantia da instalação.</Aviso>
+            <Aviso tipo="info">Instalação de acessório não homologado pode afetar a garantia de carro novo.</Aviso>
           )}
-          {prestador.categoria === "ar_condicionado" && (
-            <Aviso tipo="info">Serviços preventivos com lembrete: higienização a cada 6 meses, filtro de cabine a cada 15 mil km, carga de gás a cada 2 anos.</Aviso>
-          )}
-          {prestador.categoria === "pneus" && <Aviso tipo="info">Encaixe sem agendamento. OS fechada, sem venda casada. Medida sugerida pelo modelo do carro.</Aviso>}
 
           {servicos.length > 0 && !ehPosto && (
             <Cartao>
@@ -196,7 +191,6 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
                 </Campo>
                 <Campo rotulo="Data"><input name="data_agendada" type="date" min={dataMin} required className={classeInput} /></Campo>
                 <Botao className="w-full">Agendar vistoria</Botao>
-                <p className="text-xs text-texto-suave">Checklist guiado com fotos obrigatórias, laudo na hora enviado às partes. Cautelar aprovada dá o selo Certificado.</p>
               </form>
             </Cartao>
           )}
@@ -205,7 +199,7 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
             <Cartao>
               <Subtitulo>{ehDespachante ? "Contratar serviço" : "Agendar serviço"}</Subtitulo>
               {veiculos.length === 0 ? (
-                <p className="text-sm text-texto-suave">Cadastre um veículo antes de solicitar.</p>
+                <p className="text-sm text-texto-suave">Nenhum veículo cadastrado</p>
               ) : (
                 <form action={solicitarServico} className="space-y-3">
                   <input type="hidden" name="prestador_id" value={prestador.id} />
@@ -217,9 +211,9 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
                   {fluxoOficina || prestador.categoria === "lavacao" || prestador.categoria === "guincho" ? (
                     <Campo rotulo="Tipo de atendimento">
                       <select name="tipo" className={classeInput} defaultValue="preventiva">
-                        <option value="preventiva">Serviço de catálogo (preço calculado)</option>
-                        <option value="corretiva">Corretivo (tem um problema, precisa diagnosticar)</option>
-                        {ehLataria && <option value="avaliacao_presencial">Avaliação presencial gratuita (grande reparo)</option>}
+                        <option value="preventiva">Serviço de catálogo</option>
+                        <option value="corretiva">Diagnóstico</option>
+                        {ehLataria && <option value="avaliacao_presencial">Avaliação presencial</option>}
                       </select>
                     </Campo>
                   ) : (
@@ -233,14 +227,14 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
                     </Campo>
                   )}
                   {fluxoOficina && (
-                    <Campo rotulo="Linha das peças" ajuda="Você pode trocar a linha dentro da OS antes da aprovação.">
+                    <Campo rotulo="Linha das peças">
                       <SeletorLinha valor={linha} />
                     </Campo>
                   )}
                   <Campo rotulo="Data desejada"><input name="data_agendada" type="date" min={dataMin} required className={classeInput} /></Campo>
                   <Campo rotulo="Descreva o que está acontecendo"><textarea name="descricao" rows={3} className={classeInput} placeholder="Ex.: barulho ao frear" /></Campo>
                   {!favorito && (
-                    <Campo rotulo="Como chegou até aqui?" ajuda="Simula o QR code / link de WhatsApp da oficina (taxa menor).">
+                    <Campo rotulo="Como chegou até aqui?">
                       <select name="origem" className={classeInput}>
                         <option value="app">Pelo app</option>
                         <option value="qr">QR code ou link da oficina</option>
@@ -248,7 +242,6 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
                     </Campo>
                   )}
                   <Botao className="w-full">Agendar</Botao>
-                  <p className="text-xs text-texto-suave">Nenhum pagamento é feito agora. O valor só é retido quando o mecânico confirma e o carro entra. Até lá você cancela sem custo.</p>
                 </form>
               )}
             </Cartao>
@@ -256,7 +249,7 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
 
           {fazInsulfilm && veiculoSelecionado && (
             <Cartao>
-              <Subtitulo>Insulfilm: calcular pelo meu carro</Subtitulo>
+              <Subtitulo>Calcular insulfilm</Subtitulo>
               <p className="mb-2 text-xs text-texto-suave">Porte {PORTES[veiculoSelecionado.porte]}: área + película + mão de obra. Vidro curvo de esportivo fica sob consulta.</p>
               <form action={solicitarInsulfilm} className="space-y-3">
                 <input type="hidden" name="prestador_id" value={prestador.id} />
@@ -279,7 +272,7 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
                   </select>
                 </Campo>
                 <Campo rotulo="Data desejada"><input name="data_agendada" type="date" min={dataMin} required className={classeInput} /></Campo>
-                <Botao className="w-full" variante="sucesso">Calcular e solicitar</Botao>
+                <Botao className="w-full" variante="sucesso">Solicitar</Botao>
               </form>
             </Cartao>
           )}

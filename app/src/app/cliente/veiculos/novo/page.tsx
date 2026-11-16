@@ -6,10 +6,10 @@ export default async function NovoVeiculoPage(props: PageProps<"/cliente/veiculo
   const { erro, primeiro } = await props.searchParams;
   return (
     <div className="mx-auto max-w-md">
-      <Titulo sub="Depois do cadastro você faz a vistoria inicial gratuita e o prontuário do veículo começa.">
+      <Titulo>
         Cadastrar veículo
       </Titulo>
-      {primeiro && <Aviso tipo="sucesso">Conta criada! Agora cadastre seu primeiro veículo.</Aviso>}
+      {primeiro && <Aviso tipo="sucesso">Conta criada</Aviso>}
       {erro && <Aviso tipo="erro">{String(erro)}</Aviso>}
       <Cartao>
         <form action={cadastrarVeiculo} className="space-y-4">
@@ -32,7 +32,7 @@ export default async function NovoVeiculoPage(props: PageProps<"/cliente/veiculo
               <input name="km" type="number" min={0} className={classeInput} placeholder="68500" />
             </Campo>
           </div>
-          <Campo rotulo="Porte" ajuda="Usado para calcular serviços por tamanho (ex.: insulfilm).">
+          <Campo rotulo="Porte">
             <select name="porte" className={classeInput} defaultValue="hatch">
               {(Object.keys(PORTES) as Porte[]).map((p) => (
                 <option key={p} value={p}>{PORTES[p]}</option>
@@ -42,10 +42,7 @@ export default async function NovoVeiculoPage(props: PageProps<"/cliente/veiculo
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" name="documento" className="mt-1 h-4 w-4" />
             <span>
-              Conferi ano e versão com o documento ou o chassi.
-              <span className="block text-xs text-texto-suave">
-                Evita erro de peça incompatível. Na versão final, uma foto do documento faz isso.
-              </span>
+              Conferi ano e versão com o documento
             </span>
           </label>
           <Botao className="w-full">Salvar veículo</Botao>

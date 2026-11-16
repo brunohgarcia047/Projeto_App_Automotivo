@@ -10,7 +10,7 @@ export default async function OutrosPage() {
   const categorias = listarCategoriasAprovadas();
   return (
     <>
-      <Titulo sub="Serviços alternativos cadastrados pelos prestadores e aprovados pela administração (engate, GNV, lava-rápido móvel, socorro...).">
+      <Titulo>
         Outros serviços
       </Titulo>
       {categorias.length === 0 ? (
@@ -26,7 +26,7 @@ export default async function OutrosPage() {
               <p className="mt-1 text-sm text-texto">{c.descricao}</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 {c.atende_domicilio === 1 && <Etiqueta cor="green">Atende a domicílio</Etiqueta>}
-                {c.regulada === 1 && <Etiqueta cor="blue">Serviço regulado (licença conferida)</Etiqueta>}
+                {c.regulada === 1 && <Etiqueta cor="blue">Licença conferida</Etiqueta>}
               </div>
               <ul className="mt-2 text-xs text-texto-suave">
                 {c.servicos.slice(0, 3).map((sv) => (

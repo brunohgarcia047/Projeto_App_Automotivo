@@ -19,7 +19,7 @@ export default async function AnunciosPage(props: PageProps<"/cliente/anuncios">
   return (
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <Titulo sub="Busque por modelo, filtre por ano e km e escolha a classificação. Negociação por chat interno com aviso anti-golpe.">
+        <Titulo>
           Comprar carro
         </Titulo>
         <BotaoLink href="/cliente/vender" variante="secundario">Anunciar o meu</BotaoLink>

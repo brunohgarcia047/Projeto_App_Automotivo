@@ -11,7 +11,7 @@ export default async function ChamadasPrestadorPage() {
   const chamadas = listarChamadasAbertas();
   return (
     <>
-      <Titulo sub="Médio reparo por leilão reverso: responda com faixa de valor e teto. O cliente vê avaliação, preço e distância.">
+      <Titulo>
         Chamadas abertas
       </Titulo>
       {chamadas.length === 0 ? (

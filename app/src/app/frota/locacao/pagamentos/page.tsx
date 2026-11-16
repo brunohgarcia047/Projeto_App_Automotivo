@@ -14,7 +14,7 @@ export default async function PagamentosPage(props: PageProps<"/frota/locacao/pa
   const cor = { vermelho: "red", amarelo: "amber", verde: "green" } as const;
   return (
     <>
-      <Titulo sub="Pix fora do app. O motorista anexa o comprovante; você confere. Vermelho: não pagou. Amarelo: aguardando conferência. Verde: aprovado. O bloqueio do carro é manual (no prontuário do veículo); o app só alerta.">
+      <Titulo>
         Pagamento semanal
       </Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/pagamentos" />
@@ -31,7 +31,7 @@ export default async function PagamentosPage(props: PageProps<"/frota/locacao/pa
                 <td className="py-2 text-right">{moeda(p.valor)}</td>
                 <td className="py-2">
                   <Etiqueta cor={cor[p.status]}>{STATUS_PAGAMENTO_LABEL[p.status]}</Etiqueta>
-                  {p.status === "vermelho" && p.atrasado && <div className="text-xs text-red-400">atrasado: o carro pode ser bloqueado</div>}
+                  {p.status === "vermelho" && p.atrasado && <div className="text-xs text-red-400">Atrasado</div>}
                   {p.motivo_recusa && <div className="text-xs text-texto-suave">Recusado: {p.motivo_recusa}</div>}
                 </td>
                 <td className="py-2 text-xs">{p.comprovante ? `🧾 ${p.comprovante}` : "-"}{p.conferido_por && <div className="text-texto-suave">por {p.conferido_por}</div>}</td>
@@ -49,7 +49,6 @@ export default async function PagamentosPage(props: PageProps<"/frota/locacao/pa
             ))}
           </tbody>
         </table>
-        <p className="mt-2 text-xs text-texto-suave">Futuro: integração com Pix Cobrança do banco para a baixa automática (não programado agora).</p>
       </Cartao>
     </>
   );

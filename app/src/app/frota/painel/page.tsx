@@ -17,7 +17,7 @@ export default async function PainelViaturasPage() {
   const quadro = quadroViaturas(ctx.frota);
   return (
     <>
-      <Titulo sub="Todas as viaturas do batalhão. Verde: em condições. Amarelo: manutenção próxima (pela média de km e pelo prazo de liberação). Vermelho: em manutenção, parada ou PANE. Cinza: aguardando liberação da licitação.">Quadro das viaturas</Titulo>
+      <Titulo>Quadro das viaturas</Titulo>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {COLUNAS.map((c) => {
           const cartoes = quadro.filter((q) => q.cor === c.cor);

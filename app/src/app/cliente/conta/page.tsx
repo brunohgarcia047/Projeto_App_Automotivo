@@ -35,7 +35,6 @@ export default async function ContaPage() {
             ) : (
               <>
                 <li>✓ Todas as funcionalidades principais</li>
-                <li>· Recebe só promoções dos prestadores, depois do Premium</li>
                 <li>· Paga juros no parcelamento</li>
               </>
             )}
@@ -45,7 +44,6 @@ export default async function ContaPage() {
               {cliente.premium ? "Cancelar Premium" : `Assinar Premium por ${moeda(Number(cfg.preco_premium_mes))}/mês`}
             </Botao>
           </form>
-          <p className="mt-2 text-xs text-texto-suave">Nesta versão a assinatura é simulada, sem cobrança. Cliente da proteção veicular parceira ganha Premium grátis.</p>
         </Cartao>
 
         <Cartao>
@@ -69,9 +67,6 @@ export default async function ContaPage() {
               <div className="text-xs text-texto-suave">em {economia.servicos} serviço(s) concluído(s)</div>
             </div>
           </div>
-          <p className="mt-2 text-xs text-texto-suave">
-            Os pontos internos não aparecem. O app devolve parte do lucro como benefício: a IA cruza suas necessidades com parceiros de pouco movimento.
-          </p>
         </Cartao>
       </div>
 

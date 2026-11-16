@@ -10,7 +10,7 @@ export default async function MeusPedidosPage() {
   const ordens = listarOSDoCliente(s.id);
   return (
     <>
-      <Titulo sub="Todas as ordens de serviço que você abriu.">Meus pedidos</Titulo>
+      <Titulo>Meus pedidos</Titulo>
       {ordens.length === 0 ? (
         <Vazio>Nenhum pedido ainda.</Vazio>
       ) : (

@@ -17,11 +17,11 @@ export default async function EstoquePage(props: PageProps<"/prestador/estoque">
 
   return (
     <>
-      <Titulo sub="Entrada automática das peças compradas pelo app (com nota), saída automática ao usar na OS, alerta de mínimo e inventário.">
+      <Titulo>
         Estoque e inventário
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.inventario && <Aviso tipo="sucesso">Inventário fechado. Diferenças viraram ajustes no histórico.</Aviso>}
+      {sp.inventario && <Aviso tipo="sucesso">Inventário fechado</Aviso>}
       {baixos.length > 0 && (
         <Aviso tipo="info">
           {baixos.length} item(ns) no estoque mínimo: {baixos.map((b) => b.nome).join(", ")}.
@@ -58,7 +58,6 @@ export default async function EstoquePage(props: PageProps<"/prestador/estoque">
                   </tbody>
                 </table>
                 <div className="mt-3 flex items-center justify-between">
-                  <p className="text-xs text-texto-suave">Inventário: preencha a contagem física; o sistema mostra e registra as diferenças.</p>
                   <Botao variante="secundario">Fechar inventário</Botao>
                 </div>
               </form>
@@ -82,7 +81,7 @@ export default async function EstoquePage(props: PageProps<"/prestador/estoque">
               </Campo>
               <Campo rotulo="Quantidade"><input name="quantidade" type="number" step="0.5" min={0} defaultValue={1} className={classeInput} /></Campo>
               <div className="flex items-end"><Botao variante="secundario" className="w-full">Registrar</Botao></div>
-              <div className="sm:col-span-4"><Campo rotulo="Motivo"><input name="motivo" className={classeInput} placeholder="Ex.: compra no balcão, perda, uso interno" /></Campo></div>
+              <div className="sm:col-span-4"><Campo rotulo="Motivo"><input name="motivo" className={classeInput} /></Campo></div>
             </form>
           </Cartao>
 
@@ -123,7 +122,7 @@ export default async function EstoquePage(props: PageProps<"/prestador/estoque">
                 <select name="unidade" className={classeInput}><option value="un">unidade</option><option value="litro">litro (granel)</option><option value="metro">metro</option></select>
               </Campo>
               <Campo rotulo="Custo (R$)"><input name="custo" type="number" step="0.01" className={classeInput} /></Campo>
-              <Campo rotulo="Preço de venda (R$)" ajuda="Não pode passar o da autopeça."><input name="preco_venda" type="number" step="0.01" className={classeInput} /></Campo>
+              <Campo rotulo="Preço de venda (R$)"><input name="preco_venda" type="number" step="0.01" className={classeInput} /></Campo>
             </div>
             <Campo rotulo="Estoque mínimo"><input name="minimo" type="number" step="0.5" min={0} defaultValue={1} className={classeInput} /></Campo>
             <Botao className="w-full">Adicionar</Botao>

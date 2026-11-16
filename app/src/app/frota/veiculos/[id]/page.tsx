@@ -66,7 +66,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
           <Etiqueta cor={STATUS_VEICULO_COR[v.status]}>{STATUS_VEICULO_LABEL[v.status]}</Etiqueta>
         </span>
       </Titulo>
-      {sp.novo && <Aviso tipo="sucesso">Veículo cadastrado com vistoria de entrada.</Aviso>}
+      {sp.novo && <Aviso tipo="sucesso">Veículo cadastrado</Aviso>}
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {v.status_motivo && (v.status === "bloqueado" || v.status === "aguardando_liberacao") && (
         <div className="mb-4 rounded-xl border-2 border-red-500 bg-red-500/10 p-4 text-sm">
@@ -78,7 +78,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Cartao>
-            <Subtitulo>Vínculo atual e histórico</Subtitulo>
+            <Subtitulo>Vínculos</Subtitulo>
             {vin ? (
               <div className="mb-3 rounded-lg bg-superficie-2 p-3 text-sm">
                 <div className="font-semibold">{vin.pessoa_nome} <Etiqueta>{TIPO_VINCULO_LABEL[vin.tipo]}</Etiqueta> {vin.confirmado === 1 ? <Etiqueta cor="green">retirada confirmada</Etiqueta> : <Etiqueta cor="amber">retirada não confirmada</Etiqueta>}</div>
@@ -87,12 +87,12 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
                   <form action={encerrarVinculoAction} className="mt-2">
                     <input type="hidden" name="veiculo_id" value={v.id} />
                     <input type="hidden" name="vinculo_id" value={vin.id} />
-                    <Botao variante="secundario">Encerrar vínculo (volta a Disponível)</Botao>
+                    <Botao variante="secundario">Encerrar vínculo</Botao>
                   </form>
                 )}
               </div>
             ) : (
-              <p className="mb-3 text-sm text-texto-suave">Sem vínculo no momento.</p>
+              <p className="mb-3 text-sm text-texto-suave">Sem vínculo</p>
             )}
             <ul className="divide-y divide-borda text-xs">
               {vinculos.slice(0, 8).map((x) => (
@@ -132,7 +132,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
           </Cartao>
 
           <Cartao>
-            <Subtitulo>Vistorias: retirada e devolução lado a lado</Subtitulo>
+            <Subtitulo>Vistorias</Subtitulo>
             <ParVistoriasFrota retirada={par.retirada} devolucao={par.devolucao} contestacoes={contest} />
             {par.devolucao && contest.some((c) => c.status === "aberta") && gestao && (
               <div className="mt-3 space-y-2">
@@ -158,8 +158,8 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
                     <input name="justificativa" className={classeInput} placeholder="Justificativa" />
                     <label className="flex items-center gap-1"><input type="checkbox" name="foto" className="h-3 w-3" /> com foto</label>
                     <div className="flex gap-2">
-                      <Botao name="posicao" value="concordar" variante="sucesso">Usuário concorda</Botao>
-                      <Botao name="posicao" value="contestar" variante="secundario">Usuário contesta</Botao>
+                      <Botao name="posicao" value="concordar" variante="sucesso">Concordar</Botao>
+                      <Botao name="posicao" value="contestar" variante="secundario">Contestar</Botao>
                     </div>
                   </form>
                 ))}
@@ -180,7 +180,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
           </Cartao>
 
           <Cartao>
-            <Subtitulo>Prontuário: manutenções concluídas</Subtitulo>
+            <Subtitulo>Manutenções concluídas</Subtitulo>
             {prontuario.length === 0 ? <Vazio>Nenhuma manutenção concluída.</Vazio> : (
               <table className="w-full text-sm">
                 <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Data</th><th className="py-1">Km</th><th className="py-1">Serviço</th><th className="py-1">Peças</th><th className="py-1 text-right">Dias parado</th>{ctx.perm.financeiro && <th className="py-1 text-right">Custo</th>}</tr></thead>
@@ -204,27 +204,25 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
         <div className="space-y-6">
           {ctx.perm.financeiro && (
             <Cartao className="border-primaria/40">
-              <Subtitulo>Custo total do veículo</Subtitulo>
+              <Subtitulo>Custo total</Subtitulo>
               <div className="text-3xl font-bold text-primaria">{moeda(custo)}</div>
-              <p className="text-xs text-texto-suave">Soma das manutenções concluídas. O app sinaliza quando o veículo gasta demais em relação à frota.</p>
             </Cartao>
           )}
 
           <Cartao>
-            <Subtitulo>Status e histórico</Subtitulo>
+            <Subtitulo>Status</Subtitulo>
             {gestao && (
               <form action={alterarStatusVeiculo} className="mb-3 space-y-2">
                 <input type="hidden" name="veiculo_id" value={v.id} />
                 <Campo rotulo="Mudar para">
                   <select name="status" className={classeInput} defaultValue="disponivel">
-                    <option value="disponivel">Disponível (desbloquear / liberar)</option>
+                    <option value="disponivel">Disponível</option>
                     <option value="bloqueado">Bloqueado (com motivo)</option>
                     {ctx.modulos.includes("turno") && <option value="aguardando_liberacao">Aguardando liberação</option>}
                   </select>
                 </Campo>
                 <Campo rotulo="Motivo"><input name="motivo" className={classeInput} /></Campo>
                 <Botao variante="secundario" className="w-full">Aplicar</Botao>
-                <p className="text-xs text-texto-suave">Em manutenção, em lavação e com usuário mudam sozinhos pelas ações da fila e dos vínculos.</p>
               </form>
             )}
             <ul className="space-y-1 text-xs">
@@ -258,7 +256,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
           <Cartao>
             <Subtitulo>Documentos</Subtitulo>
             <ul className="space-y-1 text-xs">{docs.map((d) => <li key={d.id}>📄 {d.tipo} · {d.nome_arquivo}</li>)}</ul>
-            <p className="mt-2 text-xs text-texto-suave">Documentos do veículo ficam no prontuário; o motorista e o contrato aparecem na <Link href={`/frota/busca?placa=${v.placa}`} className="text-primaria underline">busca por placa e hora</Link>.</p>
+            <p className="mt-2 text-xs text-texto-suave"><Link href={`/frota/busca?placa=${v.placa}`} className="text-primaria underline">Busca por placa e hora</Link>.</p>
           </Cartao>
           <Cartao>
             <Subtitulo>Vistorias registradas</Subtitulo>

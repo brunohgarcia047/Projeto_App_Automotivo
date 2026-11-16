@@ -14,7 +14,7 @@ export default async function FinanceiroFrotaPage() {
   const pedidosValor = pedidos.reduce((s, p) => s + p.valor, 0);
   return (
     <>
-      <Titulo sub="Custo total por veículo, com sinal de veículo gastando demais, e pedidos de peças feitos direto pelo mecânico, ligados ao carro e à tarefa.">Financeiro da frota</Titulo>
+      <Titulo>Financeiro</Titulo>
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <Estatistica rotulo="Custo de manutenções concluídas" valor={moeda(total)} destaque />
         <Estatistica rotulo="Em andamento (peças + mão de obra)" valor={moeda(emAndamento)} />

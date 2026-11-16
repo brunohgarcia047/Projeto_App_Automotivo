@@ -15,7 +15,7 @@ import {
 } from "@/actions/prestador";
 import { listarFuncionarios, listarPecas, obterOS } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
-import { CONFIG_ORCAMENTO, dataBr, dataHoraBr, formatarHoras, horasEntre, moeda } from "@/lib/orcamento";
+import { dataBr, dataHoraBr, formatarHoras, horasEntre, moeda } from "@/lib/orcamento";
 import {
   GRUPO_LABEL,
   LINHAS_PECA,
@@ -61,9 +61,9 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
         OS #{os.id} · {os.servico?.nome ?? os.descricao.slice(0, 50)}
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {!os.veiculo.documento_conferido && <Aviso tipo="info">O cliente ainda não conferiu ano e versão com o documento. Confira o chassi na entrada para evitar peça incompatível.</Aviso>}
-      {os.os_original_id && <Aviso tipo="info">OS de garantia ligada à OS #{os.os_original_id}. Sem cobrança ao cliente.</Aviso>}
-      {os.tipo === "emergencia" && <Aviso tipo="info">Corrida de emergência: aceite em poucos minutos. Vídeo na coleta e na entrega; pagamento retido até entregar.</Aviso>}
+      {!os.veiculo.documento_conferido && <Aviso tipo="info">Ano e versão não conferidos pelo cliente</Aviso>}
+      {os.os_original_id && <Aviso tipo="info">Garantia da OS #{os.os_original_id}</Aviso>}
+      {os.tipo === "emergencia" && <Aviso tipo="info">Emergência</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -77,10 +77,6 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
           {os.status === "solicitada" && (
             <Cartao>
               <Subtitulo>Responder ao pedido</Subtitulo>
-              <p className="mb-3 text-sm text-texto-suave">
-                {os.itens.length > 0 ? "Confira as peças e o serviço calculados pelo app. Aceitar bloqueia a agenda." : "Confirme para bloquear a agenda. O orçamento é montado depois do diagnóstico."}{" "}
-                Recusa exige motivo.
-              </p>
               <div className="flex flex-wrap gap-3">
                 <form action={confirmarOS} className="flex flex-wrap items-end gap-2">
                   <input type="hidden" name="os_id" value={os.id} />
@@ -92,7 +88,7 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
                       </select>
                     </Campo>
                   )}
-                  <Botao variante="sucesso">{os.itens.length > 0 ? "Aceitar orçamento e agendar" : "Confirmar pedido"}</Botao>
+                  <Botao variante="sucesso">{os.itens.length > 0 ? "Aceitar" : "Confirmar"}</Botao>
                 </form>
               </div>
               <form action={recusarOS} className="mt-3 flex flex-wrap items-end gap-2 border-t border-borda pt-3">
@@ -113,7 +109,7 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
             <Cartao>
               <Subtitulo>Orçamento</Subtitulo>
               {os.itens.length === 0 ? (
-                <p className="text-sm text-texto-suave">Nenhum item ainda. Adicione peças e mão de obra ao lado.</p>
+                <p className="text-sm text-texto-suave">Nenhum item</p>
               ) : (
                 <TabelaOrcamento
                   itens={os.itens}
@@ -136,10 +132,10 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
               {podeEditarOrcamento && os.itens.length > 0 && (
                 <form action={enviarOrcamento} className="mt-4">
                   <input type="hidden" name="os_id" value={os.id} />
-                  <Botao>Enviar orçamento ao cliente</Botao>
+                  <Botao>Enviar orçamento</Botao>
                 </form>
               )}
-              {os.status === "orcamento_recusado" && <Aviso tipo="erro">O cliente recusou o orçamento. Ajuste os itens e envie novamente.</Aviso>}
+              {os.status === "orcamento_recusado" && <Aviso tipo="erro">Orçamento recusado</Aviso>}
             </Cartao>
           )}
 
@@ -168,14 +164,14 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
             <Subtitulo>Pagamento, prazo e cronômetro</Subtitulo>
             <p className="text-sm font-medium">{PAGAMENTO_LABEL[os.pagamento]}</p>
             {os.entrada_em && <p className="text-xs text-texto-suave">Entrada: {dataHoraBr(os.entrada_em)}</p>}
-            {os.prazo_entrega && <p className="text-xs text-texto-suave">Prazo prometido: {dataBr(os.prazo_entrega)} (tolerância {CONFIG_ORCAMENTO.toleranciaAtrasoDias} dias)</p>}
+            {os.prazo_entrega && <p className="text-xs text-texto-suave">Prazo prometido: {dataBr(os.prazo_entrega)}</p>}
             {os.status === "em_andamento" && (
               <form action={cronometro} className="mt-2 flex items-center gap-2">
                 <input type="hidden" name="os_id" value={os.id} />
                 {!os.cronometro_inicio ? (
-                  <Botao name="acao" value="iniciar" variante="sucesso">▶ Iniciar serviço</Botao>
+                  <Botao name="acao" value="iniciar" variante="sucesso">Iniciar</Botao>
                 ) : !os.cronometro_fim ? (
-                  <Botao name="acao" value="parar" variante="secundario">■ Terminar</Botao>
+                  <Botao name="acao" value="parar" variante="secundario">Concluir</Botao>
                 ) : null}
                 {os.cronometro_inicio && (
                   <span className={`text-sm ${padrao > 0 && decorrido > padrao ? "text-red-400" : "text-texto"}`}>
@@ -184,7 +180,6 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
                 )}
               </form>
             )}
-            <p className="mt-1 text-xs text-texto-suave">Cronômetro é métrica interna. Terminar antes recebe o tempo cheio e ganha eficiência.</p>
           </Cartao>
 
           {funcionarios.length > 0 && !["concluida", "cancelada", "recusada"].includes(os.status) && (
@@ -207,7 +202,7 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
 
           {podeVistoriar && (
             <Cartao>
-              <Subtitulo>Vistoria de entrada (mecânico)</Subtitulo>
+              <Subtitulo>Vistoria de entrada</Subtitulo>
               <form action={registrarVistoriaEntrada} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
                 <ChecklistVistoria kmPadrao={os.veiculo.km_atual} />
@@ -218,17 +213,13 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
 
           {os.status === "orcamento_aprovado" && (
             <Cartao>
-              <Subtitulo>{os.tipo === "emergencia" ? "Iniciar atendimento" : "Registrar entrada do veículo"}</Subtitulo>
-              <p className="mb-2 text-xs text-texto-suave">
-                Só agora o pagamento é retido no app e as peças são pedidas ao lojista (ou baixadas do seu estoque).
-                {!temEntradaMecanico && os.tipo !== "emergencia" && " Faça a vistoria de entrada antes."}
-              </p>
+              <Subtitulo>{os.tipo === "emergencia" ? "Iniciar atendimento" : "Registrar entrada"}</Subtitulo>
               <form action={registrarEntrada} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
-                <Campo rotulo="Prazo de entrega (dias)" ajuda="Você define o prazo. Estourar prazo + tolerância pesa no ranking.">
+                <Campo rotulo="Prazo de entrega (dias)">
                   <input name="prazo_dias" type="number" min={1} defaultValue={os.servico ? Math.max(1, Math.ceil(os.servico.tempo_padrao_h / 8)) : 2} className={classeInput} />
                 </Campo>
-                <Botao className="w-full">{os.tipo === "emergencia" ? "Cheguei: reter pagamento" : "Carro entrou: reter pagamento e pedir peças"}</Botao>
+                <Botao className="w-full">{os.tipo === "emergencia" ? "Cheguei" : "Registrar entrada"}</Botao>
               </form>
             </Cartao>
           )}
@@ -278,16 +269,13 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
             </>
           )}
 
-          {os.status === "orcamento_enviado" && <Cartao><p className="text-sm text-texto-suave">Orçamento enviado. Aguardando aprovação do cliente.</p></Cartao>}
+          {os.status === "orcamento_enviado" && <Cartao><p className="text-sm text-texto-suave">Aguardando o cliente</p></Cartao>}
 
           {os.status === "em_andamento" && (
             <>
               <Cartao>
-                <Subtitulo>Retificar a OS (com prova)</Subtitulo>
-                <p className="mb-2 text-xs text-texto-suave">
-                  O mecânico comprova o erro e só trabalha após o cliente aprovar. Erro simples de cadastro é corrigido sem cobrança; diagnóstico de verdade entra com {CONFIG_ORCAMENTO.horasDiagnostico} h.
-                  {os.funcionario && !os.funcionario.pode_aprovar_retificacao && <span className="text-amber-400"> {os.funcionario.nome} não tem permissão para retificar.</span>}
-                </p>
+                <Subtitulo>Retificar OS</Subtitulo>
+                {os.funcionario && !os.funcionario.pode_aprovar_retificacao && <p className="mb-2 text-xs text-amber-400">{os.funcionario.nome} não tem permissão para retificar.</p>}
                 <form action={abrirRetificacao} className="space-y-2">
                   <input type="hidden" name="os_id" value={os.id} />
                   <Campo rotulo="Tipo">
@@ -307,32 +295,30 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
                   </div>
                   <Campo rotulo="Descrição da mão de obra extra (se houver)"><input name="descricao" className={classeInput} /></Campo>
                   <Campo rotulo="Justificativa"><input name="justificativa" required className={classeInput} /></Campo>
-                  <Campo rotulo="Prova" ajuda="Foto da peça, do chassi ou do documento; nesta versão descreva."><input name="prova" required className={classeInput} /></Campo>
-                  <Botao variante="secundario" className="w-full">Enviar retificação ao cliente</Botao>
+                  <Campo rotulo="Prova"><input name="prova" required className={classeInput} /></Campo>
+                  <Botao variante="secundario" className="w-full">Enviar retificação</Botao>
                 </form>
               </Cartao>
               <Cartao>
-                <Subtitulo>Finalizar: notificar o cliente com fotos</Subtitulo>
+                <Subtitulo>Finalizar</Subtitulo>
                 <form action={concluirServico} className="space-y-2">
                   <input type="hidden" name="os_id" value={os.id} />
                   <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="foto_depois" defaultChecked className="h-4 w-4" /> Foto da peça antes e depois</label>
                   <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="nota_fiscal" defaultChecked className="h-4 w-4" /> Notas fiscais das peças anexadas</label>
                   <Campo rotulo="Observações finais (vistoria de saída)"><textarea name="observacao" rows={3} className={classeInput} /></Campo>
-                  <Botao variante="sucesso" className="w-full">Pronto: enviar ao cliente</Botao>
+                  <Botao variante="sucesso" className="w-full">Serviço pronto</Botao>
                 </form>
-                <p className="mt-2 text-xs text-texto-suave">O cliente aprova a vistoria de saída (libera o pagamento) ou registra avaria. Sem resposta em 24 h, aceite tácito.</p>
               </Cartao>
             </>
           )}
 
-          {os.status === "pronta" && <Cartao><p className="text-sm text-texto-suave">Aguardando o cliente aprovar a vistoria de saída. Nota fiscal de serviço será emitida ao fechar.</p></Cartao>}
-          {os.status === "retificacao_pendente" && <Cartao><p className="text-sm text-texto-suave">Retificação enviada. Aguardando o cliente aprovar a diferença.</p></Cartao>}
+          {os.status === "pronta" && <Cartao><p className="text-sm text-texto-suave">Aguardando aprovação da saída</p></Cartao>}
+          {os.status === "retificacao_pendente" && <Cartao><p className="text-sm text-texto-suave">Retificação enviada</p></Cartao>}
 
           {["concluida", "recusada", "cancelada"].includes(os.status) && (
             <Cartao>
               <p className="text-sm text-texto-suave">
                 OS encerrada.{os.motivo_recusa && ` Motivo: ${MOTIVO_RECUSA_LABEL[os.motivo_recusa].split(" (")[0]}.`}
-                {os.status === "concluida" && " Nota fiscal de serviço emitida automaticamente (simulado)."}
               </p>
             </Cartao>
           )}

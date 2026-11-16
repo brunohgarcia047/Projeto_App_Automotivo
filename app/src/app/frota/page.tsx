@@ -23,7 +23,7 @@ export default async function FrotaHome(props: PageProps<"/frota">) {
 
   return (
     <>
-      <Titulo sub={`${ctx.frota.nome} · plano: ${ctx.frota.plano}${ctx.frota.condicao ? ` · ${ctx.frota.condicao}` : ""}`}>Painel da frota</Titulo>
+      <Titulo sub={ctx.frota.nome}>Painel da frota</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       <div className="mb-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
         <Estatistica rotulo="Veículos" valor={r.total} destaque />
@@ -66,7 +66,7 @@ export default async function FrotaHome(props: PageProps<"/frota">) {
           )}
         </Cartao>
         <Cartao>
-          <Subtitulo>Avisos de manutenção preventiva (pela média de km por dia)</Subtitulo>
+          <Subtitulo>Manutenção preventiva</Subtitulo>
           {alertasPrev.length === 0 ? (
             <p className="text-sm text-texto-suave">Nenhum aviso.</p>
           ) : (
@@ -87,7 +87,7 @@ export default async function FrotaHome(props: PageProps<"/frota">) {
 
       {contestacoes.length > 0 && (
         <div className="mt-6">
-          <Subtitulo>Contestações de vistoria para decidir</Subtitulo>
+          <Subtitulo>Contestações</Subtitulo>
           <div className="space-y-3">
             {contestacoes.map((c) => (
               <Cartao key={c.id}>

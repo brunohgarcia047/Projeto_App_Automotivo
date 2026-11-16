@@ -12,13 +12,13 @@ export default async function FuncionariosPage(props: PageProps<"/prestador/func
 
   return (
     <>
-      <Titulo sub="Cada oficina é uma conta com vários usuários; o dono define as permissões. O funcionário entra pelo QR code e vê só as OS encaminhadas a ele.">
+      <Titulo>
         Funcionários
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {novo && (
         <Aviso tipo="sucesso">
-          {novo.nome} cadastrado. Código do convite: <span className="font-mono font-bold">{novo.codigo_convite}</span>. Na versão final, isso vira um QR code: o funcionário escaneia, baixa o app e cai no cadastro da oficina.
+          {novo.nome} cadastrado
         </Aviso>
       )}
 
@@ -46,7 +46,7 @@ export default async function FuncionariosPage(props: PageProps<"/prestador/func
                     <Campo rotulo="Função"><input name="funcao" defaultValue={f.funcao} className={classeInput} /></Campo>
                     <div className="space-y-1 text-sm">
                       <label className="flex items-center gap-2"><input type="checkbox" name="ativo" defaultChecked={f.ativo === 1} className="h-4 w-4" /> Ativo</label>
-                      <label className="flex items-center gap-2"><input type="checkbox" name="pode_aprovar_retificacao" defaultChecked={f.pode_aprovar_retificacao === 1} className="h-4 w-4" /> Pode retificar OS (mecânico-chefe)</label>
+                      <label className="flex items-center gap-2"><input type="checkbox" name="pode_aprovar_retificacao" defaultChecked={f.pode_aprovar_retificacao === 1} className="h-4 w-4" /> Pode retificar OS</label>
                       <label className="flex items-center gap-2"><input type="checkbox" name="pode_vistoriar" defaultChecked={f.pode_vistoriar === 1} className="h-4 w-4" /> Pode fazer vistorias</label>
                       <label className="flex items-center gap-2"><input type="checkbox" name="pode_financeiro" defaultChecked={f.pode_financeiro === 1} className="h-4 w-4" /> Vê o financeiro</label>
                     </div>
@@ -63,7 +63,6 @@ export default async function FuncionariosPage(props: PageProps<"/prestador/func
               );
             })
           )}
-          <p className="text-xs text-texto-suave">Ponto e folha com comissão opcional entram na próxima versão.</p>
         </div>
 
         <Cartao>
@@ -73,13 +72,13 @@ export default async function FuncionariosPage(props: PageProps<"/prestador/func
             <Campo rotulo="CPF"><input name="cpf" className={classeInput} /></Campo>
             <Campo rotulo="Celular"><input name="celular" className={classeInput} /></Campo>
             <Campo rotulo="Função"><input name="funcao" className={classeInput} placeholder="Mecânico, auxiliar, atendente..." /></Campo>
-            <Campo rotulo="Senha de acesso (mínimo 6 caracteres)" ajuda="Ele entra pelo CNPJ da empresa, escolhendo Funcionário, com o nome e esta senha."><input name="senha" type="password" required minLength={6} autoComplete="new-password" className={classeInput} /></Campo>
+            <Campo rotulo="Senha"><input name="senha" type="password" required minLength={6} autoComplete="new-password" className={classeInput} /></Campo>
             <div className="space-y-1 text-sm">
               <label className="flex items-center gap-2"><input type="checkbox" name="pode_aprovar_retificacao" className="h-4 w-4" /> Pode retificar OS</label>
               <label className="flex items-center gap-2"><input type="checkbox" name="pode_vistoriar" defaultChecked className="h-4 w-4" /> Pode fazer vistorias</label>
               <label className="flex items-center gap-2"><input type="checkbox" name="pode_financeiro" className="h-4 w-4" /> Vê o financeiro</label>
             </div>
-            <Botao className="w-full">Gerar convite (QR code)</Botao>
+            <Botao className="w-full">Cadastrar</Botao>
           </form>
         </Cartao>
       </div>

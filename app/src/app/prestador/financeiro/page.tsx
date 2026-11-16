@@ -19,7 +19,7 @@ export default async function FinanceiroPage(props: PageProps<"/prestador/financ
 
   return (
     <>
-      <Titulo sub={`Mês ${r.mes}. Peças são pagas direto à autopeça e não entram aqui. Nota fiscal de serviço emitida automaticamente ao fechar a OS (simulado).`}>
+      <Titulo sub={`Mês ${r.mes}`}>
         Faturamento e financeiro
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
@@ -35,7 +35,7 @@ export default async function FinanceiroPage(props: PageProps<"/prestador/financ
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Cartao>
-            <Subtitulo>Contas a receber (OS pagas pelo app)</Subtitulo>
+            <Subtitulo>Contas a receber</Subtitulo>
             {r.aReceber.length === 0 ? (
               <p className="text-sm text-texto-suave">Nenhum valor a receber.</p>
             ) : (
@@ -54,7 +54,6 @@ export default async function FinanceiroPage(props: PageProps<"/prestador/financ
                 </tbody>
               </table>
             )}
-            <p className="mt-2 text-xs text-texto-suave">Antecipação só com recurso do gateway ou parceira financeira, nunca dinheiro do app.</p>
           </Cartao>
 
           <Cartao>

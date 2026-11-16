@@ -41,11 +41,11 @@ export function TabelaOrcamento({
         <div className="flex flex-wrap gap-x-3 text-xs text-texto-suave">
           {i.linha && <span>{LINHAS_PECA[i.linha].nome}</span>}
           {i.garantia_meses > 0 && <span>garantia {i.garantia_meses} meses</span>}
-          {i.encomendada === 1 && <span className="text-emerald-400">pedida ao lojista / baixada do estoque</span>}
+          {i.encomendada === 1 && <span className="text-emerald-400">Pedida</span>}
         </div>
         {i.seguranca === 1 && i.linha === "economica" && (
           <div className="text-xs text-amber-400">
-            * Item de segurança com linha econômica: a oficina recomenda avaliar primeira linha ou original.
+            Item de segurança: avalie primeira linha ou original
           </div>
         )}
         {i.explicacao_padrao && <div className="text-xs text-texto-suave">* {i.explicacao_padrao}</div>}

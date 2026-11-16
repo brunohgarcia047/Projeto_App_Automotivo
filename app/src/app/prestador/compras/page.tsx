@@ -3,7 +3,7 @@ import { demandaServico, listarFamilias, listarPedidosCompra, listarServicos, ob
 import { exigirSessao } from "@/lib/sessao";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { LINHAS_PECA, type LinhaPeca } from "@/lib/tipos";
-import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Aviso, Botao, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function ComprasPage(props: PageProps<"/prestador/compras">) {
   const s = await exigirSessao("prestador");
@@ -18,10 +18,10 @@ export default async function ComprasPage(props: PageProps<"/prestador/compras">
 
   return (
     <>
-      <Titulo sub="Catálogo das autopeças parceiras com as três linhas lado a lado, preço, prazo e loja. Pedido automático pela OS e manual para estoque. Sem comissão nas compras do prestador.">
-        Compras (peças e equipamentos)
+      <Titulo>
+        Compras
       </Titulo>
-      {sp.pedido && <Aviso tipo="sucesso">Pedido feito. Quando chegar, marque como entregue: entra no estoque com a nota.</Aviso>}
+      {sp.pedido && <Aviso tipo="sucesso">Pedido feito</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -78,7 +78,7 @@ export default async function ComprasPage(props: PageProps<"/prestador/compras">
                         <form action={atualizarPedido} className="flex gap-1">
                           <input type="hidden" name="pedido_id" value={pd.id} />
                           <button name="acao" value="receber" className="rounded border border-borda px-2 py-0.5 text-xs">recebi</button>
-                          <button name="acao" value="devolver" className="rounded border border-borda px-2 py-0.5 text-xs">devolver (foto)</button>
+                          <button name="acao" value="devolver" className="rounded border border-borda px-2 py-0.5 text-xs">Devolver</button>
                         </form>
                       )}
                     </span>
@@ -91,8 +91,7 @@ export default async function ComprasPage(props: PageProps<"/prestador/compras">
 
         <div className="space-y-6">
           <Cartao>
-            <Subtitulo>Equipamentos: retorno com dados da região</Subtitulo>
-            <p className="mb-2 text-xs text-texto-suave">Fornecedores vendem e patrocinam. O app mostra a demanda real dos últimos 90 dias para você decidir.</p>
+            <Subtitulo>Equipamentos</Subtitulo>
             <ul className="space-y-2 text-sm">
               {servicosCat.map((sv) => {
                 const demanda = demandaServico(sv.id);

@@ -12,10 +12,10 @@ export default async function OutrosPrestadorPage(props: PageProps<"/prestador/o
 
   return (
     <>
-      <Titulo sub="Cadastro flexível para nichos (engate e rack, GNV, lava-rápido móvel...). Toda categoria nova passa pelo administrador antes de aparecer ao cliente. Prazo sugerido: dois dias úteis.">
-        Outros serviços (categorias novas)
+      <Titulo>
+        Outros serviços
       </Titulo>
-      {sp.criada && <Aviso tipo="sucesso">Categoria enviada para revisão. Enquanto isso, cadastre os serviços dela.</Aviso>}
+      {sp.criada && <Aviso tipo="sucesso">Categoria enviada para revisão</Aviso>}
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -38,7 +38,7 @@ export default async function OutrosPrestadorPage(props: PageProps<"/prestador/o
                   <p className="mt-2 rounded bg-superficie-2 p-2 text-xs text-texto">Administrador: {c.resposta_admin}</p>
                 )}
                 {c.regulada === 1 && !c.licenca_informada && (
-                  <p className="mt-1 text-xs text-amber-400">Serviço regulado: envie o comprovante de licença para ser aprovado.</p>
+                  <p className="mt-1 text-xs text-amber-400">Falta o comprovante de licença</p>
                 )}
                 {c.status === "mais_dados" && (
                   <form action={complementarCategoria} className="mt-3 space-y-2 rounded-lg border border-borda p-3">
@@ -101,16 +101,12 @@ export default async function OutrosPrestadorPage(props: PageProps<"/prestador/o
               <input type="checkbox" name="domicilio" className="h-4 w-4" /> Atende a domicílio
             </label>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="regulada" className="h-4 w-4" /> Serviço regulado (GNV, alarme, rastreador...)
+              <input type="checkbox" name="regulada" className="h-4 w-4" /> Serviço regulado
             </label>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" name="licenca" className="h-4 w-4" /> Comprovante de licença anexado
             </label>
             <Botao className="w-full">Enviar para análise</Botao>
-            <p className="text-xs text-texto-suave">
-              Na versão final, a IA propõe campos extras conforme o tipo e compara com as categorias existentes para evitar
-              duplicatas. Aqui, a checagem de duplicata é por nome.
-            </p>
           </form>
         </Cartao>
       </div>

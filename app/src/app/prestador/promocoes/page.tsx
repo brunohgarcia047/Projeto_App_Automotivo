@@ -19,15 +19,12 @@ export default async function PromocoesPrestadorPage(props: PageProps<"/prestado
 
   return (
     <>
-      <Titulo sub={`Promoção rápida (lote limitado para fazer caixa), topo da lista e faixa da Home. Toda campanha passa pelo administrador. Promoções vão primeiro ao Premium por ${cfg.horas_exclusivas_premium} h.`}>
+      <Titulo>
         Divulgação e patrocínio
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.criada && <Aviso tipo="sucesso">Campanha enviada para aprovação do administrador.</Aviso>}
-      <Aviso tipo="info">
-        Banner com QR code e link por WhatsApp: o cliente se cadastra pela oficina, já a tem como favorita e paga a taxa menor. Seu link: /cadastro?indicacao=OFICINA-{p.id}.
-        Cada cliente indicado gera um ticket de patrocínio (só no início do app).
-      </Aviso>
+      {sp.criada && <Aviso tipo="sucesso">Campanha enviada para aprovação</Aviso>}
+      <Cartao className="mb-4"><div className="text-sm font-medium">Seu link de indicação</div><div className="break-all text-sm text-texto-suave">/cadastro?indicacao=OFICINA-{p.id}</div></Cartao>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
@@ -58,7 +55,7 @@ export default async function PromocoesPrestadorPage(props: PageProps<"/prestado
 
         <Cartao>
           <Subtitulo>Nova campanha</Subtitulo>
-          {!podePatrocinar && <p className="mb-2 text-xs text-amber-400">Patrocinar exige {cfg.min_avaliacoes_patrocinio} avaliações (você tem {stats.totalAvaliacoes}). Promoção rápida está liberada.</p>}
+          {!podePatrocinar && <p className="mb-2 text-xs text-amber-400">Patrocínio exige {cfg.min_avaliacoes_patrocinio} avaliações (você tem {stats.totalAvaliacoes})</p>}
           <form action={criarCampanhaAction} className="space-y-2">
             <Campo rotulo="Tipo">
               <select name="tipo" className={classeInput}>
@@ -81,7 +78,6 @@ export default async function PromocoesPrestadorPage(props: PageProps<"/prestado
             </div>
             <Botao className="w-full">Enviar para aprovação</Botao>
           </form>
-          <p className="mt-2 text-xs text-texto-suave">Topo da lista cobra quando o cliente abre o perfil; faixa da Home por visualização. Avaliação continua pesando.</p>
         </Cartao>
       </div>
     </>

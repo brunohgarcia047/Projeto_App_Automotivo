@@ -13,7 +13,7 @@ export default async function VistoriasDiariasPage(props: PageProps<"/frota/vist
   const comProblema = linhas.filter((l) => l.problemas.length > 0 || l.vistoria.observacoes).length;
   return (
     <>
-      <Titulo sub="Lista por viatura e por turno, com o policial, as fotos, o km e o relato. Os relatos com problema ficam no topo.">Vistorias diárias</Titulo>
+      <Titulo>Vistorias diárias</Titulo>
       <div className="mb-4 flex gap-2 text-sm">
         {[1, 3, 7].map((d) => <Link key={d} href={`/frota/vistorias-diarias?dias=${d}`} className={`rounded-full px-3 py-1 ${dias === d ? "bg-primaria text-primaria-texto" : "border border-borda bg-superficie"}`}>{d === 1 ? "Hoje" : `${d} dias`}</Link>)}
         <span className="ml-2 self-center text-xs text-texto-suave">{linhas.length} vistorias · {comProblema} com problema</span>

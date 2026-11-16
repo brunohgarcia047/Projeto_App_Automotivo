@@ -9,7 +9,7 @@ export default async function ChamadasPage() {
   const chamadas = listarChamadasDoCliente(s.id);
   return (
     <>
-      <Titulo sub="Médio reparo de lataria: você descreve o dano com fotos, as latoarias próximas respondem com faixa de valor e teto, e você escolhe.">
+      <Titulo>
         Lataria: leilão reverso
       </Titulo>
       <div className="mb-6">

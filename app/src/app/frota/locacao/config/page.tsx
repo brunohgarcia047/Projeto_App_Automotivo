@@ -11,7 +11,7 @@ export default async function ConfigLocadoraPage(props: PageProps<"/frota/locaca
   const veiculos = listarVeiculosFrota(f.id);
   return (
     <>
-      <Titulo sub="Valor semanal de cada carro, limite de km, custo do km excedente, comissão e taxa fixa do proprietário.">Configurações da locadora</Titulo>
+      <Titulo>Configurações</Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/config" />
       {sp.salvo && <Aviso tipo="sucesso">Configurações salvas.</Aviso>}
       <form action={salvarConfigLocadora} className="grid gap-6 lg:grid-cols-2">
@@ -24,7 +24,7 @@ export default async function ConfigLocadoraPage(props: PageProps<"/frota/locaca
             <Campo rotulo="Segundo aviso (km)"><input name="alerta_km_2" type="number" defaultValue={f.alerta_km_2} className={classeInput} /></Campo>
             <Campo rotulo="Comissão da locadora" ajuda="fração (0.10 = 10%)"><input name="comissao_pct" type="number" step="0.01" defaultValue={f.comissao_pct} className={classeInput} /></Campo>
             <Campo rotulo="Taxa fixa do proprietário (R$)"><input name="taxa_fixa" type="number" step="0.01" defaultValue={f.taxa_fixa} className={classeInput} /></Campo>
-            <Campo rotulo="Periodicidade da taxa fixa" ajuda="Pendente: confirmar com a Car Locações se é mensal ou trimestral."><select name="taxa_fixa_periodo" defaultValue={f.taxa_fixa_periodo} className={classeInput}><option value="semanal">semanal</option><option value="mensal">mensal</option><option value="trimestral">trimestral</option></select></Campo>
+            <Campo rotulo="Periodicidade da taxa fixa"><select name="taxa_fixa_periodo" defaultValue={f.taxa_fixa_periodo} className={classeInput}><option value="semanal">semanal</option><option value="mensal">mensal</option><option value="trimestral">trimestral</option></select></Campo>
             <Campo rotulo="Intervalo da troca de óleo (km)"><input name="intervalo_oleo_km" type="number" defaultValue={f.intervalo_oleo_km} className={classeInput} /></Campo>
           </div>
         </Cartao>

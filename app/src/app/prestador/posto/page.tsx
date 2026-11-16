@@ -13,7 +13,7 @@ export default async function PostoPage(props: PageProps<"/prestador/posto">) {
 
   return (
     <>
-      <Titulo sub="Atualize o preço diariamente. Sem comissão no litro: o posto paga patrocínio; comissão só em serviços. Aparece no cartão de combustível da Home dos clientes perto de casa e do trabalho.">
+      <Titulo>
         {p.nome}: preços do dia
       </Titulo>
       {sp.salvo && <Aviso tipo="sucesso">Preços atualizados.</Aviso>}
@@ -27,7 +27,7 @@ export default async function PostoPage(props: PageProps<"/prestador/posto">) {
               <Campo rotulo="Diesel"><input name="diesel" type="number" step="0.01" defaultValue={posto?.diesel} className={classeInput} /></Campo>
             </div>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="recarga_eletrica" defaultChecked={posto?.recarga_eletrica === 1} className="h-4 w-4" /> Tenho ponto de recarga elétrica</label>
-            <Botao className="w-full">Salvar preços de hoje</Botao>
+            <Botao className="w-full">Salvar preços</Botao>
           </form>
         </Cartao>
         <Cartao>
@@ -37,7 +37,6 @@ export default async function PostoPage(props: PageProps<"/prestador/posto">) {
               <li key={c.id} className="flex justify-between py-1"><span>{c.prestador.nome}</span><span className="text-texto-suave">G {moeda(c.gasolina)} · E {moeda(c.etanol)}</span></li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-texto-suave">Patrocínio: destaque no cartão da Home e na faixa de anúncios. Peça em Divulgação.</p>
         </Cartao>
       </div>
     </>

@@ -10,11 +10,11 @@ export default async function FrotistasAdminPage(props: PageProps<"/admin/frotis
   const frotistas = listarFrotistas();
   return (
     <>
-      <Titulo sub="Um único Módulo de Frotas. O tipo da empresa liga os módulos padrão; o administrador do app liga ou desliga módulos extras para cada frotista. Plano: mensalidade de uso; personalização fora do padrão é taxa de implantação à parte.">
+      <Titulo>
         Frotistas
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.criado && <Aviso tipo="sucesso">Frotista criado com oficina própria e um login de administrador.</Aviso>}
+      {sp.criado && <Aviso tipo="sucesso">Frotista criado</Aviso>}
       {sp.salvo && <Aviso tipo="sucesso">Módulos e plano salvos.</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -51,7 +51,7 @@ export default async function FrotistasAdminPage(props: PageProps<"/admin/frotis
                     <Campo rotulo="Mensalidade (R$)"><input name="mensalidade" type="number" defaultValue={f.mensalidade} className={classeInput} /></Campo>
                     <Campo rotulo="Condição"><input name="condicao" defaultValue={f.condicao} className={classeInput} /></Campo>
                   </div>
-                  <Botao variante="secundario">Salvar módulos e plano</Botao>
+                  <Botao variante="secundario">Salvar</Botao>
                 </form>
               </Cartao>
             );
@@ -68,7 +68,7 @@ export default async function FrotistasAdminPage(props: PageProps<"/admin/frotis
             <Campo rotulo="Cidade"><input name="cidade" className={classeInput} /></Campo>
             <Campo rotulo="Plano"><input name="plano" defaultValue="mensalidade" className={classeInput} /></Campo>
             <Campo rotulo="Mensalidade (R$)"><input name="mensalidade" type="number" defaultValue={0} className={classeInput} /></Campo>
-            <Campo rotulo="Condição"><input name="condicao" className={classeInput} placeholder="Ex.: teste gratuito de 30 dias" /></Campo>
+            <Campo rotulo="Condição"><input name="condicao" className={classeInput} /></Campo>
             <Botao className="w-full">Criar frotista</Botao>
           </form>
         </Cartao>

@@ -6,7 +6,7 @@ import { exigirFrota } from "@/lib/sessao-frota";
 import { ABAS_LOCACAO, SubNav } from "@/components/SubNav";
 import { ChecklistFrota, ParVistoriasFrota } from "@/components/VistoriaFrota";
 import { ITENS_VISTORIA_FROTA } from "@/lib/frota-tipos";
-import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
+import { Aviso, Botao, Campo, Cartao, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function DevolucaoPage(props: PageProps<"/frota/locacao/devolucao">) {
   const ctx = await exigirFrota({ modulo: "locacao", permissao: "gestao" });
@@ -19,17 +19,17 @@ export default async function DevolucaoPage(props: PageProps<"/frota/locacao/dev
   const par = ultimaVist?.vinculo_id ? parRetiradaDevolucao(ultimaVist.vinculo_id) : {};
   return (
     <>
-      <Titulo sub="Vistoria de devolução com a regra de contestação. Ao fim, marque se o carro precisa de lavação, higienização ou polimento. Troca de veículo: devolução e retirada no mesmo atendimento, o contrato continua.">
+      <Titulo>
         Devolução, troca e fim de contrato
       </Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/devolucao" />
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.trocado && <Aviso tipo="sucesso">Troca concluída no mesmo atendimento. O contrato continua com o novo carro.</Aviso>}
+      {sp.trocado && <Aviso tipo="sucesso">Troca concluída</Aviso>}
       {ultimaVist && (
         <Cartao className="mb-6 border-primaria/40">
-          <Subtitulo>Devolução registrada: retirada e devolução lado a lado</Subtitulo>
+          <Subtitulo>Devolução registrada</Subtitulo>
           <ParVistoriasFrota retirada={par.retirada} devolucao={par.devolucao} contestacoes={par.devolucao ? listarContestacoes(par.devolucao.id) : []} />
-          <p className="mt-2 text-xs text-texto-suave">O motorista vê as duas e concorda ou contesta no app dele. Você decide as contestações em <Link href="/frota" className="text-primaria underline">Painel</Link>. Sem acordo, resolvem fora do app.</p>
+          <p className="mt-2 text-xs"><Link href="/frota" className="text-primaria underline">Contestações</Link></p>
         </Cartao>
       )}
       {contratos.length === 0 ? <Vazio>Nenhum contrato ativo.</Vazio> : (
@@ -48,13 +48,12 @@ export default async function DevolucaoPage(props: PageProps<"/frota/locacao/dev
                 <label className="flex items-center gap-2"><input type="checkbox" name="lav_polimento" className="h-4 w-4" /> Polimento</label>
                 <Campo rotulo="Onde">
                   <select name="lavacao" className={classeInput} defaultValue="aqui">
-                    <option value="aqui">Lavar aqui (vai para a fila do mecânico)</option>
-                    <option value="parceiro">Enviar ao parceiro (OS com pedido de busca)</option>
+                    <option value="aqui">Lavar na oficina própria</option>
+                    <option value="parceiro">Enviar ao parceiro</option>
                     <option value="nenhuma">Nada</option>
                   </select>
                 </Campo>
                 <Campo rotulo="Parceiro de lavação"><select name="parceiro_id" className={classeInput}><option value="">-</option>{parceiros.map((p) => <option key={p.id} value={p.prestador!.id}>{p.prestador!.nome}</option>)}</select></Campo>
-                <p className="mt-1 text-xs text-texto-suave">O status fica “em lavação” até concluir e depois volta para “disponível”.</p>
               </div>
               <Botao className="w-full">Registrar devolução</Botao>
             </form>
@@ -76,7 +75,6 @@ export default async function DevolucaoPage(props: PageProps<"/frota/locacao/dev
             </Cartao>
             <Cartao>
               <Subtitulo>Fim de contrato</Subtitulo>
-              <p className="mb-2 text-xs text-texto-suave">A conta do cliente não é apagada: sai só o vínculo com o carro e com a locadora. O app oferece cadastrar carro próprio, alugar de novo ou ver carros à venda, pedindo autorização para ofertas.</p>
               <form action={encerrarContratoAction} className="flex items-end gap-2">
                 <div className="flex-1"><Campo rotulo="Contrato"><select name="contrato_id" className={classeInput}>{contratos.map((c) => <option key={c.id} value={c.id}>#{c.id} · {c.cliente.nome}</option>)}</select></Campo></div>
                 <Botao variante="secundario">Encerrar</Botao>
@@ -85,7 +83,6 @@ export default async function DevolucaoPage(props: PageProps<"/frota/locacao/dev
           </div>
         </div>
       )}
-      <div className="mt-6"><Etiqueta>Carros em lavação acompanham o status na fila do mecânico.</Etiqueta></div>
     </>
   );
 }

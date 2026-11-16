@@ -15,7 +15,7 @@ export default async function SolicitacoesPage(props: PageProps<"/frota/locacao/
   const carros = carrosParaAlugar(ctx.frota.id);
   return (
     <>
-      <Titulo sub="Quem já é cliente informa placa ou código e a locadora confirma. Cliente novo vê carros e valor da semana, envia a CNH e a locadora aprova ou recusa. Quem chegou direto na locadora recebe um link ou QR code.">
+      <Titulo>
         Clientes e liberações
       </Titulo>
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/solicitacoes" />
@@ -57,7 +57,7 @@ export default async function SolicitacoesPage(props: PageProps<"/frota/locacao/
               <Campo rotulo="Nome"><input name="nome" required className={classeInput} /></Campo>
               <Campo rotulo="CPF"><input name="cpf" className={classeInput} /></Campo>
               <Campo rotulo="Carro liberado"><select name="veiculo_id" className={classeInput}><option value="">Definir depois</option>{carros.map((c) => <option key={c.id} value={c.id}>{c.placa} · {c.modelo}</option>)}</select></Campo>
-              <Botao className="w-full">Cadastrar e gerar link / QR code</Botao>
+              <Botao className="w-full">Gerar convite</Botao>
             </form>
             <ul className="mt-3 space-y-1 text-xs">{convites.map((c) => <li key={c.id} className="flex justify-between"><span>{c.nome} · <span className="font-mono">{c.codigo}</span></span><Etiqueta cor={c.usado ? "green" : "amber"}>{c.usado ? "conta criada" : "aguardando"}</Etiqueta></li>)}</ul>
           </Cartao>

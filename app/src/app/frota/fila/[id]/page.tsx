@@ -42,14 +42,14 @@ export default async function TarefaPage(props: PageProps<"/frota/fila/[id]">) {
         </span>
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.pedido && <Aviso tipo="sucesso">Peça encomendada direto, sem aprovação. O pedido aparece no financeiro do administrador, ligado ao carro e à tarefa.</Aviso>}
+      {sp.pedido && <Aviso tipo="sucesso">Peça encomendada</Aviso>}
       {t.tipo === "pane" && <Aviso tipo="erro">CHAMADO DE PANE: localização GPS {t.lat.toFixed(4)}, {t.lng.toFixed(4)} · {dataHoraBr(t.criado_em)} · {t.solicitante}</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Cartao>
             <Subtitulo>Problema relatado</Subtitulo>
-            <p className="text-sm text-texto">{t.descricao || "Sem descrição."}</p>
+            <p className="text-sm text-texto">{t.descricao || "Sem descrição"}</p>
             <div className="mt-2 flex flex-wrap gap-x-4 text-xs text-texto-suave">
               <span>Solicitante: {t.solicitante || "-"}</span>
               <span>Prazo: {t.prazo ? dataBr(t.prazo) : "sem prazo"}</span>
@@ -62,7 +62,7 @@ export default async function TarefaPage(props: PageProps<"/frota/fila/[id]">) {
 
           <Cartao>
             <Subtitulo>Peças usadas e custos</Subtitulo>
-            {t.pecas.length === 0 ? <p className="text-sm text-texto-suave">Nenhuma peça registrada.</p> : (
+            {t.pecas.length === 0 ? <p className="text-sm text-texto-suave">Nenhuma peça</p> : (
               <ul className="divide-y divide-borda text-sm">{t.pecas.map((p) => <li key={p.id} className="flex justify-between py-1"><span>{p.descricao}</span>{ctx.perm.financeiro && <span>{moeda(p.custo)}</span>}</li>)}</ul>
             )}
             {ctx.perm.financeiro && <div className="mt-2 text-xs text-texto-suave">Custo de peças {moeda(t.custo_pecas)} · mão de obra {moeda(t.custo_mao_obra)}</div>}
@@ -82,7 +82,7 @@ export default async function TarefaPage(props: PageProps<"/frota/fila/[id]">) {
                 </form>
                 <form action={encomendarPecaAction} className="space-y-2">
                   <input type="hidden" name="tarefa_id" value={t.id} />
-                  <div className="text-sm font-semibold">Encomendar ao lojista (sem aprovação)</div>
+                  <div className="text-sm font-semibold">Encomendar</div>
                   <Campo rotulo="Peça">
                     <select name="peca_id" className={classeInput}>
                       {pecas.map((p) => <option key={p.id} value={p.id}>{p.familia} · {p.marca} ({LINHAS_PECA[p.linha].nome}) {moeda(p.preco)}</option>)}
@@ -97,7 +97,7 @@ export default async function TarefaPage(props: PageProps<"/frota/fila/[id]">) {
 
           <Cartao>
             <Subtitulo>Histórico do carro</Subtitulo>
-            {historico.length === 0 ? <p className="text-sm text-texto-suave">Sem manutenções concluídas.</p> : (
+            {historico.length === 0 ? <p className="text-sm text-texto-suave">Sem manutenções concluídas</p> : (
               <ul className="divide-y divide-borda text-sm">{historico.map((h) => <li key={h.tarefa.id} className="flex justify-between py-1"><span>{h.tarefa.titulo}</span><span className="text-xs text-texto-suave">{dataBr(h.tarefa.concluido_em ?? "")} · {h.diasParado} dia(s) parado</span></li>)}</ul>
             )}
             {outras.length > 0 && <p className="mt-2 text-xs text-amber-400">Outras tarefas abertas neste carro: {outras.map((o) => o.titulo).join("; ")}.</p>}
@@ -111,33 +111,31 @@ export default async function TarefaPage(props: PageProps<"/frota/fila/[id]">) {
               {t.status !== "iniciada" && (
                 <form action={iniciarTarefaAction}>
                   <input type="hidden" name="tarefa_id" value={t.id} />
-                  <Botao variante="sucesso" className="w-full py-3 text-base">▶ Iniciado</Botao>
+                  <Botao variante="sucesso" className="w-full py-3 text-base">Iniciar</Botao>
                 </form>
               )}
               <form action={concluirTarefaAction} className="mt-3 space-y-2">
                 <input type="hidden" name="tarefa_id" value={t.id} />
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="foto" className="h-4 w-4" /> Foto anexada (obrigatória)</label>
                 {ctx.perm.financeiro && <Campo rotulo="Custo da mão de obra (R$)"><input name="custo_mao_obra" type="number" step="0.01" defaultValue={0} className={classeInput} /></Campo>}
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="troca_oleo" className="h-4 w-4" /> Foi troca de óleo (zera o aviso)</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="troca_oleo" className="h-4 w-4" /> Troca de óleo feita</label>
                 <Campo rotulo="Observação"><input name="observacao" className={classeInput} /></Campo>
-                <Botao variante="primario" className="w-full py-3 text-base">✔ Concluído (com foto)</Botao>
-                <p className="text-xs text-texto-suave">O status do veículo muda sozinho: volta a Com usuário se há vínculo, senão a Disponível.</p>
+                <Botao variante="primario" className="w-full py-3 text-base">Concluir</Botao>
               </form>
             </Cartao>
           )}
           {aberta && ctx.modulos.includes("turno") && (
             <Cartao>
               <Subtitulo>Encaminhar para a licitação</Subtitulo>
-              <p className="mb-2 text-xs text-texto-suave">Gera o diagnóstico completo (fotos, vídeo e lista de peças) para lançar no sistema de licitação. A viatura fica aguardando liberação. O app não substitui a licitação.</p>
               <form action={encaminharLicitacaoAction} className="space-y-2">
                 <input type="hidden" name="tarefa_id" value={t.id} />
                 <Campo rotulo="Diagnóstico"><textarea name="diagnostico" rows={3} required defaultValue={t.diagnostico} className={classeInput} /></Campo>
-                <Campo rotulo="Lista de peças (uma por linha)"><textarea name="pecas" rows={3} className={classeInput} placeholder="Ex.: kit de solenoides (uma peça por linha)" /></Campo>
+                <Campo rotulo="Peças (uma por linha)"><textarea name="pecas" rows={3} className={classeInput} /></Campo>
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="fotos" defaultChecked className="h-4 w-4" /> Fotos anexadas</label>
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="video" className="h-4 w-4" /> Vídeo anexado</label>
-                <Botao variante="secundario" className="w-full">Gerar diagnóstico e encaminhar</Botao>
+                <Botao variante="secundario" className="w-full">Encaminhar diagnóstico</Botao>
               </form>
-              {t.diagnostico && t.status === "encaminhada" && <Link href={`/frota/diagnostico/${t.id}`} className="mt-2 block text-sm text-primaria underline">Ver diagnóstico para a licitação</Link>}
+              {t.diagnostico && t.status === "encaminhada" && <Link href={`/frota/diagnostico/${t.id}`} className="mt-2 block text-sm text-primaria underline">Ver diagnóstico</Link>}
             </Cartao>
           )}
           {aberta && parceiros.length > 0 && t.status !== "encaminhada" && (

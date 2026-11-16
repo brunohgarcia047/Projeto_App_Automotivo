@@ -50,9 +50,9 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
       >
         OS #{os.id} · {os.servico?.nome ?? os.descricao.slice(0, 50)}
       </Titulo>
-      {sp.criada && <Aviso tipo="sucesso">Solicitação enviada! O prestador tem alguns minutos para confirmar. Nenhum pagamento foi feito ainda.</Aviso>}
+      {sp.criada && <Aviso tipo="sucesso">Aguardando confirmação</Aviso>}
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {os.os_original_id && <Aviso tipo="info">OS de garantia ligada à <Link href={`/cliente/os/${os.os_original_id}`} className="underline">OS #{os.os_original_id}</Link>. Sem cobrança.</Aviso>}
+      {os.os_original_id && <Aviso tipo="info">OS de garantia ligada à <Link href={`/cliente/os/${os.os_original_id}`} className="underline">OS #{os.os_original_id}</Link></Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -73,13 +73,13 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
 
           {os.status === "retificacao_pendente" && (
             <Aviso tipo="info">
-              A oficina pediu uma retificação com prova. Veja os itens destacados e aprove a diferença ou recuse. Se recusar, você leva o carro sem pagar e o valor retido volta.
+              Retificação pendente
             </Aviso>
           )}
 
           {os.status === "pronta" && (
             <Aviso tipo="sucesso">
-              Serviço pronto! Veja as fotos e a vistoria de saída. Aprove para liberar o pagamento ou registre uma avaria. Sem resposta em 24 h, vale o aceite tácito.
+              Serviço pronto
             </Aviso>
           )}
 
@@ -111,7 +111,6 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
                   <p className="mb-2 text-sm font-medium">Trocar a linha de todas as peças</p>
                   <SeletorLinha valor={os.linha_peca} />
                   <Botao variante="secundario" className="mt-2">Aplicar a todas</Botao>
-                  <p className="mt-1 text-xs text-texto-suave">Só aparecem linhas com estoque na autopeça parceira. Depois de aprovada, trocar exige nova aprovação.</p>
                 </form>
               )}
             </Cartao>
@@ -148,26 +147,24 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
         <div className="space-y-6">
           <Cartao>
             <Subtitulo>Ações</Subtitulo>
-            {os.status === "solicitada" && <p className="mb-3 text-sm text-texto-suave">Aguardando o mecânico confirmar peças e serviço.</p>}
+            {os.status === "solicitada" && <p className="mb-3 text-sm text-texto-suave">Aguardando confirmação</p>}
             {os.status === "confirmada" && (
               <p className="mb-3 text-sm text-texto-suave">
-                Confirmado! {os.tipo === "avaliacao_presencial" ? "Leve o carro para a avaliação gratuita; a oficina lança o orçamento na OS." : "A oficina fará o diagnóstico e envia o orçamento."}
+                Confirmado
               </p>
             )}
             {os.status === "orcamento_enviado" && (
               <form action={responderOrcamento} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
-                <p className="mb-2 text-sm text-texto-suave">Revise o orçamento. Ao aprovar, o serviço fica agendado.</p>
                 <Botao name="decisao" value="aprovar" variante="sucesso" className="w-full">Aprovar orçamento</Botao>
                 <Botao name="decisao" value="recusar" variante="secundario" className="w-full">Recusar orçamento</Botao>
-                {os.tipo === "corretiva" && <p className="text-xs text-texto-suave">Em problemas graves, recusar cobra 2 h de diagnóstico.</p>}
               </form>
             )}
-            {os.status === "orcamento_aprovado" && <p className="mb-3 text-sm text-texto-suave">Tudo certo. Leve o carro na data marcada. Na entrada, o pagamento é retido e as peças são pedidas.</p>}
-            {os.status === "orcamento_recusado" && <p className="mb-3 text-sm text-texto-suave">Você recusou o orçamento. O prestador pode enviar uma nova proposta.</p>}
+            {os.status === "orcamento_aprovado" && <p className="mb-3 text-sm text-texto-suave">Agendado</p>}
+            {os.status === "orcamento_recusado" && <p className="mb-3 text-sm text-texto-suave">Orçamento recusado</p>}
             {os.status === "em_andamento" && (
               <p className="text-sm text-texto-suave">
-                Serviço em andamento na oficina.{os.funcionario && ` Mecânico: ${os.funcionario.nome}.`}
+                Em andamento.{os.funcionario && ` Mecânico: ${os.funcionario.nome}.`}
                 {os.cronometro_inicio && ` Em execução há ${formatarHoras(horasEntre(os.cronometro_inicio, os.cronometro_fim))}.`}
               </p>
             )}
@@ -175,28 +172,28 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
               <form action={responderRetificacao} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
                 <Botao name="decisao" value="aprovar" variante="sucesso" className="w-full">Aprovar a diferença</Botao>
-                <Botao name="decisao" value="recusar" variante="perigo" className="w-full">Recusar e retirar o carro</Botao>
+                <Botao name="decisao" value="recusar" variante="perigo" className="w-full">Recusar</Botao>
               </form>
             )}
             {os.status === "pronta" && (
               <form action={responderSaida} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
-                <Botao name="decisao" value="aprovar" variante="sucesso" className="w-full">Aprovar vistoria de saída e liberar pagamento</Botao>
+                <Botao name="decisao" value="aprovar" variante="sucesso" className="w-full">Aprovar saída</Botao>
                 <Campo rotulo="Ou registre uma avaria"><input name="avaria" className={classeInput} placeholder="Ex.: risco novo na porta esquerda" /></Campo>
-                <Botao name="decisao" value="avaria" variante="perigo" className="w-full">Registrar avaria (abre disputa)</Botao>
+                <Botao name="decisao" value="avaria" variante="perigo" className="w-full">Registrar avaria</Botao>
               </form>
             )}
-            {os.status === "cancelada" && <p className="text-sm text-texto-suave">Pedido cancelado.</p>}
+            {os.status === "cancelada" && <p className="text-sm text-texto-suave">Pedido cancelado</p>}
             {podeCancelar && (
               <form action={cancelarOS} className="mt-3">
                 <input type="hidden" name="os_id" value={os.id} />
-                <Botao variante="secundario" className="w-full">Cancelar sem custo</Botao>
+                <Botao variante="secundario" className="w-full">Cancelar</Botao>
               </form>
             )}
             {os.status === "concluida" && !os.avaliacao && (
               <form action={avaliarServico} className="space-y-3">
                 <input type="hidden" name="os_id" value={os.id} />
-                <p className="text-sm text-texto-suave">Serviço concluído. Avalie de 1 a 5 em cada critério.</p>
+                <p className="text-sm text-texto-suave">Avaliar serviço</p>
                 {[["nota_atendimento", "Atendimento"], ["nota_preco", "Preço"], ["nota_prazo", "Prazo"], ["nota_qualidade", "Qualidade"]].map(([n, r]) => (
                   <Campo key={n} rotulo={r}>
                     <select name={n} className={classeInput} defaultValue="5">
@@ -223,7 +220,6 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
           {temGarantia && (
             <Cartao>
               <Subtitulo>Acionar garantia</Subtitulo>
-              <p className="mb-2 text-xs text-texto-suave">Peças e instalação com garantia registrada. Abre uma OS de garantia ligada a esta, sem cobrança.</p>
               <form action={acionarGarantia} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
                 <Campo rotulo="O que aconteceu?"><input name="descricao" required className={classeInput} /></Campo>
@@ -236,7 +232,6 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
           {podeVistoriaChegada && (
             <Cartao>
               <Subtitulo>Vistoria de chegada</Subtitulo>
-              <p className="mb-2 text-xs text-texto-suave">Faça ao chegar na oficina. Fica registrada ao lado da vistoria do mecânico.</p>
               <form action={registrarVistoriaChegada} className="space-y-2">
                 <input type="hidden" name="os_id" value={os.id} />
                 <ChecklistVistoria kmPadrao={os.veiculo.km_atual} />
@@ -248,7 +243,6 @@ export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">
           <Cartao>
             <Subtitulo>Pagamento</Subtitulo>
             <p className="text-sm font-medium">{PAGAMENTO_LABEL[os.pagamento]}</p>
-            <p className="mt-1 text-xs text-texto-suave">Mercado Pago com retenção; o app só instrui a liberação. Peças pagas direto à autopeça.</p>
           </Cartao>
 
           <Cartao>

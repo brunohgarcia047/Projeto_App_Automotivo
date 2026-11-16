@@ -11,9 +11,9 @@ export default async function ParceirosFrotaPage(props: PageProps<"/frota/parcei
   const disponiveis = prestadoresParaVincular(ctx.frota.id);
   return (
     <>
-      <Titulo sub="Vincule prestadores que já estão no app ou convide quem ainda não está: oficinas, latoaria, ar-condicionado, lavação e proteção veicular.">Parceiros do frotista</Titulo>
+      <Titulo>Parceiros</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.convidado && <Aviso tipo="sucesso">Convite registrado. Na versão final ele sai por WhatsApp ou e-mail.</Aviso>}
+      {sp.convidado && <Aviso tipo="sucesso">Convite registrado</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-3 lg:col-span-2">
           {parceiros.length === 0 ? <Vazio>Nenhum parceiro.</Vazio> : parceiros.map((p) => (

@@ -69,12 +69,12 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
 
   return (
     <>
-      <Titulo sub="Digite o que precisa ou escolha a categoria. Você vê orçamentos sem compromisso; a OS só é criada quando você agenda.">
+      <Titulo>
         Buscar serviços
       </Titulo>
 
       <form action="/cliente/buscar" className="mb-4 flex flex-col gap-2 sm:flex-row">
-        <input name="q" defaultValue={q} className={`${classeInput} sm:flex-1`} placeholder="Ex.: trocar pneus, carro não liga, insulfilm, ar não gela..." />
+        <input name="q" defaultValue={q} className={`${classeInput} sm:flex-1`} placeholder="O que seu carro precisa?" />
         <select name="veiculo" className={`${classeInput} sm:w-56`} defaultValue={veiculoId}>
           {veiculos.map((v) => (
             <option key={v.id} value={v.id}>{v.marca} {v.modelo}</option>
@@ -84,7 +84,7 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
       </form>
 
       {q && sugestoes.length === 0 && (
-        <Vazio>Não entendi “{q}”. Tente palavras como “óleo”, “freio”, “pneu”, “bateria”, “pintura”, “ar-condicionado”.</Vazio>
+        <Vazio>Nada encontrado para “{q}”</Vazio>
       )}
       {q && sugestoes.length > 1 && !servico && (
         <div className="mb-6 rounded-xl border border-primaria/40 bg-primaria/10 p-4">
@@ -154,12 +154,11 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
 
       {categoriaEfetiva === "lataria" && (
         <div className="mb-6 rounded-lg border border-primaria/40 bg-primaria/10 p-3 text-sm">
-          <span className="font-medium">Lataria e pintura tem três níveis:</span> pequeno reparo tabelado (escolha o serviço acima), médio reparo por{" "}
-          <Link href="/cliente/chamadas/nova" className="text-primaria underline">leilão reverso</Link> e grande reparo com avaliação presencial gratuita.
+          <Link href="/cliente/chamadas/nova" className="text-primaria underline">Médio reparo (leilão)</Link>
         </div>
       )}
 
-      {!categoriaEfetiva && !servico && !q && <Vazio>Digite o que precisa ou escolha uma categoria.</Vazio>}
+      {!categoriaEfetiva && !servico && !q && <Vazio>Escolha uma categoria</Vazio>}
 
       {lista.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2">

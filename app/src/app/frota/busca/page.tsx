@@ -16,7 +16,7 @@ export default async function BuscaPage(props: PageProps<"/frota/busca">) {
 
   return (
     <>
-      <Titulo sub="Mostra quem estava com o veículo naquele momento e junta os documentos do veículo, do motorista ou usuário, o contrato, a procuração e as vistorias. Serve para indicar multas e apurar avarias. A indicação ao Detran é manual; o app só guarda e encontra os dados.">
+      <Titulo>
         Busca por placa, data e hora
       </Titulo>
       <Cartao className="mb-6">
@@ -40,7 +40,7 @@ export default async function BuscaPage(props: PageProps<"/frota/busca">) {
                 <div className="text-xs text-texto-suave">Vínculo de {dataHoraBr(r.vinculo.inicio)} até {r.vinculo.fim ? dataHoraBr(r.vinculo.fim) : "agora"}</div>
               </div>
             ) : (
-              <p className="text-sm text-texto-suave">Nenhum vínculo registrado nessa data e hora: o veículo estava no pátio, na oficina ou sem responsável.</p>
+              <p className="text-sm text-texto-suave">Nenhum vínculo nessa data e hora</p>
             )}
           </Cartao>
           <Cartao>

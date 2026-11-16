@@ -18,10 +18,8 @@ export default async function PreventivaPage(props: PageProps<"/frota/preventiva
   const plano = listarPlano(ctx.frota.id);
   return (
     <>
-      <Titulo sub={antecipada
-        ? `Para cada item o app calcula pela média de km por dia a data em que o veículo chega ao km, desconta o prazo de liberação (${ctx.frota.prazo_liberacao_dias} dias) e avisa na hora certa de fazer o pedido.`
-        : "Avisos de manutenção preventiva calculados pela média de km por dia de cada veículo."}>
-        {antecipada ? "Manutenções futuras (preventiva antecipada)" : "Preventiva pelo km"}
+      <Titulo>
+        {antecipada ? "Manutenções futuras" : "Preventiva"}
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">

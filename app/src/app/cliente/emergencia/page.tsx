@@ -19,7 +19,7 @@ export default async function EmergenciaPage(props: PageProps<"/cliente/emergenc
 
   return (
     <>
-      <Titulo sub={`Sua localização (GPS simulado): ${cliente.cidade}. Escolha o tipo de problema, veja quem está perto e o valor tabelado.`}>
+      <Titulo sub={`Localização: ${cliente.cidade}`}>
         <span className="text-red-500">●</span> Emergência
       </Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
@@ -40,7 +40,7 @@ export default async function EmergenciaPage(props: PageProps<"/cliente/emergenc
       {tipo && (
         <>
           {(hora >= 22 || hora < 6 || dia === 0 || dia === 6) && (
-            <Aviso tipo="info">Tarifa com adicional {hora >= 22 || hora < 6 ? "noturno" : "de fim de semana"} (tabela do app, com teto).</Aviso>
+            <Aviso tipo="info">Adicional {hora >= 22 || hora < 6 ? "noturno" : "de fim de semana"}</Aviso>
           )}
           {opcoes.length === 0 ? (
             <Vazio>Nenhum prestador disponível para {EMERGENCIAS[tipo].nome.toLowerCase()} agora.</Vazio>
@@ -81,12 +81,9 @@ export default async function EmergenciaPage(props: PageProps<"/cliente/emergenc
                         </Campo>
                       )}
                       <Campo rotulo="O que aconteceu?">
-                        <input name="descricao" className={classeInput} placeholder="Ex.: carro parou na BR-101 km 210" />
+                        <input name="descricao" className={classeInput} placeholder="Onde você está?" />
                       </Campo>
                       <Botao variante="perigo" className="w-full">Chamar agora</Botao>
-                      <p className="text-xs text-texto-suave">
-                        O prestador recebe a corrida com endereço, destino, km e ganho, e tem alguns minutos para aceitar. Pagamento retido até a entrega.
-                      </p>
                     </form>
                   </Cartao>
                 );

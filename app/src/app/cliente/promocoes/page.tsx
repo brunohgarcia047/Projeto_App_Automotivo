@@ -44,7 +44,7 @@ export default async function PromocoesPage(props: PageProps<"/cliente/promocoes
                   <span className="text-xs text-emerald-400">economia de {moeda(c.preco_normal - c.preco_promocional)}</span>
                 </div>
               )}
-              {!c.liberadaParaGratis && cliente.premium === 1 && <p className="mt-1 text-xs text-primaria">Exclusivo Premium por enquanto.</p>}
+              {!c.liberadaParaGratis && cliente.premium === 1 && <p className="mt-1 text-xs text-primaria">Exclusivo Premium</p>}
               {c.preco_promocional > 0 && veiculos.length > 0 && (
                 <form action={comprarPromocaoAction} className="mt-3 flex flex-wrap items-end gap-2">
                   <input type="hidden" name="campanha_id" value={c.id} />

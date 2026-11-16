@@ -1,5 +1,4 @@
 import { listarPrestadoresRanqueados, obterCliente } from "@/lib/repo";
-import { PESOS_RANKING } from "@/lib/ranking";
 import { moeda } from "@/lib/orcamento";
 import { CATEGORIAS } from "@/lib/tipos";
 import { Cartao, Estrelas, Etiqueta, Titulo } from "@/components/ui";
@@ -11,9 +10,7 @@ export default async function RankingAdminPage() {
 
   return (
     <>
-      <Titulo
-        sub={`Pesos atuais: avaliação ${PESOS_RANKING.avaliacao}, proximidade ${PESOS_RANKING.proximidade}, tempo de resposta ${PESOS_RANKING.tempoResposta}, aceitação ${PESOS_RANKING.aceitacao}, preço ${PESOS_RANKING.preco}; cada entrega atrasada desconta ${PESOS_RANKING.penalidadeAtraso}. O prestador nunca vê esta fórmula; punição por algoritmo exige revisão humana. Distâncias a partir de ${referencia.nome}.`}
-      >
+      <Titulo sub={`Distâncias a partir de ${referencia.nome}`}>
         Ranking dos prestadores
       </Titulo>
       <Cartao>

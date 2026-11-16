@@ -15,15 +15,15 @@ export default async function PolicialHome(props: PageProps<"/policial">) {
   const vin = v ? vinculoAtual(v.id) : undefined;
   return (
     <>
-      <Titulo sub="Perfil PM: só as viaturas. O seu perfil pessoal é outro e não aparece aqui.">Olá, {p.nome.split(" ").slice(-2).join(" ")}</Titulo>
+      <Titulo>Olá, {p.nome.split(" ").slice(-2).join(" ")}</Titulo>
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
-      {sp.retirada && <Aviso tipo="sucesso">Viatura retirada. Vistoria e km registrados. Bom turno!</Aviso>}
-      {sp.entregue && <Aviso tipo="sucesso">Viatura entregue. O vínculo do turno foi encerrado.</Aviso>}
-      {sp.relato && <Aviso tipo="sucesso">Problema relatado ao mecânico do batalhão.</Aviso>}
+      {sp.retirada && <Aviso tipo="sucesso">Viatura retirada</Aviso>}
+      {sp.entregue && <Aviso tipo="sucesso">Viatura entregue</Aviso>}
+      {sp.relato && <Aviso tipo="sucesso">Problema relatado</Aviso>}
       {sp.pane && (
         <div className="mb-4 rounded-xl border-2 border-red-500 bg-red-500/10 p-4">
           <div className="text-lg font-bold text-red-400">PANE registrado (chamado #{String(sp.pane)})</div>
-          <p className="text-sm">Viatura, localização GPS e horário enviados. Ligando para o mecânico do batalhão:</p>
+          <p className="text-sm">Ligar para o mecânico:</p>
           <a href={`tel:${String(sp.contato ?? "").replace(/\D/g, "")}`} className="mt-2 block rounded-lg bg-red-600 px-4 py-3 text-center text-lg font-bold text-white">📞 {String(sp.contato ?? f.contato_mecanico)}</a>
         </div>
       )}
@@ -31,9 +31,8 @@ export default async function PolicialHome(props: PageProps<"/policial">) {
       {!v ? (
         <Cartao>
           <Subtitulo>Retirar viatura</Subtitulo>
-          <p className="mb-3 text-sm text-texto-suave">Escaneie o QR code da viatura (nesta versão, digite o código impresso nela, ex.: VTR-0007), faça a vistoria rápida e informe o km. Viatura em manutenção não pode ser retirada.</p>
           <form action={retirarViaturaAction} className="space-y-2">
-            <Campo rotulo="Código do QR da viatura"><input name="qr" required className={`${classeInput} text-lg`} placeholder="VTR-0007" /></Campo>
+            <Campo rotulo="Código da viatura"><input name="qr" required className={`${classeInput} text-lg`} /></Campo>
             <ChecklistFrota kmPadrao={0} />
             <Botao className="w-full py-4 text-lg">Retirar viatura</Botao>
           </form>
@@ -51,7 +50,6 @@ export default async function PolicialHome(props: PageProps<"/policial">) {
             <input type="hidden" name="lat" value="-26.9194" />
             <input type="hidden" name="lng" value="-49.0661" />
             <button className="w-full rounded-2xl bg-red-600 px-4 py-6 text-2xl font-black tracking-wide text-white shadow-lg hover:bg-red-700">🚨 PANE</button>
-            <p className="mt-1 text-center text-xs text-texto-suave">Liga direto para o mecânico do batalhão ({f.contato_mecanico}) e registra viatura, GPS e horário.</p>
           </form>
 
           <Cartao>
@@ -60,7 +58,7 @@ export default async function PolicialHome(props: PageProps<"/policial">) {
               <Campo rotulo="Tipo">
                 <select name="tipo" className={classeInput}>{(Object.keys(TIPO_PROBLEMA_LABEL) as TipoProblema[]).map((t) => <option key={t} value={t}>{TIPO_PROBLEMA_LABEL[t]}</option>)}</select>
               </Campo>
-              <Campo rotulo="O que está acontecendo?"><input name="descricao" required className={classeInput} placeholder="Ex.: barulho na roda dianteira" /></Campo>
+              <Campo rotulo="O que está acontecendo?"><input name="descricao" required className={classeInput} placeholder="Descreva o problema" /></Campo>
               <Botao variante="secundario" className="w-full">Enviar relato</Botao>
             </form>
           </Cartao>
