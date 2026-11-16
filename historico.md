@@ -356,3 +356,9 @@ Regra adotada a partir de agora: a especificação explica o comportamento; a te
 Textos mantidos por exceção do documento: aviso anti-golpe, "Informações declaradas pelo vendedor", responsabilidade da oficina no orçamento, responsabilidade do prestador na categoria Outros, acessório não homologado, consentimento de ofertas, benefícios do Premium, mensagens de erro, telas vazias de uma linha, alertas com dado real.
 
 Pendências: os comentários de regra junto de cada função ainda não foram escritos no código (as regras estão em `REGRAS.md` com o apontamento do arquivo e da função); ao mexer em cada função, copiar a regra como comentário. Erros de lint pré-existentes (EditorVisual, financeiro do prestador, frota-pm) não são desta sessão.
+
+## 10. Sessão de 2026-11-16: compartilhar por link temporário
+
+- Instalado `cloudflared` (Cloudflare Tunnel, versão 2026.11.0) pelo winget. Não exige conta: o modo "quick tunnel" gera um link `*.trycloudflare.com` que vale enquanto o programa roda.
+- Criado `compartilhar.bat` na raiz: sobe o app se a porta 3000 não estiver respondendo, abre o túnel, mostra o link em destaque e o copia para a área de transferência. Fechar a janela desliga o link. Testado: o app respondeu 200 pela internet (o endereço leva até 1 minuto para propagar).
+- Guia em `COMO_RODAR.md`, seção "Compartilhar com alguém de fora". Lembrete: o link expõe o app inteiro, inclusive os atalhos de teste sem senha; não divulgar publicamente.

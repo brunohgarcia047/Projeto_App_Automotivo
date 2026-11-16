@@ -17,6 +17,15 @@ Guia para quem não é da área de desenvolvimento. Siga na ordem.
 
 Enquanto a janela preta estiver aberta, o app está no ar. Só funciona no seu computador (ninguém de fora acessa).
 
+## Compartilhar com alguém de fora (link temporário)
+
+1. Dê **duplo clique em `compartilhar.bat`**. Ele liga o app (se ainda não estiver ligado) e abre um túnel pela Cloudflare.
+2. A janela mostra um link do tipo `https://alguma-coisa.trycloudflare.com` e já o copia. Mande esse link para o colega.
+3. O link pode levar **até 1 minuto** para começar a abrir. Vale só enquanto a janela estiver aberta e muda a cada vez que você roda o arquivo.
+4. Para desligar o link, feche a janela. O app continua rodando no seu computador.
+
+Quem abrir o link vê o app igual a você, inclusive os atalhos de teste sem senha. Não compartilhe o link publicamente. O programa do túnel (`cloudflared`) foi instalado em 16/11/2026 com `winget install --id Cloudflare.cloudflared`; não precisa de conta.
+
 ## Pelo terminal (alternativa)
 
 Abra o PowerShell na pasta do projeto e rode:
