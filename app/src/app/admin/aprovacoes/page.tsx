@@ -1,5 +1,6 @@
 import { decidirCampanhaAction, revisarCategoriaPersonalizada } from "@/actions/admin";
-import { listarCampanhasParaAprovar, listarCategoriasParaRevisao } from "@/lib/repo";
+import { estatisticasPrestador, listarCampanhasParaAprovar, listarCategoriasParaRevisao } from "@/lib/repo";
+import { obterConfig } from "@/lib/db";
 import { moeda } from "@/lib/orcamento";
 import { CATEGORIAS, STATUS_CATEGORIA_LABEL, TIPO_CAMPANHA_LABEL, TIPO_PRECO_LABEL } from "@/lib/tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
@@ -8,6 +9,7 @@ export default async function AprovacoesPage(props: PageProps<"/admin/aprovacoes
   const sp = await props.searchParams;
   const categorias = listarCategoriasParaRevisao();
   const campanhas = listarCampanhasParaAprovar();
+  const minAvaliacoes = Number(obterConfig().min_avaliacoes_patrocinio);
   return (
     <>
       <Titulo>Aprovações</Titulo>
@@ -33,6 +35,18 @@ export default async function AprovacoesPage(props: PageProps<"/admin/aprovacoes
                         {c.orcamento_diario > 0 && `${moeda(c.orcamento_diario)}/dia · `}
                         vendidos {c.vendidos}
                       </div>
+                      {c.tipo !== "promocao" && (() => {
+                        const s = estatisticasPrestador(c.prestador.id);
+                        const ok = s.totalAvaliacoes >= minAvaliacoes;
+                        return (
+                          <div className="mt-1">
+                            <Etiqueta cor={ok ? "green" : "red"}>
+                              {ok ? "Atende aos critérios" : "Abaixo do mínimo"}: {s.totalAvaliacoes} de {minAvaliacoes} avaliações
+                              {s.mediaAvaliacao !== null ? `, nota ${s.mediaAvaliacao.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}` : ""}
+                            </Etiqueta>
+                          </div>
+                        );
+                      })()}
                     </div>
                     <Etiqueta cor={c.status === "aprovada" ? "green" : c.status === "pendente" ? "amber" : "zinc"}>{c.status}</Etiqueta>
                   </div>

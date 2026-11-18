@@ -169,3 +169,17 @@ Nunca exibir este arquivo no app.
 
 - Orçamento: valores são estimativa calculada pelo app (margem configurável); a escolha técnica da peça, o diagnóstico e a garantia são responsabilidade da oficina (aviso mantido na tela). Item de segurança com linha econômica recebe recomendação de avaliar primeira linha ou original. (`lib/orcamento.ts`, `calcularOrcamento`)
 - Vistorias: nesta versão são checklist; na versão final cada item pede foto (quatro lados, interior, painel; na frota, também pneus). O cliente tem 24 h para contestar a vistoria de saída; depois vale o aceite tácito. Divergência entre as duas vistorias é destacada. (`components/Vistorias.tsx`, `components/VistoriaFrota.tsx`)
+
+## Administrador: ferramentas de análise (somente leitura)
+
+Estas telas só leem os dados e as regras que já existem. Nenhuma delas altera comissão, taxa, prazo ou preço. (`lib/admin-analise.ts`)
+
+- **Central** (`/admin/central`): lista única de pendências ordenada por urgência. Disputa aberta há 2 dias ou mais é urgente (prioridade 1). Pagamento retido de OS pronta, orçamento enviado sem resposta há 3 dias ou mais, prestador com 2 alertas de qualidade ou mais: prioridade 2. Pedido sem confirmação há 1 dia ou mais, campanha pendente e nova categoria em análise: prioridade 3. (`pendenciasCentral`)
+- **Painel geral**: funil das OS (pedidos, com orçamento, aprovados, concluídas, concluídas sem disputa; os dois primeiros e o terceiro são estimados pelo status atual da OS) e saúde (taxa de disputa = disputas ÷ OS; prestadores com 3 ou mais avaliações; conversão em aprovação = aprovados ÷ com orçamento). A lista de OS ganhou busca e filtro por status. (`funilOS`, `saudeOperacao`)
+- **Detalhe da OS** (`/admin/os/[id]`): mostra peças, mão de obra, divisão do pagamento (mesma conta do orçamento), vistorias e histórico. Não libera nem estorna pagamento: isso continua só pela decisão da disputa e pela aprovação do cliente. (`calcularOrcamento`)
+- **Disputas**: indicadores (em andamento, taxa, tempo médio em aberto), comparativos por tipo e por prestador, desfecho das resolvidas (pelo estado do pagamento da OS) e, em cada disputa aberta, o contexto: valor da OS, taxa de disputas do prestador contra a geral e casos parecidos já resolvidos. A decisão continua manual. O prazo por etapa do documento de referência não foi adotado porque criaria regra nova. (`resumoDisputas`, `contextoDisputa`)
+- **Aprovações**: campanhas de patrocínio mostram se o prestador atinge o mínimo de avaliações configurado; só informa, não bloqueia.
+- **Ranking**: simulador de pesos. Mexer nos controles só reordena a lista na tela, sem gravar; "Restaurar" volta aos pesos reais. Com os pesos reais, os pontos simulados são iguais aos do app. (`components/RankingSimulado.tsx`, `fatoresRanking`)
+- **Regras e taxas**: simulador de OS (peças, margem da oficina, mão de obra e taxa do app por origem) e de guincho (saída + ida e volta por km, adicionais limitados ao teto); usam os valores salvos e não gravam. (`components/Simuladores.tsx`)
+- **Aparência**: mostra o contraste do texto sobre o botão, o fundo e os cartões (mínimo recomendado 4,5 para 1). Só avisa. (`components/ContrasteCor.tsx`)
+- **Não adotado do documento de referência** (criaria regras novas): planos pagos de oficina com mensalidade, MRR, preço de frota por veículo e taxa de gestão, garantia de 90 dias pela plataforma, patrocínio por dia.

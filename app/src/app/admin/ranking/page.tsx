@@ -2,11 +2,23 @@ import { listarPrestadoresRanqueados, obterCliente } from "@/lib/repo";
 import { moeda } from "@/lib/orcamento";
 import { CATEGORIAS } from "@/lib/tipos";
 import { Cartao, Estrelas, Etiqueta, Titulo } from "@/components/ui";
+import { PESOS_RANKING, fatoresRanking } from "@/lib/ranking";
+import { RankingSimulado } from "@/components/RankingSimulado";
 
 export default async function RankingAdminPage() {
   // Usa o primeiro cliente como referência de localização.
   const referencia = obterCliente(1)!;
   const lista = listarPrestadoresRanqueados(referencia, undefined, "ranking");
+
+  const somaValor = new Map<string, { s: number; n: number }>();
+  for (const p of lista) { const x = somaValor.get(p.categoria) ?? { s: 0, n: 0 }; x.s += p.valor_hora; x.n++; somaValor.set(p.categoria, x); }
+  const linhas = lista.map((p) => {
+    const m = somaValor.get(p.categoria)!;
+    return {
+      id: p.id, nome: p.nome, categoria: CATEGORIAS[p.categoria], atual: p.pontuacao,
+      f: fatoresRanking({ mediaAvaliacao: p.stats.mediaAvaliacao, distanciaKm: p.distancia, tempoRespostaMin: p.tempo_resposta_min, taxaAceitacao: p.stats.taxaAceitacao, valorHora: p.valor_hora, valorHoraMedioCategoria: m.n ? m.s / m.n : 0, novo: p.novo === 1, atrasos: p.stats.atrasados, agendaAberta: p.agenda_aberta === 1 }),
+    };
+  });
 
   return (
     <>
@@ -50,6 +62,7 @@ export default async function RankingAdminPage() {
           </tbody>
         </table>
       </Cartao>
+      <div className="mt-6"><RankingSimulado linhas={linhas} pesosAtuais={PESOS_RANKING} /></div>
     </>
   );
 }

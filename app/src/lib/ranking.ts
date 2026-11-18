@@ -43,3 +43,17 @@ export function selosDoPrestador(e: { novo: boolean; mediaAvaliacao: number | nu
   if (e.mediaAvaliacao !== null && e.mediaAvaliacao >= 4.5 && e.totalAvaliacoes >= 1) selos.push("Top avaliada");
   return selos;
 }
+
+// Fatores de 0 a 1 de cada critério, na mesma conta de pontuacaoRanking. Usado só pelo simulador de pesos do administrador.
+export function fatoresRanking(e: EntradaRanking) {
+  const aval = e.mediaAvaliacao ?? (e.novo ? 3.5 : 3.0);
+  const razao = e.valorHoraMedioCategoria > 0 ? e.valorHora / e.valorHoraMedioCategoria : 1;
+  return {
+    aval: (aval - 1) / 4,
+    prox: Math.max(0, 1 - e.distanciaKm / RAIO_PROXIMIDADE_KM),
+    resp: Math.max(0, 1 - e.tempoRespostaMin / 60) * (e.agendaAberta ? 1 : 0.5),
+    aceit: e.taxaAceitacao ?? 0.8,
+    preco: Math.max(0, Math.min(1, 1.5 - razao)),
+    atrasos: e.atrasos,
+  };
+}

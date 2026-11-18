@@ -371,3 +371,11 @@ Pendências: os comentários de regra junto de cada função ainda não foram es
 - Barra de topo branca com o botão Sair em vermelho; etiquetas e avisos com cores escuras para ler bem no fundo claro; campos de formulário brancos.
 - Tema novo "Corporativo claro (vermelho e preto)" na lista de temas prontos do Admin; os antigos continuam disponíveis. O banco existente foi atualizado com as cores novas; bancos novos já nascem com elas.
 - Conferido por captura de tela de entrada, cliente, prestador (painel e OS) e frotista.
+
+## 12. Sessão de 2026-11-18: ferramentas novas no admin (documento `autoapp-admin.html`)
+
+- Ponto de retorno: tag `antes-admin-central`.
+- Do protótipo foram trazidas as funções que melhoram o admin sem mexer nas regras do app, tudo com dados reais e no nosso visual: **Central** de pendências por urgência, **detalhe da OS** com divisão do pagamento, **funil e saúde** no Painel geral com busca e filtro de OS, **Disputas** com indicadores, comparativos e contexto por caso, critério de avaliações nas **Aprovações**, **simulador de pesos** no Ranking, **simuladores de OS e de guincho** em Regras e **verificação de contraste** em Aparência.
+- Fora de escopo por criar regras novas: planos pagos de oficina, MRR, preço de frota por veículo, garantia de 90 dias, etapas com prazo de disputa, patrocínio por dia. Podem virar uma etapa própria se você quiser definir essas regras.
+- Regras e comportamento de cada tela documentados em `REGRAS.md` (seção "Administrador: ferramentas de análise").
+- Testado com captura de tela de cada tela e com uma disputa de teste (removida depois).

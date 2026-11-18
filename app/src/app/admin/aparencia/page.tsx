@@ -1,6 +1,7 @@
 import { restaurarAparencia, salvarAparencia } from "@/actions/admin";
 import { obterConfig } from "@/lib/db";
 import { FONTES, TEMAS_PRONTOS, type ChaveConfig } from "@/lib/config";
+import { ContrasteCor } from "@/components/ContrasteCor";
 import { Aviso, Botao, Campo, Cartao, Logo, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 const CORES: [ChaveConfig, string][] = [
@@ -67,6 +68,7 @@ export default async function AparenciaPage(props: PageProps<"/admin/aparencia">
                   </Campo>
                 ))}
               </div>
+              <ContrasteCor nomes={{ primaria: "cor_primaria", textoPrimaria: "cor_primaria_texto", fundo: "cor_fundo", superficie: "cor_superficie", texto: "cor_texto" }} />
             </Cartao>
             <div className="flex gap-2">
               <Botao>Salvar aparência</Botao>

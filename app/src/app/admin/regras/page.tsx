@@ -2,6 +2,7 @@ import { salvarRegras } from "@/actions/admin";
 import { obterConfig } from "@/lib/db";
 import { GRUPOS_CONFIG } from "@/lib/config";
 import { listarServicos } from "@/lib/repo";
+import { SimuladorGuincho, SimuladorOS } from "@/components/Simuladores";
 import { Aviso, Botao, Campo, Cartao, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function RegrasPage(props: PageProps<"/admin/regras">) {
@@ -31,6 +32,11 @@ export default async function RegrasPage(props: PageProps<"/admin/regras">) {
         </div>
         <Botao>Salvar regras</Botao>
       </form>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <SimuladorOS margemPeca={Number(cfg.margem_peca_oficina)} taxaApp={Number(cfg.taxa_app_cliente)} taxaIndicacao={Number(cfg.taxa_app_indicacao)} />
+        <SimuladorGuincho saida={Number(cfg.guincho_saida)} porKm={Number(cfg.guincho_por_km)} noite={Number(cfg.guincho_adicional_noite)} fimSemana={Number(cfg.guincho_adicional_fim_semana)} teto={Number(cfg.guincho_teto_dinamico)} />
+      </div>
 
       <div className="mt-8">
         <Subtitulo>Tempos padrão por serviço</Subtitulo>
