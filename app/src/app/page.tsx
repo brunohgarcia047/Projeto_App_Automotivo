@@ -48,6 +48,10 @@ export default async function Home(props: PageProps<"/">) {
         </div>
       </section>
 
+      {process.env.NODE_ENV !== "production" && (
+        <p className="mb-6 text-center text-sm"><Link href="/perfis-teste" className="rounded-lg border border-primaria px-4 py-2 font-semibold text-primaria hover:bg-primaria/10">Ver todos os perfis de teste (um clique para entrar)</Link></p>
+      )}
+
       {sp.ativado && (
         <p className="mx-auto mb-6 max-w-xl rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-center text-sm text-emerald-700">
           Acesso ativado

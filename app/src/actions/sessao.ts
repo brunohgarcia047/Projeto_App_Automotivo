@@ -112,3 +112,15 @@ export async function cadastrarFrotistaAction(formData: FormData) {
   await definirSessao({ perfil: "frota", id: r.dado! });
   redirect("/frota");
 }
+
+// Entrada com um clique pela lista de perfis de teste (/perfis-teste). Só existe fora de produção.
+export async function entrarPerfilTeste(formData: FormData) {
+  if (process.env.NODE_ENV === "production") redirect("/");
+  const perfil = texto(formData, "perfil");
+  const id = Number(formData.get("id"));
+  const func = Number(formData.get("funcionario")) || undefined;
+  if (perfil === "cliente" && id) { await definirSessao({ perfil: "cliente", id }); redirect("/cliente"); }
+  if (perfil === "prestador" && id) { await definirSessao({ perfil: "prestador", id, funcionario: func }); redirect("/prestador"); }
+  if (perfil === "frota" && id) { await definirSessao({ perfil: "frota", id }); redirect("/frota"); }
+  redirect("/perfis-teste");
+}
