@@ -400,3 +400,6 @@ Pendências: ações com abertura repetida (`exigirSessao`), dois cadastros de f
 ## 14. Sessão de 2026-11-18: teste completo com robô
 - Pasta `testes/` (robô em Node, dados reais, `estado.json`, `resultados.json`, `RELATORIO.md`). Backup anterior em `backups/app-antes-teste-completo.db`.
 - ~640 verificações, ~96% OK; achados reais listados em `testes/RELATORIO.md` (permissões de funcionário no servidor e privacidade do chat são os mais graves). Nada do app foi corrigido ainda.
+
+## 15. Sessão de 2026-11-18: correção dos problemas achados no teste
+- Ponto de retorno: tag `antes-correcoes-teste`. Corrigido: permissões do funcionário no servidor (`exigirDono`/`exigirFinanceiro`), chat privado (coluna `para_cliente_id`, adicionada sem apagar dados), taxa negativa/maior que 100%, placa e anúncio duplicados, agendamento no passado, botão "Cliente faltou", tela Perfil do prestador, Catálogo da autopeça, comparador com várias autopeças, busca "insulfilm", coordenadas de mais cidades, selo Certificado em anúncio já ativo, LGPD pausa anúncios. Conferido por `testes/08-correcoes.js` (27 verificações).
