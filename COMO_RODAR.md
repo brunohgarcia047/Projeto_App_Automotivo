@@ -19,10 +19,10 @@ Enquanto a janela preta estiver aberta, o app está no ar. Só funciona no seu c
 
 ## Compartilhar com alguém de fora (link temporário)
 
-1. Dê **duplo clique em `compartilhar.bat`**. Ele liga o app (se ainda não estiver ligado) e abre um túnel pela Cloudflare.
+1. Dê **duplo clique em `compartilhar.bat`**. Ele liga o app (se ainda não estiver ligado), abre o túnel pela Cloudflare e só mostra o link quando ele realmente abre. Se a Cloudflare pedir para esperar (limite de links criados em pouco tempo), ele tenta de novo sozinho.
 2. A janela mostra um link do tipo `https://alguma-coisa.trycloudflare.com` e já o copia. Mande esse link para o colega.
-3. O link pode levar **até 1 minuto** para começar a abrir. Vale só enquanto a janela estiver aberta e muda a cada vez que você roda o arquivo.
-4. Para desligar o link, feche a janela. O app continua rodando no seu computador.
+3. Vale só enquanto a janela estiver aberta e muda a cada vez que você roda o arquivo.
+4. Para desligar o link, aperte Enter na janela (ou feche-a). O app continua rodando no seu computador. A lógica está em `compartilhar.ps1`; o `.bat` só chama ele.
 
 Quem abrir o link vê o app igual a você, inclusive os atalhos de teste sem senha. Não compartilhe o link publicamente. O programa do túnel (`cloudflared`) foi instalado em 16/11/2026 com `winget install --id Cloudflare.cloudflared`; não precisa de conta.
 
