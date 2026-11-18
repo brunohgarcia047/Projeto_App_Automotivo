@@ -78,7 +78,7 @@ export default async function TarefaPage(props: PageProps<"/frota/fila/[id]">) {
                   </Campo>
                   <Campo rotulo="Quantidade"><input name="quantidade" type="number" step="0.5" min={0.5} defaultValue={1} className={classeInput} /></Campo>
                   <Botao variante="secundario" className="w-full">Descontar do estoque</Botao>
-                  {baixos.length > 0 && <p className="text-xs text-amber-400">Estoque baixo: {baixos.map((b) => b.nome).join(", ")}.</p>}
+                  {baixos.length > 0 && <p className="text-xs text-amber-700">Estoque baixo: {baixos.map((b) => b.nome).join(", ")}.</p>}
                 </form>
                 <form action={encomendarPecaAction} className="space-y-2">
                   <input type="hidden" name="tarefa_id" value={t.id} />
@@ -100,7 +100,7 @@ export default async function TarefaPage(props: PageProps<"/frota/fila/[id]">) {
             {historico.length === 0 ? <p className="text-sm text-texto-suave">Sem manutenções concluídas</p> : (
               <ul className="divide-y divide-borda text-sm">{historico.map((h) => <li key={h.tarefa.id} className="flex justify-between py-1"><span>{h.tarefa.titulo}</span><span className="text-xs text-texto-suave">{dataBr(h.tarefa.concluido_em ?? "")} · {h.diasParado} dia(s) parado</span></li>)}</ul>
             )}
-            {outras.length > 0 && <p className="mt-2 text-xs text-amber-400">Outras tarefas abertas neste carro: {outras.map((o) => o.titulo).join("; ")}.</p>}
+            {outras.length > 0 && <p className="mt-2 text-xs text-amber-700">Outras tarefas abertas neste carro: {outras.map((o) => o.titulo).join("; ")}.</p>}
           </Cartao>
         </div>
 

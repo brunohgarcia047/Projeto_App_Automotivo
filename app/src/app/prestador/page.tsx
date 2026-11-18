@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { alternarAgendaAction } from "@/actions/prestador";
 import { diaMaisFraco, estatisticasPrestador, listarChamadasAbertas, listarEstoque, listarLaudosDoPrestador, listarOSDoPrestador, obterPrestador, type OSCompleta } from "@/lib/repo";
-import { CONFIG_ORCAMENTO, dataBr, formatarHoras, horasEntre } from "@/lib/orcamento";
+import { dataBr, formatarHoras, horasEntre } from "@/lib/orcamento";
 import { exigirSessao } from "@/lib/sessao";
 import { CATEGORIAS, TIPO_OS_LABEL } from "@/lib/tipos";
 import { Botao, Cartao, Estatistica, Estrelas, Etiqueta, EtiquetaStatus, Titulo } from "@/components/ui";
@@ -55,9 +55,9 @@ export default async function PrestadorHome() {
 
   const colunas: [string, OSCompleta[], string][] = [
     ["Aguardando", aguardando, "text-texto"],
-    ["Em andamento", andamento, "text-blue-400"],
-    ["Prontos", prontas, "text-purple-400"],
-    ["Em atraso", atrasadas, "text-red-400"],
+    ["Em andamento", andamento, "text-blue-600"],
+    ["Prontos", prontas, "text-purple-600"],
+    ["Em atraso", atrasadas, "text-red-600"],
   ];
 
   return (
@@ -102,10 +102,6 @@ export default async function PrestadorHome() {
           </section>
         ))}
       </div>
-      <p className="mt-4 text-xs text-texto-suave">
-        Cartão amarelo: perto do tempo padrão ou do prazo. Vermelho: atrasado (tolerância de {CONFIG_ORCAMENTO.toleranciaAtrasoDias} dias antes de pesar na mão de obra, legalidade a validar).
-        Ver <Link href="/prestador/historico" className="text-primaria underline">histórico</Link> de OS finalizadas.
-      </p>
     </>
   );
 }

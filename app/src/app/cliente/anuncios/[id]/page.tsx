@@ -46,7 +46,7 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
             </div>
             <p className="mt-2 text-sm text-texto">{a.descricao}</p>
             <p className="mt-2 text-xs text-texto-suave">{CLASSIFICACAO_LABEL[a.classificacao].explicacao}</p>
-            {a.classificacao === "bom_estado" && <p className="mt-1 text-xs text-amber-400">Informações declaradas pelo vendedor.</p>}
+            {a.classificacao === "bom_estado" && <p className="mt-1 text-xs text-amber-700">Informações declaradas pelo vendedor.</p>}
             <div className="mt-2 flex flex-wrap gap-1">
               {a.fotos_padrao === 1 && <Etiqueta cor="green">Fotos no padrão</Etiqueta>}
               {a.veiculo.certificado === 1 && <Etiqueta cor="green">Cautelar aprovada</Etiqueta>}

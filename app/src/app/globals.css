@@ -19,19 +19,19 @@
 }
 
 html {
-  --cor-fundo: #0f1115;
-  --cor-superficie: #171a21;
-  --cor-superficie-2: #1f232c;
-  --cor-borda: #2a2f3a;
-  --cor-texto: #f3f4f6;
-  --cor-texto-suave: #a1a7b3;
-  --cor-primaria: #ffd400;
-  --cor-primaria-escura: #e6bf00;
-  --cor-primaria-texto: #111111;
+  --cor-fundo: #f4f5f7;
+  --cor-superficie: #ffffff;
+  --cor-superficie-2: #f1f3f6;
+  --cor-borda: #e5e7eb;
+  --cor-texto: #111318;
+  --cor-texto-suave: #5b6270;
+  --cor-primaria: #e11d2e;
+  --cor-primaria-escura: #b91422;
+  --cor-primaria-texto: #ffffff;
   --cor-destaque: #16a34a;
-  --cor-destaque-2: #2563eb;
-  --fonte-app: var(--font-montserrat);
-  color-scheme: dark;
+  --cor-destaque-2: #111318;
+  --fonte-app: var(--font-inter);
+  color-scheme: light;
 }
 
 body {
@@ -60,7 +60,7 @@ select option {
 }
 .logo-faixa {
   height: 3px;
-  background: linear-gradient(90deg, var(--cor-primaria) 0 45%, var(--cor-destaque) 45% 75%, var(--cor-destaque-2) 75% 100%);
+  background: var(--cor-primaria);
   transform: skewX(-20deg);
 }
 

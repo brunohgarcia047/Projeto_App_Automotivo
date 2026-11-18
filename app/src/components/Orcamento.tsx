@@ -41,10 +41,10 @@ export function TabelaOrcamento({
         <div className="flex flex-wrap gap-x-3 text-xs text-texto-suave">
           {i.linha && <span>{LINHAS_PECA[i.linha].nome}</span>}
           {i.garantia_meses > 0 && <span>garantia {i.garantia_meses} meses</span>}
-          {i.encomendada === 1 && <span className="text-emerald-400">Pedida</span>}
+          {i.encomendada === 1 && <span className="text-emerald-700">Pedida</span>}
         </div>
         {i.seguranca === 1 && i.linha === "economica" && (
-          <div className="text-xs text-amber-400">
+          <div className="text-xs text-amber-700">
             Item de segurança: avalie primeira linha ou original
           </div>
         )}
@@ -78,7 +78,7 @@ export function TabelaOrcamento({
 
       {mostrarRetificacao && emRetificacao.length > 0 && (
         <div>
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-amber-400">
+          <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-amber-700">
             Retificação aguardando aprovação do cliente
           </div>
           <ul className="divide-y divide-amber-400/30 rounded-lg border border-amber-400/60 bg-amber-400/5">

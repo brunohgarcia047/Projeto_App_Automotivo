@@ -6,7 +6,7 @@ import { STATUS_LABEL, type StatusOS } from "@/lib/tipos";
 
 export function Cartao({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-xl border border-borda bg-superficie p-5 shadow-sm ${className}`}>{children}</div>
+    <div className={`rounded-2xl border border-borda bg-superficie p-5 shadow-[0_2px_14px_rgba(17,19,24,0.06)] ${className}`}>{children}</div>
   );
 }
 
@@ -26,7 +26,7 @@ export function Subtitulo({ children }: { children: ReactNode }) {
 type Variante = "primario" | "secundario" | "perigo" | "sucesso";
 const estilos: Record<Variante, string> = {
   primario: "bg-primaria text-primaria-texto hover:bg-primaria-escura",
-  secundario: "bg-superficie text-texto border border-borda hover:bg-superficie-2",
+  secundario: "bg-superficie text-texto border border-borda shadow-sm hover:bg-superficie-2",
   perigo: "bg-red-600 text-white hover:bg-red-700",
   sucesso: "bg-destaque text-white hover:opacity-90",
 };
@@ -51,7 +51,7 @@ export function Botao({
       type={tipo}
       name={name}
       value={value}
-      className={`inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition ${estilos[variante]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition ${estilos[variante]} ${className}`}
     >
       {children}
     </button>
@@ -82,11 +82,11 @@ export function BotaoLink({
 export function Etiqueta({ children, cor = "zinc" }: { children: ReactNode; cor?: string }) {
   const cores: Record<string, string> = {
     zinc: "bg-superficie-2 text-texto border border-borda",
-    blue: "bg-blue-500/15 text-blue-400 border border-blue-500/30",
-    amber: "bg-amber-400/15 text-amber-400 border border-amber-400/30",
-    green: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
-    red: "bg-red-500/15 text-red-400 border border-red-500/30",
-    purple: "bg-purple-500/15 text-purple-400 border border-purple-500/30",
+    blue: "bg-blue-500/10 text-blue-700 border border-blue-500/25",
+    amber: "bg-amber-400/15 text-amber-700 border border-amber-500/30",
+    green: "bg-emerald-500/10 text-emerald-700 border border-emerald-500/25",
+    red: "bg-red-500/10 text-red-700 border border-red-500/25",
+    purple: "bg-purple-500/10 text-purple-700 border border-purple-500/25",
     primaria: "bg-primaria text-primaria-texto",
   };
   return (
@@ -132,7 +132,7 @@ export function Campo({
 }
 
 export const classeInput =
-  "w-full rounded-lg border border-borda bg-superficie-2 px-3 py-2 text-sm text-texto placeholder:text-texto-suave/70 focus:border-primaria focus:outline-none focus:ring-2 focus:ring-primaria/30";
+  "w-full rounded-xl border border-borda bg-superficie px-3 py-2 text-sm text-texto placeholder:text-texto-suave/70 focus:border-primaria focus:outline-none focus:ring-2 focus:ring-primaria/30";
 
 export function Estrelas({ nota }: { nota: number | null }) {
   if (nota === null) return <span className="text-xs text-texto-suave">Sem avaliações</span>;
@@ -148,10 +148,10 @@ export function Estrelas({ nota }: { nota: number | null }) {
 export function Aviso({ children, tipo = "info" }: { children: ReactNode; tipo?: "info" | "erro" | "sucesso" }) {
   const cls = {
     info: "border-primaria/40 bg-primaria/10 text-texto",
-    erro: "border-red-500/40 bg-red-500/10 text-red-300",
-    sucesso: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
+    erro: "border-red-500/30 bg-red-500/10 text-red-700",
+    sucesso: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
   }[tipo];
-  return <div className={`mb-4 rounded-lg border px-4 py-3 text-sm ${cls}`}>{children}</div>;
+  return <div className={`mb-4 rounded-xl border px-4 py-3 text-sm ${cls}`}>{children}</div>;
 }
 
 export function Vazio({ children }: { children: ReactNode }) {
@@ -170,7 +170,7 @@ export function Semaforo({ cor }: { cor: "verde" | "amarelo" | "vermelho" }) {
 export function Logo({ nome, tamanho = "md" }: { nome: string; tamanho?: "md" | "lg" }) {
   return (
     <span className="inline-flex flex-col">
-      <span className={`logo-racing text-primaria ${tamanho === "lg" ? "text-5xl" : "text-xl"}`}>{nome}</span>
+      <span className={`logo-racing text-texto ${tamanho === "lg" ? "text-5xl" : "text-xl"}`}>{nome}</span>
       <span className={`logo-faixa ${tamanho === "lg" ? "mt-1 w-40" : "w-16"}`} />
     </span>
   );

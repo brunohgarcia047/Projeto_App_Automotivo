@@ -57,8 +57,8 @@ export default async function EntradaPage(props: PageProps<"/frota/locacao/entra
                 <li key={e.id} className="rounded-lg bg-superficie-2 p-2">
                   <div className="flex justify-between"><Link href={`/frota/veiculos/${e.veiculo_id}`} className="font-semibold text-primaria hover:underline">{e.placa}</Link><Etiqueta cor={e.resultado === "ok" ? "green" : "red"}>{e.resultado === "ok" ? "conferido" : "inconsistente"}</Etiqueta></div>
                   <div className="text-xs text-texto-suave">{dataHoraBr(e.criado_em)} · status atual: {e.status}</div>
-                  {incons.map((i) => <div key={i} className="text-xs text-red-400">{i}</div>)}
-                  {ev && <div className="text-xs text-emerald-400">Desbloqueado por {ev.responsavel} em {dataHoraBr(ev.data)}</div>}
+                  {incons.map((i) => <div key={i} className="text-xs text-red-600">{i}</div>)}
+                  {ev && <div className="text-xs text-emerald-700">Desbloqueado por {ev.responsavel} em {dataHoraBr(ev.data)}</div>}
                 </li>
               );
             })}

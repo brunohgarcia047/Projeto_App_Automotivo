@@ -117,7 +117,7 @@ export default async function LocacaoClientePage(props: PageProps<"/cliente/loca
             <ul className="divide-y divide-borda text-sm">
               {solicitacoes.map((x) => (
                 <li key={x.id} className="flex items-center justify-between py-2">
-                  <span>{x.frotista.nome} · {x.veiculo ? `${x.veiculo.marca} ${x.veiculo.modelo}` : "carro a definir"} <span className="text-xs text-texto-suave">{dataBr(x.criado_em)}</span>{x.motivo && <span className="block text-xs text-red-400">Motivo: {x.motivo}</span>}</span>
+                  <span>{x.frotista.nome} · {x.veiculo ? `${x.veiculo.marca} ${x.veiculo.modelo}` : "carro a definir"} <span className="text-xs text-texto-suave">{dataBr(x.criado_em)}</span>{x.motivo && <span className="block text-xs text-red-600">Motivo: {x.motivo}</span>}</span>
                   <Etiqueta cor={x.status === "aprovada" ? "green" : x.status === "pendente" ? "amber" : "red"}>{x.status}</Etiqueta>
                 </li>
               ))}
@@ -131,7 +131,7 @@ export default async function LocacaoClientePage(props: PageProps<"/cliente/loca
             <label className="flex items-center gap-2"><input type="checkbox" name="ofertas" defaultChecked={aceitaOfertas(s.id)} className="h-4 w-4" /> Autorizo receber ofertas de aluguel e de carros à venda</label>
             <Botao variante="secundario">Salvar</Botao>
           </form>
-          <form action={excluirContaAction} className="mt-3"><button className="text-xs text-red-400 underline">Excluir minha conta (LGPD)</button></form>
+          <form action={excluirContaAction} className="mt-3"><button className="text-xs text-red-600 underline">Excluir minha conta (LGPD)</button></form>
         </Cartao>
       </>
     );
@@ -187,7 +187,7 @@ export default async function LocacaoClientePage(props: PageProps<"/cliente/loca
                     <span>{dataBr(p.vencimento)} · {moeda(p.valor)}</span>
                     <Etiqueta cor={p.status === "verde" ? "green" : p.status === "amarelo" ? "amber" : "red"}>{STATUS_PAGAMENTO_LABEL[p.status]}</Etiqueta>
                   </div>
-                  {p.motivo_recusa && <div className="text-xs text-red-400">Comprovante recusado: {p.motivo_recusa}</div>}
+                  {p.motivo_recusa && <div className="text-xs text-red-600">Comprovante recusado: {p.motivo_recusa}</div>}
                   {p.status !== "verde" && p.status !== "amarelo" && (
                     <form action={enviarComprovanteAction} className="mt-2 flex items-end gap-2">
                       <input type="hidden" name="pagamento_id" value={p.id} />
@@ -237,7 +237,7 @@ export default async function LocacaoClientePage(props: PageProps<"/cliente/loca
                         {t.motorista_pagou ? <Etiqueta cor="green">pago</Etiqueta> : <form action={pagarMauUsoAction}><input type="hidden" name="tarefa_id" value={t.id} /><Botao variante="secundario">Anexar comprovante</Botao></form>}
                       </div>
                     )}
-                    {t.aprov_status === "aprovado" && t.quem_paga === "locadora" && <div className="text-xs text-emerald-400">Aprovado pela locadora</div>}
+                    {t.aprov_status === "aprovado" && t.quem_paga === "locadora" && <div className="text-xs text-emerald-700">Aprovado pela locadora</div>}
                   </li>
                 ))}
               </ul>

@@ -30,7 +30,7 @@ export default async function SolicitacoesPage(props: PageProps<"/frota/locacao/
                   <div className="font-semibold">{s.cliente.nome} <span className="text-xs text-texto-suave">CPF {s.cliente.documento}</span></div>
                   <div className="text-xs text-texto-suave">{TIPO[s.tipo]} · {dataHoraBr(s.criado_em)} · {s.documentos}</div>
                   <div className="text-sm">{s.veiculo ? `${s.veiculo.placa} · ${s.veiculo.marca} ${s.veiculo.modelo} · ${moeda(s.veiculo.valor_semanal)}/semana` : s.codigo ? `Informou: ${s.codigo} (não encontrado)` : "Sem carro escolhido"}</div>
-                  {s.motivo && <div className="text-xs text-red-400">Motivo da recusa: {s.motivo}</div>}
+                  {s.motivo && <div className="text-xs text-red-600">Motivo da recusa: {s.motivo}</div>}
                 </div>
                 <Etiqueta cor={s.status === "aprovada" ? "green" : s.status === "pendente" ? "amber" : "red"}>{s.status}</Etiqueta>
               </div>

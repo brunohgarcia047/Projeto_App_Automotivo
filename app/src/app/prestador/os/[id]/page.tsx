@@ -122,7 +122,7 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
                           <form action={removerItemOrcamento}>
                             <input type="hidden" name="os_id" value={os.id} />
                             <input type="hidden" name="item_id" value={item.id} />
-                            <button className="text-xs text-red-400 hover:underline">remover</button>
+                            <button className="text-xs text-red-600 hover:underline">remover</button>
                           </form>
                         )
                       : undefined
@@ -174,7 +174,7 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
                   <Botao name="acao" value="parar" variante="secundario">Concluir</Botao>
                 ) : null}
                 {os.cronometro_inicio && (
-                  <span className={`text-sm ${padrao > 0 && decorrido > padrao ? "text-red-400" : "text-texto"}`}>
+                  <span className={`text-sm ${padrao > 0 && decorrido > padrao ? "text-red-600" : "text-texto"}`}>
                     {formatarHoras(decorrido)}{padrao > 0 ? ` / ${padrao} h padrão` : ""}
                   </span>
                 )}
@@ -275,7 +275,7 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
             <>
               <Cartao>
                 <Subtitulo>Retificar OS</Subtitulo>
-                {os.funcionario && !os.funcionario.pode_aprovar_retificacao && <p className="mb-2 text-xs text-amber-400">{os.funcionario.nome} não tem permissão para retificar.</p>}
+                {os.funcionario && !os.funcionario.pode_aprovar_retificacao && <p className="mb-2 text-xs text-amber-700">{os.funcionario.nome} não tem permissão para retificar.</p>}
                 <form action={abrirRetificacao} className="space-y-2">
                   <input type="hidden" name="os_id" value={os.id} />
                   <Campo rotulo="Tipo">

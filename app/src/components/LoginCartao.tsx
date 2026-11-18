@@ -50,7 +50,7 @@ export function LoginCartao({
         if (modo === "empresa" && chaveCnpj && cnpj.trim()) window.localStorage.setItem(chaveCnpj, cnpj.trim());
       }}
     >
-      {erro && <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-xs text-red-300">{erro}</p>}
+      {erro && <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-xs text-red-700">{erro}</p>}
       {aberto && modo === "cliente" && (
         <>
           <input name="documento" required list="atalhos-cliente" autoComplete="off" placeholder="CPF (ou clique para ver os perfis de teste)" className={classeInput} />

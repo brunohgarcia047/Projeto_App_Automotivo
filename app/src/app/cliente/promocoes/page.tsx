@@ -41,7 +41,7 @@ export default async function PromocoesPage(props: PageProps<"/cliente/promocoes
                 <div className="mt-2 flex items-baseline gap-2">
                   <span className="text-2xl font-bold text-primaria">{moeda(c.preco_promocional)}</span>
                   <span className="text-sm text-texto-suave line-through">{moeda(c.preco_normal)}</span>
-                  <span className="text-xs text-emerald-400">economia de {moeda(c.preco_normal - c.preco_promocional)}</span>
+                  <span className="text-xs text-emerald-700">economia de {moeda(c.preco_normal - c.preco_promocional)}</span>
                 </div>
               )}
               {!c.liberadaParaGratis && cliente.premium === 1 && <p className="mt-1 text-xs text-primaria">Exclusivo Premium</p>}

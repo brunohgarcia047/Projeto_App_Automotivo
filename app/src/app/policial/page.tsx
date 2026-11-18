@@ -22,7 +22,7 @@ export default async function PolicialHome(props: PageProps<"/policial">) {
       {sp.relato && <Aviso tipo="sucesso">Problema relatado</Aviso>}
       {sp.pane && (
         <div className="mb-4 rounded-xl border-2 border-red-500 bg-red-500/10 p-4">
-          <div className="text-lg font-bold text-red-400">PANE registrado (chamado #{String(sp.pane)})</div>
+          <div className="text-lg font-bold text-red-600">PANE registrado (chamado #{String(sp.pane)})</div>
           <p className="text-sm">Ligar para o mecânico:</p>
           <a href={`tel:${String(sp.contato ?? "").replace(/\D/g, "")}`} className="mt-2 block rounded-lg bg-red-600 px-4 py-3 text-center text-lg font-bold text-white">📞 {String(sp.contato ?? f.contato_mecanico)}</a>
         </div>

@@ -38,7 +38,7 @@ export default async function OutrosPrestadorPage(props: PageProps<"/prestador/o
                   <p className="mt-2 rounded bg-superficie-2 p-2 text-xs text-texto">Administrador: {c.resposta_admin}</p>
                 )}
                 {c.regulada === 1 && !c.licenca_informada && (
-                  <p className="mt-1 text-xs text-amber-400">Falta o comprovante de licença</p>
+                  <p className="mt-1 text-xs text-amber-700">Falta o comprovante de licença</p>
                 )}
                 {c.status === "mais_dados" && (
                   <form action={complementarCategoria} className="mt-3 space-y-2 rounded-lg border border-borda p-3">

@@ -31,7 +31,7 @@ export default async function PagamentosPage(props: PageProps<"/frota/locacao/pa
                 <td className="py-2 text-right">{moeda(p.valor)}</td>
                 <td className="py-2">
                   <Etiqueta cor={cor[p.status]}>{STATUS_PAGAMENTO_LABEL[p.status]}</Etiqueta>
-                  {p.status === "vermelho" && p.atrasado && <div className="text-xs text-red-400">Atrasado</div>}
+                  {p.status === "vermelho" && p.atrasado && <div className="text-xs text-red-600">Atrasado</div>}
                   {p.motivo_recusa && <div className="text-xs text-texto-suave">Recusado: {p.motivo_recusa}</div>}
                 </td>
                 <td className="py-2 text-xs">{p.comprovante ? `🧾 ${p.comprovante}` : "-"}{p.conferido_por && <div className="text-texto-suave">por {p.conferido_por}</div>}</td>

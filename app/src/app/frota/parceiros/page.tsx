@@ -26,7 +26,7 @@ export default async function ParceirosFrotaPage(props: PageProps<"/frota/parcei
                 <div className="flex items-center gap-2">
                   <Etiqueta cor={p.status === "vinculado" ? "green" : "amber"}>{p.status === "vinculado" ? "vinculado" : "convite enviado"}</Etiqueta>
                   {ctx.perm.gestao && (
-                    <form action={removerParceiroAction}><input type="hidden" name="parceiro_id" value={p.id} /><button className="text-xs text-red-400 hover:underline">remover</button></form>
+                    <form action={removerParceiroAction}><input type="hidden" name="parceiro_id" value={p.id} /><button className="text-xs text-red-600 hover:underline">remover</button></form>
                   )}
                 </div>
               </div>

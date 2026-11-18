@@ -74,7 +74,7 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
               <Estrelas nota={stats.mediaAvaliacao} />
               <span className="text-texto-suave">{stats.totalAvaliacoes} avaliações</span>
               <span className="text-texto-suave">{stats.concluidos} serviços concluídos</span>
-              {stats.atrasados > 0 && <span className="text-amber-400">{stats.atrasados} fora do prazo</span>}
+              {stats.atrasados > 0 && <span className="text-amber-700">{stats.atrasados} fora do prazo</span>}
               {prestador.valor_hora > 0 && <span className="font-medium">{moeda(prestador.valor_hora)}/hora</span>}
             </div>
             {stats.totalAvaliacoes > 0 && (

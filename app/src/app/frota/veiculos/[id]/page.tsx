@@ -70,7 +70,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {v.status_motivo && (v.status === "bloqueado" || v.status === "aguardando_liberacao") && (
         <div className="mb-4 rounded-xl border-2 border-red-500 bg-red-500/10 p-4 text-sm">
-          <div className="text-lg font-bold text-red-400">{v.status === "bloqueado" ? "VEÍCULO BLOQUEADO" : "AGUARDANDO LIBERAÇÃO"}</div>
+          <div className="text-lg font-bold text-red-600">{v.status === "bloqueado" ? "VEÍCULO BLOQUEADO" : "AGUARDANDO LIBERAÇÃO"}</div>
           <div className="text-texto">{v.status_motivo}</div>
         </div>
       )}
@@ -247,7 +247,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
             {previsoes.length > 0 && (
               <ul className="space-y-1 border-t border-borda pt-2 text-xs">
                 {previsoes.map((p) => (
-                  <li key={p.item} className="flex justify-between"><span>{p.item} aos {p.alvoKm.toLocaleString("pt-BR")} km</span><span className={p.situacao === "pedir_agora" ? "text-red-400" : p.situacao === "em_breve" ? "text-amber-400" : "text-texto-suave"}>{p.dataPrevista ? dataBr(p.dataPrevista) : "-"}</span></li>
+                  <li key={p.item} className="flex justify-between"><span>{p.item} aos {p.alvoKm.toLocaleString("pt-BR")} km</span><span className={p.situacao === "pedir_agora" ? "text-red-600" : p.situacao === "em_breve" ? "text-amber-700" : "text-texto-suave"}>{p.dataPrevista ? dataBr(p.dataPrevista) : "-"}</span></li>
                 ))}
               </ul>
             )}

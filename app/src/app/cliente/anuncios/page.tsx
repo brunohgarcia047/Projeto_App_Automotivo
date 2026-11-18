@@ -62,7 +62,7 @@ export default async function AnunciosPage(props: PageProps<"/cliente/anuncios">
               </div>
               <div className="text-xs text-texto-suave">{a.veiculo.ano} · {a.veiculo.km_atual.toLocaleString("pt-BR")} km · {a.ehGaragem ? "Garagem" : "Particular"} · {a.servicosNoApp} serviço(s) no app</div>
               <div className="mt-2 text-2xl font-bold text-texto">{moeda(a.preco)}</div>
-              {a.classificacao === "repasse" && <div className="text-xs text-amber-400">Reparos estimados: {moeda(a.custoReparos)}</div>}
+              {a.classificacao === "repasse" && <div className="text-xs text-amber-700">Reparos estimados: {moeda(a.custoReparos)}</div>}
               {a.vendedor_id === s.id && <div className="mt-1 text-xs text-primaria">Seu anúncio</div>}
             </Cartao>
           ))}

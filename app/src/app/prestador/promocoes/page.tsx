@@ -55,7 +55,7 @@ export default async function PromocoesPrestadorPage(props: PageProps<"/prestado
 
         <Cartao>
           <Subtitulo>Nova campanha</Subtitulo>
-          {!podePatrocinar && <p className="mb-2 text-xs text-amber-400">Patrocínio exige {cfg.min_avaliacoes_patrocinio} avaliações (você tem {stats.totalAvaliacoes})</p>}
+          {!podePatrocinar && <p className="mb-2 text-xs text-amber-700">Patrocínio exige {cfg.min_avaliacoes_patrocinio} avaliações (você tem {stats.totalAvaliacoes})</p>}
           <form action={criarCampanhaAction} className="space-y-2">
             <Campo rotulo="Tipo">
               <select name="tipo" className={classeInput}>

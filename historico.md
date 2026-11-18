@@ -362,3 +362,12 @@ Pendências: os comentários de regra junto de cada função ainda não foram es
 - Instalado `cloudflared` (Cloudflare Tunnel, versão 2026.11.0) pelo winget. Não exige conta: o modo "quick tunnel" gera um link `*.trycloudflare.com` que vale enquanto o programa roda.
 - Criado `compartilhar.bat` na raiz: sobe o app se a porta 3000 não estiver respondendo, abre o túnel, mostra o link em destaque e o copia para a área de transferência. Fechar a janela desliga o link. Testado: o app respondeu 200 pela internet (o endereço leva até 1 minuto para propagar).
 - Guia em `COMO_RODAR.md`, seção "Compartilhar com alguém de fora". Lembrete: o link expõe o app inteiro, inclusive os atalhos de teste sem senha; não divulgar publicamente.
+
+## 11. Sessão de 2026-11-18: novo design (inspirado na imagem de referência AutoFlow)
+
+- Ponto de retorno: tag `antes-novo-design` (para voltar: `git checkout antes-novo-design -- app`; o tema do banco volta por Admin > Aparência > tema "Racing escuro").
+- Visual "corporativo claro": fundo cinza-claro, cartões brancos arredondados com sombra suave, vermelho (#e11d2e) como cor de destaque, preto nos blocos de impacto, fonte Inter. Nome do app, botões, textos e funções foram mantidos.
+- Tela de entrada: bloco preto de destaque com faixa diagonal vermelha, logo em branco e slogan grande; cartões de login brancos abaixo.
+- Barra de topo branca com o botão Sair em vermelho; etiquetas e avisos com cores escuras para ler bem no fundo claro; campos de formulário brancos.
+- Tema novo "Corporativo claro (vermelho e preto)" na lista de temas prontos do Admin; os antigos continuam disponíveis. O banco existente foi atualizado com as cores novas; bancos novos já nascem com elas.
+- Conferido por captura de tela de entrada, cliente, prestador (painel e OS) e frotista.

@@ -40,7 +40,7 @@ export default async function FrotistasAdminPage(props: PageProps<"/admin/frotis
                       <label key={k} className="flex items-start gap-2 text-sm">
                         <input type="checkbox" name={`modulo_${k}`} defaultChecked={ativos.includes(k)} className="mt-1 h-4 w-4" />
                         <span>
-                          {m.nome} {MODULOS_PADRAO[f.tipo].includes(k) ? <span className="text-xs text-texto-suave">(padrão do tipo)</span> : <span className="text-xs text-amber-400">(extra)</span>}
+                          {m.nome} {MODULOS_PADRAO[f.tipo].includes(k) ? <span className="text-xs text-texto-suave">(padrão do tipo)</span> : <span className="text-xs text-amber-700">(extra)</span>}
                           <span className="block text-xs text-texto-suave">{m.descricao}</span>
                         </span>
                       </label>

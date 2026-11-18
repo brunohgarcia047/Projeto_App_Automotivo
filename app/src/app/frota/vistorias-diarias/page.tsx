@@ -35,7 +35,7 @@ export default async function VistoriasDiariasPage(props: PageProps<"/frota/vist
                     {alerta ? <Etiqueta cor="amber">com problema</Etiqueta> : <Etiqueta cor="green">sem problema</Etiqueta>}
                   </div>
                 </div>
-                {problemas.length > 0 && <div className="mt-1 text-xs text-red-400">Itens com problema: {problemas.join("; ")}</div>}
+                {problemas.length > 0 && <div className="mt-1 text-xs text-red-600">Itens com problema: {problemas.join("; ")}</div>}
                 {v.observacoes && <div className="mt-1 text-sm">Relato: {v.observacoes}</div>}
               </Cartao>
             );

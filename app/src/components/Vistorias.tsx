@@ -42,7 +42,7 @@ function CartaoVistoria({ v, vazio }: { v?: Vistoria; vazio: string }) {
       </div>
       <ul className="space-y-0.5 text-xs">
         {ITENS_VISTORIA.map(([nome, rotulo]) => (
-          <li key={nome} className={check[nome] ? "text-emerald-400" : "text-red-400"}>
+          <li key={nome} className={check[nome] ? "text-emerald-700" : "text-red-600"}>
             {check[nome] ? "✓" : "✗"} {rotulo}
           </li>
         ))}
@@ -77,7 +77,7 @@ function Divergencias({ a, b }: { a: Vistoria; b: Vistoria }) {
   const ca = JSON.parse(a.checklist) as Record<string, boolean>;
   const cb = JSON.parse(b.checklist) as Record<string, boolean>;
   const dif = ITENS_VISTORIA.filter(([nome]) => ca[nome] !== cb[nome]);
-  if (dif.length === 0) return <p className="text-xs text-emerald-400">Sem divergências</p>;
+  if (dif.length === 0) return <p className="text-xs text-emerald-700">Sem divergências</p>;
   return (
     <div className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-2 text-xs text-amber-300">
       Divergência entre as vistorias em: {dif.map(([, r]) => r).join("; ")}. O app registra as duas e, em disputa, reúne

@@ -57,7 +57,7 @@ export default async function ChamadaPage(props: PageProps<"/cliente/chamadas/[i
               <div className="mt-3 text-sm">
                 <div>
                   Faixa: <span className="font-medium">{moeda(p.valor_min)}</span> a{" "}
-                  <span className="font-semibold text-emerald-400">{moeda(p.valor_max)} (teto)</span>
+                  <span className="font-semibold text-emerald-700">{moeda(p.valor_max)} (teto)</span>
                 </div>
                 <div className="text-xs text-texto-suave">Prazo: {p.prazo_dias} dia(s) · {p.stats.concluidos} serviços concluídos{p.stats.atrasados ? ` · ${p.stats.atrasados} atrasado(s)` : ""}</div>
                 {p.observacao && <p className="mt-1 text-texto">{p.observacao}</p>}

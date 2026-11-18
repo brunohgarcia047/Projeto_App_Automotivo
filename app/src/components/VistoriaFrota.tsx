@@ -38,7 +38,7 @@ function Cartao1({ v, vazio, contestacoes }: { v?: VistoriaFrota; vazio: string;
       </div>
       <ul className="space-y-0.5 text-xs">
         {ITENS_VISTORIA_FROTA.filter(([k]) => k in check).map(([k, r]) => (
-          <li key={k} className={check[k] ? "text-emerald-400" : "text-red-400"}>{check[k] ? "✓" : "✗"} {r}</li>
+          <li key={k} className={check[k] ? "text-emerald-700" : "text-red-600"}>{check[k] ? "✓" : "✗"} {r}</li>
         ))}
       </ul>
       <div className="mt-1 flex flex-wrap gap-1">
@@ -78,7 +78,7 @@ export function ParVistoriasFrota({ retirada, devolucao, contestacoes }: { retir
       </div>
       {retirada && devolucao && (
         dif.length === 0 ? (
-          <p className="text-xs text-emerald-400">Sem divergências</p>
+          <p className="text-xs text-emerald-700">Sem divergências</p>
         ) : (
           <div className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-2 text-xs text-amber-300">
             Divergência entre retirada e devolução em: {dif.join("; ")}. O usuário pode concordar ou contestar; o frotista revê e decide. Sem acordo, resolvem fora do app.

@@ -27,18 +27,18 @@ export const CONFIG_PADRAO = {
   // Aparência (seção 5)
   nome_app: "AutoApp",
   slogan: "Seu carro em boas mãos",
-  cor_fundo: "#0f1115",
-  cor_superficie: "#171a21",
-  cor_superficie_2: "#1f232c",
-  cor_borda: "#2a2f3a",
-  cor_texto: "#f3f4f6",
-  cor_texto_suave: "#a1a7b3",
-  cor_primaria: "#ffd400",
-  cor_primaria_escura: "#e6bf00",
-  cor_primaria_texto: "#111111",
+  cor_fundo: "#f4f5f7",
+  cor_superficie: "#ffffff",
+  cor_superficie_2: "#f1f3f6",
+  cor_borda: "#e5e7eb",
+  cor_texto: "#111318",
+  cor_texto_suave: "#5b6270",
+  cor_primaria: "#e11d2e",
+  cor_primaria_escura: "#b91422",
+  cor_primaria_texto: "#ffffff",
   cor_destaque: "#16a34a",
-  cor_destaque_2: "#2563eb",
-  fonte: "montserrat",
+  cor_destaque_2: "#111318",
+  fonte: "inter",
   banner_titulo: "Troca de óleo com 15% off nesta semana",
   banner_texto: "Promoções dos parceiros aparecem aqui. Premium vê primeiro.",
 };
@@ -95,6 +95,10 @@ export const FONTES: Record<string, string> = {
 };
 
 export const TEMAS_PRONTOS: Record<string, { nome: string; valores: Partial<Record<ChaveConfig, string>> }> = {
+  autoflow: {
+    nome: "Corporativo claro (vermelho e preto)",
+    valores: { cor_fundo: "#f4f5f7", cor_superficie: "#ffffff", cor_superficie_2: "#f1f3f6", cor_borda: "#e5e7eb", cor_texto: "#111318", cor_texto_suave: "#5b6270", cor_primaria: "#e11d2e", cor_primaria_escura: "#b91422", cor_primaria_texto: "#ffffff", cor_destaque: "#16a34a", cor_destaque_2: "#111318" },
+  },
   senna: {
     nome: "Racing escuro (amarelo, verde, azul)",
     valores: {
