@@ -30,6 +30,7 @@ export default async function PrestadorLayout({ children }: LayoutProps<"/presta
   if (ABAS_PRESTADOR.chamadas.includes(cat)) links.push({ href: "/prestador/chamadas", rotulo: "Chamadas (leilão)" });
   if (ABAS_PRESTADOR.estoque.includes(cat)) links.push({ href: "/prestador/estoque", rotulo: "Estoque" });
   if (ABAS_PRESTADOR.compras.includes(cat)) links.push({ href: "/prestador/compras", rotulo: "Compras" });
+  if (cat === "autopeca") links.push({ href: "/prestador/catalogo", rotulo: "Catálogo" });
   links.push({ href: "/prestador/funcionarios", rotulo: "Funcionários" });
   links.push({ href: "/prestador/financeiro", rotulo: "Financeiro" });
   links.push({ href: "/prestador/historico", rotulo: "Histórico" });
@@ -38,6 +39,7 @@ export default async function PrestadorLayout({ children }: LayoutProps<"/presta
   links.push({ href: "/prestador/frotas", rotulo: "Frotas" });
   links.push({ href: "/prestador/parceiros", rotulo: "Parceiros" });
   links.push({ href: "/prestador/outros", rotulo: "Outros" });
+  links.push({ href: "/prestador/perfil", rotulo: "Perfil" });
   return (
     <>
       <Navegacao titulo="Prestador" usuario={p?.nome ?? ""} links={links} />

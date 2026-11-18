@@ -1,11 +1,11 @@
 import { especialidadesDe, listarPrestadores, obterPrestador } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { distanciaKm } from "@/lib/geo";
 import { CATEGORIAS } from "@/lib/tipos";
 import { Cartao, Etiqueta, Titulo } from "@/components/ui";
 
 export default async function ParceirosPage() {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const eu = obterPrestador(s.id)!;
   const outros = listarPrestadores()
     .filter((p) => p.id !== eu.id)

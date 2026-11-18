@@ -1,12 +1,12 @@
 import { adicionarServicoOutros, complementarCategoria, proporCategoria } from "@/actions/prestador";
 import { listarCategoriasDoPrestador } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { moeda } from "@/lib/orcamento";
 import { STATUS_CATEGORIA_LABEL, TIPO_PRECO_LABEL, type TipoPreco } from "@/lib/tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function OutrosPrestadorPage(props: PageProps<"/prestador/outros">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const categorias = listarCategoriasDoPrestador(s.id);
 

@@ -1,10 +1,10 @@
 import { cadastrarFuncionario, salvarPermissoes } from "@/actions/prestador";
 import { listarFuncionarios, produtividadeFuncionarios } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function FuncionariosPage(props: PageProps<"/prestador/funcionarios">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const funcionarios = listarFuncionarios(s.id);
   const prod = produtividadeFuncionarios(s.id);

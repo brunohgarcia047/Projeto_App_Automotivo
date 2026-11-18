@@ -38,3 +38,21 @@ export async function limparSessao() {
   const loja = await cookies();
   loja.delete("sessao");
 }
+
+// Telas e ações só do dono da conta de prestador: funcionário é mandado de volta ao painel.
+export async function exigirDono(): Promise<Sessao> {
+  const s = await exigirSessao("prestador");
+  if (s.funcionario) redirect("/prestador");
+  return s;
+}
+
+// Financeiro: o dono sempre; funcionário só se o administrador deu a permissão (e ele estiver ativo).
+export async function exigirFinanceiro(): Promise<Sessao> {
+  const s = await exigirSessao("prestador");
+  if (s.funcionario) {
+    const { obterFuncionario } = await import("./repo");
+    const f = obterFuncionario(s.funcionario);
+    if (!f || !f.ativo || !f.pode_financeiro) redirect("/prestador");
+  }
+  return s;
+}

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { alertasDoVeiculo, buscarOSDoPrestador, garantiasVigentes, listarOSDoPrestador, obterVeiculo } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { dataBr, formatarHoras, horasEntre } from "@/lib/orcamento";
 import { TIPO_OS_LABEL } from "@/lib/tipos";
 import { Botao, Cartao, Etiqueta, EtiquetaStatus, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function HistoricoPage(props: PageProps<"/prestador/historico">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const busca = typeof sp.q === "string" ? sp.q.trim() : "";
   const ordens = (busca ? buscarOSDoPrestador(s.id, busca) : listarOSDoPrestador(s.id)).filter((o) => ["concluida", "cancelada", "recusada"].includes(o.status) || busca);

@@ -10,6 +10,7 @@ import {
   enviarOrcamento,
   recusarOS,
   registrarEntrada,
+  registrarFaltaCliente,
   registrarVistoriaEntrada,
   removerItemOrcamento,
 } from "@/actions/prestador";
@@ -207,6 +208,17 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
                 <input type="hidden" name="os_id" value={os.id} />
                 <ChecklistVistoria kmPadrao={os.veiculo.km_atual} />
                 <Botao variante="secundario" className="w-full">Registrar vistoria</Botao>
+              </form>
+            </Cartao>
+          )}
+
+          {["confirmada", "orcamento_enviado", "orcamento_aprovado"].includes(os.status) && os.tipo !== "emergencia" && os.data_agendada <= new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10) && (
+            <Cartao>
+              <Subtitulo>O cliente não apareceu?</Subtitulo>
+              <form action={registrarFaltaCliente}>
+                <input type="hidden" name="os_id" value={os.id} />
+                <p className="mb-2 text-xs text-texto-suave">Passou o dia combinado e o carro não chegou. O pedido é cancelado e o valor retido volta ao cliente.</p>
+                <Botao variante="secundario" className="w-full">Cliente faltou</Botao>
               </form>
             </Cartao>
           )}

@@ -15,6 +15,7 @@ export default async function RegrasPage(props: PageProps<"/admin/regras">) {
       <Titulo>
         Regras e taxas
       </Titulo>
+      {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       {sp.salvo && <Aviso tipo="sucesso">Regras salvas</Aviso>}
       <form action={salvarRegras} className="space-y-6">
         <div className="grid gap-6 lg:grid-cols-2">

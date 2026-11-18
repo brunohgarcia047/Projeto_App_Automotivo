@@ -468,6 +468,7 @@ export function excluirContaCliente(clienteId: number) {
   if (c) encerrarContrato(c.id, "Exclusão de conta (LGPD)");
   db().prepare("UPDATE clientes SET nome = 'Conta excluída', telefone = '', email = '', documento = '' WHERE id = ?").run(clienteId);
   db().prepare("UPDATE veiculos SET encerrado = 1 WHERE cliente_id = ?").run(clienteId);
+  db().prepare("UPDATE anuncios SET status = 'pausado' WHERE vendedor_id = ? AND status = 'ativo'").run(clienteId);
 }
 
 export function aceitaOfertas(clienteId: number): boolean {

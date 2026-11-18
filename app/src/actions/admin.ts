@@ -49,7 +49,13 @@ export async function salvarRegras(formData: FormData) {
   await exigirSessao("admin");
   const valores: Partial<Record<ChaveConfig, string>> = {};
   for (const [k, v] of formData.entries()) {
-    if (k in CONFIG_PADRAO && typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v))) valores[k as ChaveConfig] = String(Number(v));
+    if (k in CONFIG_PADRAO && typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v))) {
+      const n = Number(v);
+      // Nenhuma regra ou taxa pode ser negativa; taxas e margens são frações (0 a 1).
+      if (n < 0) redirect(`/admin/regras?erro=${encodeURIComponent("Valor negativo não é aceito: " + k)}`);
+      if (/^(taxa_|margem_)/.test(k) && n > 1) redirect(`/admin/regras?erro=${encodeURIComponent("Taxa ou margem deve ser uma fração entre 0 e 1 (0.10 = 10%): " + k)}`);
+      valores[k as ChaveConfig] = String(n);
+    }
   }
   salvarConfig(valores);
   revalidatePath("/", "layout");

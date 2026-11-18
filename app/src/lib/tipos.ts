@@ -591,6 +591,7 @@ export interface Mensagem {
   id: number;
   anuncio_id: number;
   de_cliente_id: number;
+  para_cliente_id: number;
   texto: string;
   proposta_valor: number;
   data: string;

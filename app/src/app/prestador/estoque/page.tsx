@@ -1,13 +1,13 @@
 import { adicionarItemEstoque, fecharInventario, movimentarItemEstoque } from "@/actions/prestador";
 import { listarEstoque, listarMovimentos, listarPecas } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { LINHAS_PECA, type LinhaPeca } from "@/lib/tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 import { Tabela } from "@/components/Tabela";
 
 export default async function EstoquePage(props: PageProps<"/prestador/estoque">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const busca = typeof sp.q === "string" ? sp.q : "";
   const itens = listarEstoque(s.id, busca);

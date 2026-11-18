@@ -1,11 +1,11 @@
 import { responderAvaliacaoAction } from "@/actions/prestador";
 import { estatisticasPrestador, listarAvaliacoesDoPrestador } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { dataBr } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Estatistica, Estrelas, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function AvaliacoesPrestadorPage(props: PageProps<"/prestador/avaliacoes">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const stats = estatisticasPrestador(s.id);
   const avaliacoes = listarAvaliacoesDoPrestador(s.id);

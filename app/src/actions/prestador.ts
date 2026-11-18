@@ -5,7 +5,7 @@ import { lerChecklist } from "@/lib/checklist";
 import { ITENS_VISTORIA } from "@/lib/vistoria-itens";
 import { definirSenhaFuncionario } from "@/lib/acesso";
 import { revalidatePath } from "next/cache";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono, exigirFinanceiro, exigirSessao } from "@/lib/sessao";
 import {
   adicionarItem,
   adicionarItemDePeca,
@@ -46,6 +46,9 @@ import {
   registrarKm,
   removerItem,
   responderAvaliacao,
+  atualizarPerfilPrestador,
+  obterPrestador,
+  salvarPecaDaAutopeca,
 } from "@/lib/repo";
 import { numeroConfig } from "@/lib/db";
 import { LINHAS_PECA, type GrupoItem, type LinhaPeca, type MotivoRecusa, type TipoCampanha, type TipoPreco } from "@/lib/tipos";
@@ -71,6 +74,21 @@ export async function confirmarOS(formData: FormData) {
   atualizarStatusOS(osId, temOrcamento ? "orcamento_aprovado" : "confirmada", { confirmado: true });
   const func = Number(formData.get("funcionario_id"));
   if (func) atribuirFuncionario(osId, func);
+  voltar(osId);
+}
+
+// Cliente não apareceu no dia combinado: o pedido é cancelado, o valor retido volta inteiro e fica registrado.
+export async function registrarFaltaCliente(formData: FormData) {
+  const osId = Number(formData.get("os_id"));
+  const os = await osDoPrestador(osId);
+  const hoje = new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
+  if (!["confirmada", "orcamento_enviado", "orcamento_aprovado"].includes(os.status) || os.data_agendada > hoje) {
+    redirect(`/prestador/os/${osId}?erro=So+da+para+registrar+a+falta+depois+do+dia+combinado+e+antes+da+entrada+do+carro`);
+  }
+  atualizarStatusOS(osId, "cancelada", {
+    observacao_prestador: `Cliente não compareceu em ${os.data_agendada}. Valor retido devolvido.`,
+    pagamento: os.pagamento === "retido" ? "estornado" : undefined,
+  });
   voltar(osId);
 }
 
@@ -247,7 +265,7 @@ export async function concluirServico(formData: FormData) {
 }
 
 export async function alternarAgendaAction() {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   alternarAgenda(s.id);
   revalidatePath("/prestador");
   redirect("/prestador");
@@ -255,7 +273,7 @@ export async function alternarAgendaAction() {
 
 // ---------- Leilão reverso ----------
 export async function enviarProposta(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const chamadaId = Number(formData.get("chamada_id"));
   const chamada = obterChamada(chamadaId);
   if (!chamada || chamada.status !== "aberta") redirect("/prestador/chamadas");
@@ -277,7 +295,7 @@ export async function enviarProposta(formData: FormData) {
 
 // ---------- Aba Outros ----------
 export async function proporCategoria(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const nome = String(formData.get("nome") ?? "").trim();
   const descricao = String(formData.get("descricao") ?? "").trim();
   if (!nome) redirect("/prestador/outros?erro=Informe+o+nome+da+categoria");
@@ -294,7 +312,7 @@ export async function proporCategoria(formData: FormData) {
 }
 
 export async function complementarCategoria(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const id = Number(formData.get("categoria_id"));
   const cat = obterCategoriaPersonalizada(id);
   if (!cat || cat.prestador_id !== s.id) redirect("/prestador/outros");
@@ -307,7 +325,7 @@ export async function complementarCategoria(formData: FormData) {
 }
 
 export async function adicionarServicoOutros(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const categoriaId = Number(formData.get("categoria_id"));
   const cat = obterCategoriaPersonalizada(categoriaId);
   if (!cat || cat.prestador_id !== s.id) redirect("/prestador/outros");
@@ -330,7 +348,7 @@ export async function adicionarServicoOutros(formData: FormData) {
 
 // ---------- Funcionários (seção 7.3) ----------
 export async function cadastrarFuncionario(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const nome = String(formData.get("nome") ?? "").trim();
   const senha = String(formData.get("senha") ?? "");
   if (!nome) redirect("/prestador/funcionarios?erro=Informe+o+nome");
@@ -351,7 +369,7 @@ export async function cadastrarFuncionario(formData: FormData) {
 }
 
 export async function salvarPermissoes(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const id = Number(formData.get("funcionario_id"));
   atualizarFuncionario(id, s.id, {
     ativo: formData.get("ativo") === "on",
@@ -366,7 +384,7 @@ export async function salvarPermissoes(formData: FormData) {
 
 // ---------- Estoque (seção 7.2) ----------
 export async function adicionarItemEstoque(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const nome = String(formData.get("nome") ?? "").trim();
   if (!nome) redirect("/prestador/estoque?erro=Informe+o+nome+do+item");
   const linhaBruta = String(formData.get("linha") ?? "");
@@ -396,7 +414,7 @@ export async function adicionarItemEstoque(formData: FormData) {
 }
 
 export async function movimentarItemEstoque(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const itemId = Number(formData.get("item_id"));
   const item = obterItemEstoque(itemId);
   if (!item || item.prestador_id !== s.id) redirect("/prestador/estoque");
@@ -410,7 +428,7 @@ export async function movimentarItemEstoque(formData: FormData) {
 
 // Inventário: contagem física comparada ao sistema (seção 7.2).
 export async function fecharInventario(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   for (const [k, v] of formData.entries()) {
     if (!k.startsWith("contagem_")) continue;
     const itemId = Number(k.replace("contagem_", ""));
@@ -425,7 +443,7 @@ export async function fecharInventario(formData: FormData) {
 
 // ---------- Compras (seção 7.6) ----------
 export async function pedirPeca(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const pecaId = Number(formData.get("peca_id"));
   const quantidade = Math.max(1, Number(formData.get("quantidade")) || 1);
   if (!obterPeca(pecaId)) redirect("/prestador/compras");
@@ -435,7 +453,7 @@ export async function pedirPeca(formData: FormData) {
 }
 
 export async function atualizarPedido(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const id = Number(formData.get("pedido_id"));
   const acao = String(formData.get("acao"));
   if (acao === "receber") receberPedidoCompra(id, s.id);
@@ -447,7 +465,7 @@ export async function atualizarPedido(formData: FormData) {
 
 // ---------- Financeiro (seção 7.4) ----------
 export async function novaContaPagar(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirFinanceiro();
   const descricao = String(formData.get("descricao") ?? "").trim();
   const valor = Number(formData.get("valor"));
   const vencimento = String(formData.get("vencimento") ?? "");
@@ -458,7 +476,7 @@ export async function novaContaPagar(formData: FormData) {
 }
 
 export async function pagarContaAction(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirFinanceiro();
   pagarConta(Number(formData.get("conta_id")), s.id);
   revalidatePath("/prestador/financeiro");
   redirect("/prestador/financeiro");
@@ -466,7 +484,7 @@ export async function pagarContaAction(formData: FormData) {
 
 // ---------- Promoções e patrocínio (seção 7.9) ----------
 export async function criarCampanhaAction(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const tipo = String(formData.get("tipo") ?? "promocao") as TipoCampanha;
   const titulo = String(formData.get("titulo") ?? "").trim();
   if (!titulo) redirect("/prestador/promocoes?erro=Informe+o+titulo");
@@ -495,7 +513,7 @@ export async function criarCampanhaAction(formData: FormData) {
 
 // ---------- Avaliações (seção 7.8) ----------
 export async function responderAvaliacaoAction(formData: FormData) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const id = Number(formData.get("avaliacao_id"));
   const resposta = String(formData.get("resposta") ?? "").trim();
   const contestar = formData.get("contestar") === "on";
@@ -528,4 +546,35 @@ export async function emitirLaudoAction(formData: FormData) {
   emitirLaudo(id, s.id, resultado, checklist, String(formData.get("observacoes") ?? "").trim());
   revalidatePath("/prestador/laudos");
   redirect("/prestador/laudos");
+}
+
+// ---------- Perfil do prestador e catálogo da autopeça ----------
+export async function salvarPerfilAction(formData: FormData) {
+  const s = await exigirDono();
+  const valor = Number(formData.get("valor_hora"));
+  if (!(valor >= 0) || valor > 2000) redirect("/prestador/perfil?erro=Valor+da+hora+invalido");
+  const especialidades = String(formData.get("especialidades") ?? "").split(/[,;\n]/).map((x) => x.trim()).filter(Boolean).slice(0, 12);
+  atualizarPerfilPrestador(s.id, { valor_hora: valor, descricao: String(formData.get("descricao") ?? "").trim().slice(0, 500), especialidades });
+  revalidatePath("/prestador/perfil");
+  redirect("/prestador/perfil?salvo=1");
+}
+
+export async function salvarPecaCatalogoAction(formData: FormData) {
+  const s = await exigirDono();
+  if (obterPrestador(s.id)?.categoria !== "autopeca") redirect("/prestador");
+  const linha = String(formData.get("linha"));
+  const familia = String(formData.get("familia") ?? "").trim();
+  const marca = String(formData.get("marca") ?? "").trim();
+  const preco = Number(formData.get("preco"));
+  if (!familia || !marca || !(linha in LINHAS_PECA) || !(preco > 0)) redirect("/prestador/catalogo?erro=Preencha+familia,+marca,+linha+e+preco");
+  salvarPecaDaAutopeca(s.id, {
+    familia, marca, linha: linha as LinhaPeca, preco,
+    codigo: String(formData.get("codigo") ?? "").trim(),
+    garantia_meses: Math.max(0, Number(formData.get("garantia_meses")) || 0),
+    estoque: Math.max(0, Math.floor(Number(formData.get("estoque")) || 0)),
+    seguranca: formData.get("seguranca") === "on" ? 1 : 0,
+    prazo_dias: Math.max(0, Math.floor(Number(formData.get("prazo_dias")) || 1)),
+  }, Number(formData.get("peca_id")) || undefined);
+  revalidatePath("/prestador/catalogo");
+  redirect("/prestador/catalogo?salvo=1");
 }

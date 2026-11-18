@@ -14,6 +14,9 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
   const a = obterAnuncio(Number(id));
   if (!a) notFound();
   const sou = a.vendedor_id === s.id;
+  // Conversa privada: o comprador só vê o que trocou com o vendedor; o vendedor vê a conversa de cada interessado.
+  const mensagens = sou ? a.mensagens : a.mensagens.filter((m) => m.de_cliente_id === s.id || m.para_cliente_id === s.id);
+  const interessados = [...new Map(a.mensagens.filter((m) => m.de_cliente_id !== a.vendedor_id).map((m) => [m.de_cliente_id, m.de_nome])).entries()];
   const historico = listarOSDoVeiculo(a.veiculo_id).filter((o) => o.status === "concluida");
   const laudos = listarLaudosDoVeiculo(a.veiculo_id);
   const empresasVistoria = listarPrestadores(["vistoria"]);
@@ -100,8 +103,8 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
               e os dois confirmam com foto do documento para liberar o valor.
             </Aviso>
             <ul className="mb-3 space-y-2 text-sm">
-              {a.mensagens.length === 0 && <li className="text-texto-suave">Nenhuma mensagem ainda.</li>}
-              {a.mensagens.map((m) => (
+              {mensagens.length === 0 && <li className="text-texto-suave">Nenhuma mensagem ainda.</li>}
+              {mensagens.map((m) => (
                 <li key={m.id} className={`rounded-lg p-2 ${m.de_cliente_id === s.id ? "ml-8 bg-primaria/15" : "mr-8 bg-superficie-2"}`}>
                   <div className="text-xs text-texto-suave">{m.de_nome} · {dataHoraBr(m.data)}</div>
                   {m.texto && <div>{m.texto}</div>}
@@ -112,6 +115,7 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
             {a.status === "ativo" && (
               <form action={enviarMensagemAnuncio} className="flex flex-wrap items-end gap-2">
                 <input type="hidden" name="anuncio_id" value={a.id} />
+                {sou && <Campo rotulo="Responder a"><select name="para" className={classeInput}>{interessados.map(([cid, nome]) => <option key={cid} value={cid}>{nome}</option>)}</select></Campo>}
                 <div className="min-w-48 flex-1"><Campo rotulo="Mensagem"><input name="texto" className={classeInput} /></Campo></div>
                 {!sou && <Campo rotulo="Proposta (R$)"><input name="proposta" type="number" step="100" className={classeInput} /></Campo>}
                 <Botao>Enviar</Botao>

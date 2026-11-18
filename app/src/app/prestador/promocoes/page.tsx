@@ -1,13 +1,13 @@
 import { criarCampanhaAction } from "@/actions/prestador";
 import { diaMaisFraco, estatisticasPrestador, listarCampanhasDoPrestador, listarServicos, obterPrestador } from "@/lib/repo";
 import { obterConfig } from "@/lib/db";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { TIPO_CAMPANHA_LABEL, type TipoCampanha } from "@/lib/tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function PromocoesPrestadorPage(props: PageProps<"/prestador/promocoes">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const p = obterPrestador(s.id)!;
   const cfg = obterConfig();

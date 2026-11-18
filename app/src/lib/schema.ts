@@ -370,6 +370,8 @@ export function criarTabelas(db: DatabaseSync) {
     data TEXT NOT NULL
   );
   `);
+  // Coluna nova (aditiva, não apaga dados): para quem a mensagem foi enviada (0 = mensagem antiga, visível só ao vendedor e a quem escreveu).
+  try { db.exec("ALTER TABLE mensagens ADD COLUMN para_cliente_id INTEGER NOT NULL DEFAULT 0"); } catch { /* já existe */ }
   db.exec(TABELAS_FROTA);
   db.prepare("INSERT OR REPLACE INTO meta (chave, valor) VALUES ('versao', ?)").run(String(VERSAO_SCHEMA));
   const insCfg = db.prepare("INSERT OR IGNORE INTO config (chave, valor) VALUES (?, ?)");
@@ -645,6 +647,7 @@ export function semearDados(db: DatabaseSync) {
   const insMsg = db.prepare("INSERT INTO mensagens (anuncio_id, de_cliente_id, texto, proposta_valor, data) VALUES (?,?,?,?,?)");
   insMsg.run(1, 2, "Oi Ana, aceita R$ 112 mil?", 112000, ontem);
   insMsg.run(1, 1, "Oi Carlos, o mínimo é 116 mil. O carro tem cautelar aprovada.", 0, agora);
+  db.prepare("UPDATE mensagens SET para_cliente_id = 2 WHERE de_cliente_id = 1 AND anuncio_id = 1").run();
 
   semearFrota(db);
 }

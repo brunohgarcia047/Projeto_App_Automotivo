@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { enviarProposta } from "@/actions/prestador";
 import { obterChamada } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function ChamadaPrestadorPage(props: PageProps<"/prestador/chamadas/[id]">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const { id } = await props.params;
   const sp = await props.searchParams;
   const chamada = obterChamada(Number(id));

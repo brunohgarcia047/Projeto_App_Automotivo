@@ -74,6 +74,16 @@ export function alternarPremium(clienteId: number) {
 
 export function coordenadasCidade(cidade: string): { lat: number; lng: number } {
   const c = cidade.toLowerCase();
+  const CIDADES: [string, number, number][] = [
+    ["blumenau", -26.9194, -49.0661], ["itajai", -26.9078, -48.6619], ["joinville", -26.3045, -48.8487], ["balneario camboriu", -26.9906, -48.6348],
+    ["brusque", -27.0977, -48.9177], ["camboriu", -27.0242, -48.6544], ["navegantes", -26.8989, -48.6544], ["penha", -26.7692, -48.6457],
+    ["tijucas", -27.2411, -48.6339], ["gaspar", -26.9333, -48.9586], ["jaragua do sul", -26.4851, -49.0664], ["criciuma", -28.6775, -49.3697],
+    ["tubarao", -28.4667, -49.0069], ["lages", -27.8161, -50.3261], ["chapeco", -27.1004, -52.6152], ["curitiba", -25.4284, -49.2733],
+    ["porto alegre", -30.0346, -51.2177], ["sao paulo", -23.5505, -46.6333], ["rio de janeiro", -22.9068, -43.1729], ["belo horizonte", -19.9167, -43.9345],
+  ];
+  const cn = c.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const achada = CIDADES.find(([n]) => cn.includes(n));
+  if (achada) return { lat: achada[1], lng: achada[2] };
   if (c.includes("são josé") || c.includes("sao jose")) return { lat: -27.6136, lng: -48.6366 };
   if (c.includes("palhoça") || c.includes("palhoca")) return { lat: -27.6386, lng: -48.6703 };
   if (c.includes("biguaçu") || c.includes("biguacu")) return { lat: -27.4939, lng: -48.6556 };
@@ -142,6 +152,16 @@ export function criarVeiculo(d: {
   const id = Number(r.lastInsertRowid);
   registrarKm(id, d.km_atual, "cliente_digitado");
   return id;
+}
+
+const normPlacaVeic = (p: string) => p.toUpperCase().replace(/[^A-Z0-9]/g, "");
+export function placaEmUso(placa: string): boolean {
+  const alvo = normPlacaVeic(placa);
+  return (db().prepare("SELECT placa FROM veiculos WHERE encerrado = 0").all() as { placa: string }[]).some((v) => normPlacaVeic(v.placa) === alvo);
+}
+
+export function anuncioAtivoDoVeiculo(veiculoId: number): boolean {
+  return !!db().prepare("SELECT id FROM anuncios WHERE veiculo_id = ? AND status = 'ativo'").get(veiculoId);
 }
 
 export function conferirDocumento(veiculoId: number) {
@@ -449,13 +469,13 @@ export function obterPeca(id: number): Peca | undefined {
 
 export function escolherPeca(familia: string, linha: LinhaPeca): Peca | undefined {
   const exata = db()
-    .prepare("SELECT * FROM pecas WHERE familia = ? AND linha = ? AND estoque > 0 LIMIT 1")
+    .prepare("SELECT * FROM pecas WHERE familia = ? AND linha = ? AND estoque > 0 ORDER BY preco LIMIT 1")
     .get(familia, linha) as unknown as Peca | undefined;
   if (exata) return exata;
   const ordem: LinhaPeca[] = ["primeira", "economica", "original", "usada"];
   for (const l of ordem) {
     const p = db()
-      .prepare("SELECT * FROM pecas WHERE familia = ? AND linha = ? AND estoque > 0 LIMIT 1")
+      .prepare("SELECT * FROM pecas WHERE familia = ? AND linha = ? AND estoque > 0 ORDER BY preco LIMIT 1")
       .get(familia, l) as unknown as Peca | undefined;
     if (p) return p;
   }
@@ -765,7 +785,7 @@ export function trocarLinhaItem(itemId: number, osId: number, linha: LinhaPeca):
   const item = db().prepare("SELECT * FROM itens_orcamento WHERE id = ? AND os_id = ?").get(itemId, osId) as unknown as ItemOrcamento | undefined;
   if (!item || item.tipo !== "peca" || !item.familia) return false;
   const nova = db()
-    .prepare("SELECT * FROM pecas WHERE familia = ? AND linha = ? AND estoque > 0 LIMIT 1")
+    .prepare("SELECT * FROM pecas WHERE familia = ? AND linha = ? AND estoque > 0 ORDER BY preco LIMIT 1")
     .get(item.familia, linha) as unknown as Peca | undefined;
   if (!nova) return false;
   db()
@@ -1391,6 +1411,11 @@ export function emitirLaudo(id: number, prestadorId: number, resultado: "aprovad
   if (!l) return;
   db().prepare("UPDATE laudos SET resultado = ?, checklist = ?, observacoes = ?, data = ? WHERE id = ?").run(resultado, JSON.stringify(checklist), observacoes, agora(), id);
   if (l.tipo === "cautelar") db().prepare("UPDATE veiculos SET certificado = ? WHERE id = ?").run(resultado === "aprovado" ? 1 : 0, l.veiculo_id);
+  if (l.tipo === "cautelar") {
+    // O selo muda a classificação dos anúncios do carro que já estão no ar (sem defeitos declarados e com fotos no padrão).
+    if (resultado === "aprovado") db().prepare("UPDATE anuncios SET classificacao = 'certificado' WHERE veiculo_id = ? AND status = 'ativo' AND classificacao = 'bom_estado' AND fotos_padrao = 1").run(l.veiculo_id);
+    else db().prepare("UPDATE anuncios SET classificacao = 'bom_estado' WHERE veiculo_id = ? AND classificacao = 'certificado'").run(l.veiculo_id);
+  }
 }
 
 export function listarLaudosDoPrestador(prestadorId: number): LaudoCompleto[] {
@@ -1481,8 +1506,8 @@ export function alterarStatusAnuncio(id: number, vendedorId: number, status: Anu
   db().prepare("UPDATE anuncios SET status = ? WHERE id = ? AND vendedor_id = ?").run(status, id, vendedorId);
 }
 
-export function enviarMensagem(anuncioId: number, deClienteId: number, texto: string, proposta: number) {
-  db().prepare("INSERT INTO mensagens (anuncio_id, de_cliente_id, texto, proposta_valor, data) VALUES (?,?,?,?,?)").run(anuncioId, deClienteId, texto, proposta, agora());
+export function enviarMensagem(anuncioId: number, deClienteId: number, texto: string, proposta: number, paraClienteId: number) {
+  db().prepare("INSERT INTO mensagens (anuncio_id, de_cliente_id, para_cliente_id, texto, proposta_valor, data) VALUES (?,?,?,?,?,?)").run(anuncioId, deClienteId, paraClienteId, texto, proposta, agora());
 }
 
 export function anunciosComMensagensDoCliente(clienteId: number): AnuncioCompleto[] {
@@ -1527,4 +1552,25 @@ export function metricasQualidade(): { prestador: Prestador; stats: Estatisticas
       return { prestador: p, stats, alertas };
     })
     .sort((a, b) => b.alertas.length - a.alertas.length);
+}
+
+// ---------- Perfil do prestador e catálogo da autopeça ----------
+export function atualizarPerfilPrestador(id: number, d: { valor_hora: number; descricao: string; especialidades: string[] }) {
+  db().prepare("UPDATE prestadores SET valor_hora = ?, descricao = ?, especialidades = ? WHERE id = ?").run(d.valor_hora, d.descricao, JSON.stringify(d.especialidades), id);
+}
+
+export function listarPecasDaAutopeca(autopecaId: number): Peca[] {
+  return db().prepare("SELECT * FROM pecas WHERE autopeca_id = ? ORDER BY familia, linha").all(autopecaId) as unknown as Peca[];
+}
+
+export function salvarPecaDaAutopeca(autopecaId: number, d: Omit<Peca, "id" | "autopeca_id">, pecaId?: number) {
+  if (pecaId) {
+    db()
+      .prepare("UPDATE pecas SET familia=?, linha=?, marca=?, codigo=?, preco=?, garantia_meses=?, estoque=?, seguranca=?, prazo_dias=? WHERE id = ? AND autopeca_id = ?")
+      .run(d.familia, d.linha, d.marca, d.codigo, d.preco, d.garantia_meses, d.estoque, d.seguranca, d.prazo_dias, pecaId, autopecaId);
+    return;
+  }
+  db()
+    .prepare("INSERT INTO pecas (autopeca_id, familia, linha, marca, codigo, preco, garantia_meses, estoque, seguranca, prazo_dias) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run(autopecaId, d.familia, d.linha, d.marca, d.codigo, d.preco, d.garantia_meses, d.estoque, d.seguranca, d.prazo_dias);
 }

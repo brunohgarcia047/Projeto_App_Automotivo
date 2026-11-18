@@ -1,12 +1,12 @@
 import { atualizarPedido, pedirPeca } from "@/actions/prestador";
 import { demandaServico, listarFamilias, listarPedidosCompra, listarServicos, obterPrestador, pecasPorFamilia } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { LINHAS_PECA, type LinhaPeca } from "@/lib/tipos";
 import { Aviso, Botao, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function ComprasPage(props: PageProps<"/prestador/compras">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const p = obterPrestador(s.id)!;
   const familias = listarFamilias();
@@ -34,7 +34,9 @@ export default async function ComprasPage(props: PageProps<"/prestador/compras">
             </form>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {linhas.map((l) => {
-                const peca = opcoes.find((o) => o.linha === l);
+                // Várias autopeças parceiras: mostra a oferta mais barata de cada linha, com o nome da loja.
+                const peca = opcoes.filter((o) => o.linha === l && o.estoque > 0).sort((a, b) => a.preco - b.preco)[0] ?? opcoes.find((o) => o.linha === l);
+                const ofertas = opcoes.filter((o) => o.linha === l).length;
                 return (
                   <div key={l} className={`rounded-lg border p-3 ${peca ? "border-borda" : "border-dashed border-borda opacity-50"}`}>
                     <div className="text-xs font-semibold uppercase tracking-wide text-texto-suave">{LINHAS_PECA[l].nome}</div>
@@ -43,7 +45,7 @@ export default async function ComprasPage(props: PageProps<"/prestador/compras">
                         <div className="mt-1 text-lg font-bold text-primaria">{moeda(peca.preco)}</div>
                         <div className="text-xs text-texto-suave">{peca.marca} · {peca.codigo}</div>
                         <div className="text-xs text-texto-suave">garantia {peca.garantia_meses} m · prazo {peca.prazo_dias} d · estoque {peca.estoque}</div>
-                        <div className="text-xs text-texto-suave">AutoPeças Central</div>
+                        <div className="text-xs text-texto-suave">{obterPrestador(peca.autopeca_id)?.nome ?? "Autopeça parceira"}{ofertas > 1 ? ` · menor de ${ofertas} ofertas` : ""}</div>
                         <form action={pedirPeca} className="mt-2 flex gap-1">
                           <input type="hidden" name="peca_id" value={peca.id} />
                           <input name="quantidade" type="number" min={1} defaultValue={1} className="w-14 rounded border border-borda bg-superficie-2 px-1 py-1 text-xs" />

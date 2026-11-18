@@ -83,7 +83,15 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
         <button className="rounded-lg bg-primaria px-5 py-2 text-sm font-bold text-primaria-texto hover:bg-primaria-escura">🔍 Buscar</button>
       </form>
 
-      {q && sugestoes.length === 0 && (
+      {q && !servico && /insulfil|pelicula|fume|vidro escuro/i.test(q.normalize("NFD").replace(/[̀-ͯ]/g, "")) && (
+        <div className="mb-6 rounded-xl border border-primaria/40 bg-primaria/10 p-4">
+          <div className="mb-2 text-sm font-semibold">Entendi que você pode precisar de:</div>
+          <Link href={linkCom({ categoria: "som_insulfilm", servico: undefined })} className="rounded-lg border border-borda bg-superficie px-3 py-1.5 text-sm hover:border-primaria">
+            Insulfilm (película nos vidros) <span className="text-xs text-texto-suave">· {CATEGORIAS.som_insulfilm}</span>
+          </Link>
+        </div>
+      )}
+      {q && sugestoes.length === 0 && !/insulfil|pelicula|fume|vidro escuro/i.test(q.normalize("NFD").replace(/[̀-ͯ]/g, "")) && (
         <Vazio>Nada encontrado para “{q}”</Vazio>
       )}
       {q && sugestoes.length > 1 && !servico && (

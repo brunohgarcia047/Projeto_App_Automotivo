@@ -22,6 +22,8 @@ import {
   criarOSEmergencia,
   criarOSGarantia,
   criarVeiculo,
+  placaEmUso,
+  anuncioAtivoDoVeiculo,
   criarVistoria,
   ehFavorito,
   enviarMensagem,
@@ -51,6 +53,11 @@ function linhaValida(v: unknown): LinhaPeca {
   return (s in LINHAS_PECA ? s : "primeira") as LinhaPeca;
 }
 
+// Agendar no passado não faz sentido: a data precisa ser hoje ou depois.
+function dataPassada(d: string): boolean {
+  return d < new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10); // horário de Brasília
+}
+
 export async function cadastrarVeiculo(formData: FormData) {
   const s = await exigirSessao("cliente");
   const placa = String(formData.get("placa") ?? "").trim();
@@ -61,6 +68,7 @@ export async function cadastrarVeiculo(formData: FormData) {
   const porteBruto = String(formData.get("porte") ?? "hatch");
   const porte = (porteBruto in PORTES ? porteBruto : "hatch") as Porte;
   if (!placa || !marca || !modelo || !ano) redirect("/cliente/veiculos/novo?erro=Preencha+todos+os+campos");
+  if (placaEmUso(placa)) redirect("/cliente/veiculos/novo?erro=Esta+placa+ja+esta+cadastrada+no+app");
   const id = criarVeiculo({
     cliente_id: s.id,
     placa,
@@ -167,7 +175,7 @@ export async function solicitarServico(formData: FormData) {
   const linha = linhaValida(formData.get("linha"));
   const v = obterVeiculo(veiculoId);
   if (!v || v.cliente_id !== s.id) redirect("/cliente");
-  if (!dataAgendada) redirect(`/cliente/prestadores/${prestadorId}?erro=Escolha+uma+data`);
+  if (!dataAgendada || dataPassada(dataAgendada)) redirect(`/cliente/prestadores/${prestadorId}?erro=Escolha+uma+data+a+partir+de+hoje`);
   // Oficina própria de frotista: o pedido entra na fila do mecânico (só veículos da frota).
   const alvo = obterPrestador(prestadorId);
   if (alvo?.frotista_id) {
@@ -202,7 +210,7 @@ export async function solicitarInsulfilm(formData: FormData) {
   const v = obterVeiculo(veiculoId);
   const prestador = obterPrestador(prestadorId);
   if (!v || v.cliente_id !== s.id || !prestador) redirect("/cliente");
-  if (!dataAgendada) redirect(`/cliente/prestadores/${prestadorId}?erro=Escolha+uma+data`);
+  if (!dataAgendada || dataPassada(dataAgendada)) redirect(`/cliente/prestadores/${prestadorId}?erro=Escolha+uma+data+a+partir+de+hoje`);
   if (areas.length === 0) redirect(`/cliente/prestadores/${prestadorId}?erro=Escolha+pelo+menos+uma+area`);
   const calc = calcularInsulfilm(v.porte, areas, peliculaId);
   const itens: ItemOrcamento[] = calc.itens.map((i) => ({
@@ -242,7 +250,7 @@ export async function solicitarServicoPersonalizado(formData: FormData) {
   const cat = sv ? obterCategoriaPersonalizada(sv.categoria_id) : undefined;
   const v = obterVeiculo(veiculoId);
   if (!sv || !cat || cat.status !== "aprovado" || !v || v.cliente_id !== s.id) redirect("/cliente");
-  if (!dataAgendada) redirect(`/cliente/outros/${cat.id}?erro=Escolha+uma+data`);
+  if (!dataAgendada || dataPassada(dataAgendada)) redirect(`/cliente/outros/${cat.id}?erro=Escolha+uma+data+a+partir+de+hoje`);
   const itens =
     sv.tipo_preco === "fixo"
       ? [itemValorFechado(0, `${sv.nome} (preço fixo)`, sv.preco, sv.incluido)]
@@ -290,7 +298,7 @@ export async function comprarPromocaoAction(formData: FormData) {
   const dataAgendada = String(formData.get("data_agendada") ?? "");
   const v = obterVeiculo(veiculoId);
   if (!v || v.cliente_id !== s.id) redirect("/cliente");
-  if (!dataAgendada) redirect(`/cliente/promocoes?erro=Escolha+uma+data`);
+  if (!dataAgendada || dataPassada(dataAgendada)) redirect(`/cliente/promocoes?erro=Escolha+uma+data+a+partir+de+hoje`);
   const osId = comprarPromocao(campanhaId, s.id, veiculoId, dataAgendada);
   if (!osId) redirect("/cliente/promocoes?erro=Promocao+indisponivel+ou+esgotada");
   redirect(`/cliente/os/${osId}?criada=1`);
@@ -397,7 +405,7 @@ export async function acionarGarantia(formData: FormData) {
   const dataAgendada = String(formData.get("data_agendada") ?? "");
   const os = obterOS(osId);
   if (!os || os.cliente_id !== s.id || os.status !== "concluida") redirect("/cliente");
-  if (!descricao || !dataAgendada) redirect(`/cliente/os/${osId}?erro=Descreva+o+problema+e+escolha+a+data`);
+  if (!descricao || !dataAgendada || dataPassada(dataAgendada)) redirect(`/cliente/os/${osId}?erro=Descreva+o+problema+e+escolha+a+data`);
   const nova = criarOSGarantia(os, descricao, dataAgendada);
   redirect(`/cliente/os/${nova}?criada=1`);
 }
@@ -427,7 +435,7 @@ export async function escolherProposta(formData: FormData) {
   const chamadaId = Number(formData.get("chamada_id"));
   const propostaId = Number(formData.get("proposta_id"));
   const dataAgendada = String(formData.get("data_agendada") ?? "");
-  if (!dataAgendada) redirect(`/cliente/chamadas/${chamadaId}?erro=Escolha+uma+data`);
+  if (!dataAgendada || dataPassada(dataAgendada)) redirect(`/cliente/chamadas/${chamadaId}?erro=Escolha+uma+data+a+partir+de+hoje`);
   const osId = aceitarProposta(chamadaId, propostaId, dataAgendada);
   if (!osId) redirect(`/cliente/chamadas/${chamadaId}?erro=Proposta+invalida`);
   const os = obterOS(osId);
@@ -447,7 +455,7 @@ export async function pedirLaudo(formData: FormData) {
   // Vistoria condicionada pode ser pedida pelo comprador para carro de outro.
   if (!v || !p || p.categoria !== "vistoria") redirect("/cliente");
   if (tipo !== "condicionada" && v.cliente_id !== s.id) redirect("/cliente");
-  if (!dataAgendada) redirect(`/cliente/veiculos/${veiculoId}?erro=Escolha+a+data`);
+  if (!dataAgendada || dataPassada(dataAgendada)) redirect(`/cliente/veiculos/${veiculoId}?erro=Escolha+a+data+a+partir+de+hoje`);
   solicitarLaudo({ veiculo_id: veiculoId, prestador_id: prestadorId, tipo, solicitante_id: s.id, data_agendada: dataAgendada });
   const voltar = String(formData.get("voltar") ?? `/cliente/veiculos/${veiculoId}`);
   revalidatePath(voltar);
@@ -463,6 +471,7 @@ export async function publicarAnuncio(formData: FormData) {
   const v = obterVeiculo(veiculoId);
   if (!v || v.cliente_id !== s.id) redirect("/cliente/vender");
   if (!(preco > 0)) redirect("/cliente/vender?erro=Informe+o+preco");
+  if (anuncioAtivoDoVeiculo(veiculoId)) redirect("/cliente/vender?erro=Este+carro+ja+tem+um+anuncio+ativo");
   const defeitos = formData.getAll("defeito").map(String);
   const id = criarAnuncio({ veiculo_id: veiculoId, vendedor_id: s.id, preco, defeitos, descricao, fotos_padrao: formData.get("fotos_padrao") === "on" });
   redirect(`/cliente/anuncios/${id}?criado=1`);
@@ -485,7 +494,13 @@ export async function enviarMensagemAnuncio(formData: FormData) {
   const a = obterAnuncio(id);
   if (!a || a.status !== "ativo") redirect("/cliente/anuncios");
   if (!texto && !proposta) redirect(`/cliente/anuncios/${id}?erro=Escreva+uma+mensagem+ou+proposta`);
-  enviarMensagem(id, s.id, texto, proposta);
+  // Conversa privada: o comprador fala com o vendedor; o vendedor responde a um interessado que já escreveu.
+  let para = a.vendedor_id;
+  if (s.id === a.vendedor_id) {
+    para = Number(formData.get("para")) || 0;
+    if (!a.mensagens.some((m) => m.de_cliente_id === para)) redirect(`/cliente/anuncios/${id}?erro=Escolha+o+interessado+que+vai+receber+a+resposta`);
+  }
+  enviarMensagem(id, s.id, texto, proposta, para);
   revalidatePath(`/cliente/anuncios/${id}`);
   redirect(`/cliente/anuncios/${id}`);
 }

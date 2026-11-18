@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { listarChamadasAbertas, obterCliente, obterPrestador } from "@/lib/repo";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { distanciaKm } from "@/lib/geo";
 import { dataHoraBr } from "@/lib/orcamento";
 import { Cartao, Etiqueta, Titulo, Vazio } from "@/components/ui";
 
 export default async function ChamadasPrestadorPage() {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const p = obterPrestador(s.id)!;
   const chamadas = listarChamadasAbertas();
   return (

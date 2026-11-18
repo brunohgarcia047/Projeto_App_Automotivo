@@ -2,7 +2,7 @@ import Link from "next/link";
 import { novaContaPagar, pagarContaAction } from "@/actions/prestador";
 import { diaMaisFraco, resumoFinanceiro } from "@/lib/repo";
 import { obterConfig } from "@/lib/db";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirFinanceiro } from "@/lib/sessao";
 import { dataBr, moeda } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Estatistica, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
 import { Tabela } from "@/components/Tabela";
@@ -10,7 +10,7 @@ import { Tabela } from "@/components/Tabela";
 const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 export default async function FinanceiroPage(props: PageProps<"/prestador/financeiro">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirFinanceiro();
   const sp = await props.searchParams;
   const r = resumoFinanceiro(s.id);
   const cfg = obterConfig();

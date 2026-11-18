@@ -1,12 +1,12 @@
 import { concluirParceiroAction, orcamentoParceiroAction } from "@/actions/locacao";
 import { listarTarefasDoParceiro } from "@/lib/frota";
-import { exigirSessao } from "@/lib/sessao";
+import { exigirDono } from "@/lib/sessao";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Titulo, Vazio, classeInput } from "@/components/ui";
 
 // Trabalhos encaminhados por frotistas (locadora, órgão público ou empresa) a esta oficina ou lavação parceira.
 export default async function FrotasPrestadorPage(props: PageProps<"/prestador/frotas">) {
-  const s = await exigirSessao("prestador");
+  const s = await exigirDono();
   const sp = await props.searchParams;
   const tarefas = listarTarefasDoParceiro(s.id);
   return (
