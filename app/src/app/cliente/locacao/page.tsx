@@ -29,7 +29,7 @@ import { obterCliente } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
 import { dataBr, moeda } from "@/lib/orcamento";
 import { STATUS_PAGAMENTO_LABEL, STATUS_VEICULO_LABEL } from "@/lib/frota-tipos";
-import { ChecklistFrota, ParVistoriasFrota } from "@/components/VistoriaFrota";
+import { ChecklistFrota, ParVistoriasFrota } from "@/components/Vistoria";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function LocacaoClientePage(props: PageProps<"/cliente/locacao">) {

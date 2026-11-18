@@ -30,7 +30,8 @@ import { exigirFrota } from "@/lib/sessao-frota";
 import { dataBr, dataHoraBr, moeda } from "@/lib/orcamento";
 import { STATUS_VEICULO_COR, STATUS_VEICULO_LABEL, TIPO_TAREFA_LABEL, TIPO_VINCULO_LABEL, TIPO_VISTORIA_FROTA_LABEL, type TipoVinculo } from "@/lib/frota-tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
-import { ChecklistFrota, ParVistoriasFrota } from "@/components/VistoriaFrota";
+import { ChecklistFrota, ParVistoriasFrota } from "@/components/Vistoria";
+import { Tabela } from "@/components/Tabela";
 
 export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos/[id]">) {
   const ctx = await exigirFrota({ modulo: "inventario" });
@@ -182,9 +183,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
           <Cartao>
             <Subtitulo>Manutenções concluídas</Subtitulo>
             {prontuario.length === 0 ? <Vazio>Nenhuma manutenção concluída.</Vazio> : (
-              <table className="w-full text-sm">
-                <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Data</th><th className="py-1">Km</th><th className="py-1">Serviço</th><th className="py-1">Peças</th><th className="py-1 text-right">Dias parado</th>{ctx.perm.financeiro && <th className="py-1 text-right">Custo</th>}</tr></thead>
-                <tbody className="divide-y divide-borda">
+              <Tabela colunas={["Data", "Km", "Serviço", "Peças", ["Dias parado", "d"], ctx.perm.financeiro && ["Custo", "d"]]}>
                   {prontuario.map((l) => (
                     <tr key={l.tarefa.id}>
                       <td className="py-2">{dataBr(l.tarefa.concluido_em ?? "")}</td>
@@ -195,8 +194,7 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
                       {ctx.perm.financeiro && <td className="py-2 text-right">{moeda(l.custo)}</td>}
                     </tr>
                   ))}
-                </tbody>
-              </table>
+                </Tabela>
             )}
           </Cartao>
         </div>

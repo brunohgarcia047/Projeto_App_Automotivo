@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { lerChecklist } from "@/lib/checklist";
 import { definirSenhaUsuarioFrota } from "@/lib/acesso";
 import { revalidatePath } from "next/cache";
 import { exigirFrota } from "@/lib/sessao-frota";
@@ -37,12 +38,6 @@ import {
 import { criarItemEstoque, movimentarEstoque, obterItemEstoque, obterPeca } from "@/lib/repo";
 import { ITENS_VISTORIA_FROTA, type PapelFrota, type StatusVeiculoFrota, type TipoTarefa, type TipoVinculo } from "@/lib/frota-tipos";
 
-function lerChecklist(f: FormData): Record<string, boolean> {
-  const c: Record<string, boolean> = {};
-  for (const [k] of ITENS_VISTORIA_FROTA) c[k] = f.get(k) === "on";
-  return c;
-}
-
 async function veiculoDoFrotista(id: number) {
   const ctx = await exigirFrota();
   const v = obterVeiculoFrota(id);
@@ -76,7 +71,7 @@ export async function cadastrarVeiculoFrota(formData: FormData) {
     ctx.usuario.nome
   );
   // vistoria de entrada com fotos e documentos do veículo
-  criarVistoriaFrota({ veiculo_id: id, vinculo_id: null, tipo: "entrada", autor: ctx.usuario.nome, checklist: lerChecklist(formData), km: Number(formData.get("km")) || 0, observacoes: String(formData.get("observacoes") ?? "").trim() });
+  criarVistoriaFrota({ veiculo_id: id, vinculo_id: null, tipo: "entrada", autor: ctx.usuario.nome, checklist: lerChecklist(formData, ITENS_VISTORIA_FROTA), km: Number(formData.get("km")) || 0, observacoes: String(formData.get("observacoes") ?? "").trim() });
   anexarDocumento({ frotista_id: ctx.frota.id, dono_tipo: "veiculo", dono_id: id, tipo: "CRLV", nome_arquivo: `crlv-${placa.toLowerCase()}.pdf` });
   redirect(`/frota/veiculos/${id}?novo=1`);
 }
@@ -136,7 +131,7 @@ export async function registrarVistoriaVinculo(formData: FormData) {
     vinculo_id: vin?.id ?? null,
     tipo,
     autor: ctx.usuario.nome,
-    checklist: lerChecklist(formData),
+    checklist: lerChecklist(formData, ITENS_VISTORIA_FROTA),
     km: Number(formData.get("km")) || v.km_atual,
     observacoes: String(formData.get("observacoes") ?? "").trim(),
     video: formData.get("video") === "on",

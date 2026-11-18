@@ -2,9 +2,11 @@ import Link from "next/link";
 import { listarTodasOS, resumoAdmin } from "@/lib/repo";
 import { obterConfig } from "@/lib/db";
 import { funilOS, saudeOperacao } from "@/lib/admin-analise";
-import { calcularOrcamento, dataBr, moeda } from "@/lib/orcamento";
+import { calcularOrcamento, dataBr } from "@/lib/orcamento";
+import { moeda, pct } from "@/lib/formatos";
 import { PAGAMENTO_LABEL, STATUS_LABEL, TIPO_OS_LABEL, type StatusOS } from "@/lib/tipos";
 import { Cartao, Estatistica, Etiqueta, EtiquetaStatus, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function AdminHome(props: PageProps<"/admin">) {
   const sp = await props.searchParams;
@@ -26,7 +28,6 @@ export default async function AdminHome(props: PageProps<"/admin">) {
   const status = typeof sp.status === "string" && sp.status in STATUS_LABEL ? (sp.status as StatusOS) : "";
   const q = typeof sp.q === "string" ? sp.q.trim().toLowerCase() : "";
   const ordens = todas.filter((o) => (!status || o.status === status) && (!q || `${o.id} ${o.cliente.nome} ${o.prestador.nome} ${o.servico?.nome ?? o.descricao}`.toLowerCase().includes(q)));
-  const pct = (v: number) => `${(v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
 
   return (
     <>
@@ -95,11 +96,7 @@ export default async function AdminHome(props: PageProps<"/admin">) {
           {(status || q) && <Link href="/admin" className="self-center text-sm text-primaria hover:underline">Limpar</Link>}
         </form>
         <Cartao>
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-texto-suave">
-              <tr><th className="py-1">OS</th><th className="py-1">Cliente</th><th className="py-1">Prestador</th><th className="py-1">Serviço</th><th className="py-1">Tipo</th><th className="py-1">Data</th><th className="py-1">Pagamento</th><th className="py-1">Status</th><th className="py-1 text-right">Total</th></tr>
-            </thead>
-            <tbody className="divide-y divide-borda">
+          <Tabela colunas={["OS", "Cliente", "Prestador", "Serviço", "Tipo", "Data", "Pagamento", "Status", ["Total", "d"]]}>
               {ordens.length === 0 && <tr><td colSpan={9} className="py-6 text-center text-texto-suave">Nenhuma OS encontrada</td></tr>}
               {ordens.map((o) => {
                 const total = calcularOrcamento(o.itens, o.prestador.valor_hora, o.origem, { desconto: o.desconto }).total;
@@ -117,8 +114,7 @@ export default async function AdminHome(props: PageProps<"/admin">) {
                   </tr>
                 );
               })}
-            </tbody>
-          </table>
+            </Tabela>
         </Cartao>
       </div>
     </>

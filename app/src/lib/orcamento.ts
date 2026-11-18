@@ -66,9 +66,7 @@ export function precoPecaCliente(preco: number, origem: "app" | "qr" = "app"): n
   return preco * (1 + CONFIG_ORCAMENTO.margemPecaOficina) * (1 + taxa);
 }
 
-export function moeda(v: number): string {
-  return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
+export { moeda } from "./formatos";
 
 export function dataBr(iso: string): string {
   if (!iso) return "";

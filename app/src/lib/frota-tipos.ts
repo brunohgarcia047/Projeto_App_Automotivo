@@ -128,15 +128,7 @@ export const TIPO_VISTORIA_FROTA_LABEL: Record<TipoVistoriaFrota, string> = {
   turno_entrega: "Entrega do turno",
 };
 
-export const ITENS_VISTORIA_FROTA: [string, string][] = [
-  ["frente_ok", "Frente sem avarias"],
-  ["tras_ok", "Traseira sem avarias"],
-  ["lado_esq_ok", "Lado esquerdo sem avarias"],
-  ["lado_dir_ok", "Lado direito sem avarias"],
-  ["pneus_ok", "Pneus em bom estado"],
-  ["interior_ok", "Interior sem danos"],
-  ["painel_ok", "Painel fotografado (km e luzes)"],
-];
+export { ITENS_VISTORIA_FROTA } from "./vistoria-itens";
 
 export type StatusPagamento = "vermelho" | "amarelo" | "verde";
 

@@ -4,6 +4,7 @@ import { exigirSessao } from "@/lib/sessao";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { LINHAS_PECA, type LinhaPeca } from "@/lib/tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function EstoquePage(props: PageProps<"/prestador/estoque">) {
   const s = await exigirSessao("prestador");
@@ -40,11 +41,7 @@ export default async function EstoquePage(props: PageProps<"/prestador/estoque">
               <Vazio>Nenhum item.</Vazio>
             ) : (
               <form action={fecharInventario}>
-                <table className="w-full text-sm">
-                  <thead className="text-left text-xs text-texto-suave">
-                    <tr><th className="py-1">Item</th><th className="py-1">Linha</th><th className="py-1 text-right">Qtd</th><th className="py-1 text-right">Custo</th><th className="py-1 text-right">Venda</th><th className="py-1 text-right">Contagem</th></tr>
-                  </thead>
-                  <tbody className="divide-y divide-borda">
+                <Tabela colunas={["Item", "Linha", ["Qtd", "d"], ["Custo", "d"], ["Venda", "d"], ["Contagem", "d"]]}>
                     {itens.map((i) => (
                       <tr key={i.id} className={i.quantidade <= i.minimo ? "bg-red-500/10" : ""}>
                         <td className="py-2"><div>{i.nome}</div><div className="text-xs text-texto-suave">{i.codigo} · {i.marca}</div></td>
@@ -55,8 +52,7 @@ export default async function EstoquePage(props: PageProps<"/prestador/estoque">
                         <td className="py-2 text-right"><input name={`contagem_${i.id}`} type="number" step="0.5" min={0} className="w-20 rounded border border-borda bg-superficie-2 px-2 py-1 text-right text-xs" placeholder={String(i.quantidade)} /></td>
                       </tr>
                     ))}
-                  </tbody>
-                </table>
+                  </Tabela>
                 <div className="mt-3 flex items-center justify-between">
                   <Botao variante="secundario">Fechar inventário</Botao>
                 </div>

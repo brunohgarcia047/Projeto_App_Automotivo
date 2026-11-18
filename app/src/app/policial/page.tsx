@@ -3,7 +3,7 @@ import { obterFrotista, vinculoAtual } from "@/lib/frota";
 import { TIPO_PROBLEMA_LABEL, viaturaDoPolicial, type TipoProblema } from "@/lib/frota-pm";
 import { exigirPolicial } from "@/lib/sessao-frota";
 import { dataHoraBr } from "@/lib/orcamento";
-import { ChecklistFrota } from "@/components/VistoriaFrota";
+import { ChecklistFrota } from "@/components/Vistoria";
 import { Aviso, Botao, Campo, Cartao, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 // Tela do policial: bem simples. Retirar viatura (QR code), relatar problema, botão PANE e entregar viatura.

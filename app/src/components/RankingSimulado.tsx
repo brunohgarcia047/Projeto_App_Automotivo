@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Cartao } from "./ui";
+import { Tabela } from "./Tabela";
 
 export interface LinhaRanking {
   id: number;
@@ -49,9 +50,7 @@ export function RankingSimulado({ linhas, pesosAtuais }: { linhas: LinhaRanking[
           </label>
         ))}
       </div>
-      <table className="w-full text-sm">
-        <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">#</th><th className="py-1">Prestador</th><th className="py-1">Categoria</th><th className="py-1 text-right">Pontos atuais</th><th className="py-1 text-right">Pontos simulados</th><th className="py-1 text-right">Posição</th></tr></thead>
-        <tbody className="divide-y divide-borda">
+      <Tabela colunas={["#", "Prestador", "Categoria", ["Pontos atuais", "d"], ["Pontos simulados", "d"], ["Posição", "d"]]}>
           {lista.map((l) => (
             <tr key={l.id}>
               <td className="py-2">{l.pos}</td>
@@ -62,8 +61,7 @@ export function RankingSimulado({ linhas, pesosAtuais }: { linhas: LinhaRanking[
               <td className={`py-2 text-right text-xs font-semibold ${l.delta > 0 ? "text-emerald-700" : l.delta < 0 ? "text-red-600" : "text-texto-suave"}`}>{l.delta > 0 ? `▲ ${l.delta}` : l.delta < 0 ? `▼ ${-l.delta}` : "="}</td>
             </tr>
           ))}
-        </tbody>
-      </table>
+        </Tabela>
     </Cartao>
   );
 }

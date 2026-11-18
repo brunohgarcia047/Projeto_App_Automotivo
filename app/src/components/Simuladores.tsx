@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { moeda } from "@/lib/formatos";
 import { Cartao, classeInput } from "./ui";
-
-const moeda = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 // Simuladores só de leitura: usam as regras que já estão salvas e não alteram nada.
 export function SimuladorOS({ margemPeca, taxaApp, taxaIndicacao }: { margemPeca: number; taxaApp: number; taxaIndicacao: number }) {

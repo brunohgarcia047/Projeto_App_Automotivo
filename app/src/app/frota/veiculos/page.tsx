@@ -5,7 +5,8 @@ import { exigirFrota } from "@/lib/sessao-frota";
 import { moeda } from "@/lib/orcamento";
 import { STATUS_VEICULO_COR, STATUS_VEICULO_LABEL, type StatusVeiculoFrota } from "@/lib/frota-tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
-import { ChecklistFrota } from "@/components/VistoriaFrota";
+import { ChecklistFrota } from "@/components/Vistoria";
+import { Tabela } from "@/components/Tabela";
 
 export default async function VeiculosFrotaPage(props: PageProps<"/frota/veiculos">) {
   const ctx = await exigirFrota({ modulo: "inventario" });
@@ -30,11 +31,7 @@ export default async function VeiculosFrotaPage(props: PageProps<"/frota/veiculo
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Cartao>
-            <table className="w-full text-sm">
-              <thead className="text-left text-xs text-texto-suave">
-                <tr><th className="py-1">Placa</th><th className="py-1">Veículo</th><th className="py-1 text-right">Km</th><th className="py-1">Status</th><th className="py-1">Com quem</th>{ctx.perm.financeiro && <th className="py-1 text-right">Custo total</th>}</tr>
-              </thead>
-              <tbody className="divide-y divide-borda">
+            <Tabela colunas={["Placa", "Veículo", ["Km", "d"], "Status", "Com quem", ctx.perm.financeiro && ["Custo total", "d"]]}>
                 {veiculos.map((v) => {
                   const vin = vinculoAtual(v.id);
                   const c = custoDe(v.id);
@@ -51,8 +48,7 @@ export default async function VeiculosFrotaPage(props: PageProps<"/frota/veiculo
                     </tr>
                   );
                 })}
-              </tbody>
-            </table>
+              </Tabela>
           </Cartao>
         </div>
 

@@ -6,6 +6,7 @@ import { dataBr, moeda } from "@/lib/orcamento";
 import { STATUS_PAGAMENTO_LABEL } from "@/lib/frota-tipos";
 import { ABAS_LOCACAO, SubNav } from "@/components/SubNav";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function PagamentosPage(props: PageProps<"/frota/locacao/pagamentos">) {
   const ctx = await exigirFrota({ modulo: "locacao", permissao: "gestao" });
@@ -20,9 +21,7 @@ export default async function PagamentosPage(props: PageProps<"/frota/locacao/pa
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/pagamentos" />
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       <Cartao>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Semana</th><th className="py-1">Motorista</th><th className="py-1">Carro</th><th className="py-1 text-right">Valor</th><th className="py-1">Situação</th><th className="py-1">Comprovante</th><th></th></tr></thead>
-          <tbody className="divide-y divide-borda">
+        <Tabela colunas={["Semana", "Motorista", "Carro", ["Valor", "d"], "Situação", "Comprovante", ""]}>
             {lista.map((p) => (
               <tr key={p.id} className={p.status === "vermelho" && p.atrasado ? "bg-red-500/10" : ""}>
                 <td className="py-2">{dataBr(p.vencimento)}</td>
@@ -47,8 +46,7 @@ export default async function PagamentosPage(props: PageProps<"/frota/locacao/pa
                 </td>
               </tr>
             ))}
-          </tbody>
-        </table>
+          </Tabela>
       </Cartao>
     </>
   );

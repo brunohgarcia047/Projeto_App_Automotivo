@@ -19,6 +19,7 @@ import { AREAS_INSULFILM, PELICULAS, type AreaInsulfilm } from "@/lib/insulfilm"
 import { CATEGORIAS, CATEGORIAS_FLUXO_OFICINA, LINHAS_PECA, LINHA_PADRAO, PORTES, TIPO_LAUDO_LABEL, type LinhaPeca, type TipoLaudo } from "@/lib/tipos";
 import { SeletorLinha } from "@/components/SeletorLinha";
 import { Aviso, Botao, Campo, Cartao, Estrelas, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function PrestadorPage(props: PageProps<"/cliente/prestadores/[id]">) {
   const s = await exigirSessao("cliente");
@@ -108,15 +109,7 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
           {servicos.length > 0 && !ehPosto && (
             <Cartao>
               <Subtitulo>{ehLataria ? "Pequenos reparos (preço tabelado)" : ehDespachante || ehVistoria ? "Tabela de preços" : "Serviços de catálogo (tempo padrão, diagnóstico incluso)"}</Subtitulo>
-              <table className="w-full text-sm">
-                <thead className="text-left text-xs text-texto-suave">
-                  <tr>
-                    <th className="py-1">Serviço</th>
-                    <th className="py-1">Tempo</th>
-                    <th className="py-1 text-right">{ehDespachante || ehVistoria ? "Preço" : `Estimativa (${LINHAS_PECA[linha].nome.toLowerCase()})`}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-borda">
+              <Tabela colunas={["Serviço", "Tempo", [ehDespachante || ehVistoria ? "Preço" : `Estimativa (${LINHAS_PECA[linha].nome.toLowerCase()})`, "d"]]}>
                   {servicos.map((sv) => (
                     <tr key={sv.id} className={servicoPre === sv.id ? "bg-primaria/10" : ""}>
                       <td className="py-2">
@@ -127,8 +120,7 @@ export default async function PrestadorPage(props: PageProps<"/cliente/prestador
                       <td className="py-2 text-right">{moeda(estimarServico(sv, linha, prestador.valor_hora, "app"))}</td>
                     </tr>
                   ))}
-                </tbody>
-              </table>
+                </Tabela>
               <p className="mt-2 text-xs text-texto-suave">
                 {ehDespachante || ehVistoria ? "Preço fixo mais a taxa do app." : "Estimativa com peças da autopeça parceira na linha escolhida, margem da oficina e taxa do app. O valor final é confirmado pelo mecânico."}
               </p>

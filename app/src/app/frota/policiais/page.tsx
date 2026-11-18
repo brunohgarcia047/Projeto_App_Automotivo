@@ -3,6 +3,7 @@ import { listarPoliciais } from "@/lib/frota-pm";
 import { exigirFrota } from "@/lib/sessao-frota";
 import { dataHoraBr } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function PoliciaisPage(props: PageProps<"/frota/policiais">) {
   const ctx = await exigirFrota({ modulo: "turno" });
@@ -19,9 +20,7 @@ export default async function PoliciaisPage(props: PageProps<"/frota/policiais">
       {ignorados.length > 0 && <Aviso tipo="info">Ignorados: {ignorados.join("; ")}</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <Cartao className="lg:col-span-2">
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Nome</th><th className="py-1">Registro</th><th className="py-1">CPF</th><th className="py-1">Acesso PM</th><th></th></tr></thead>
-            <tbody className="divide-y divide-borda">
+          <Tabela colunas={["Nome", "Registro", "CPF", "Acesso PM", ""]}>
               {lista.map((p) => (
                 <tr key={p.id}>
                   <td className="py-2">{p.nome}</td>
@@ -33,8 +32,7 @@ export default async function PoliciaisPage(props: PageProps<"/frota/policiais">
                   <td className="py-2 text-right">{pode && <form action={alternarPolicialAction}><input type="hidden" name="policial_id" value={p.id} /><button className="text-xs text-primaria hover:underline">{p.ativo ? "Desativar" : "Reativar"}</button></form>}</td>
                 </tr>
               ))}
-            </tbody>
-          </table>
+            </Tabela>
         </Cartao>
         {pode && (
           <Cartao>

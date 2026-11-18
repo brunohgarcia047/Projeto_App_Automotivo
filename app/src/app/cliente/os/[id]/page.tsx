@@ -16,7 +16,7 @@ import { dataBr, dataHoraBr, formatarHoras, horasEntre } from "@/lib/orcamento";
 import { MOTIVO_RECUSA_LABEL, PAGAMENTO_LABEL, TIPO_OS_LABEL } from "@/lib/tipos";
 import { TabelaOrcamento } from "@/components/Orcamento";
 import { SeletorLinha } from "@/components/SeletorLinha";
-import { ChecklistVistoria, VistoriasLadoALado } from "@/components/Vistorias";
+import { ChecklistVistoria, VistoriasLadoALado } from "@/components/Vistoria";
 import { Aviso, Botao, Campo, Cartao, Estrelas, Etiqueta, EtiquetaStatus, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function OSClientePage(props: PageProps<"/cliente/os/[id]">) {

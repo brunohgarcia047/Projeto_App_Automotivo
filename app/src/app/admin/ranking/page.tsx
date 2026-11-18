@@ -4,6 +4,7 @@ import { CATEGORIAS } from "@/lib/tipos";
 import { Cartao, Estrelas, Etiqueta, Titulo } from "@/components/ui";
 import { PESOS_RANKING, fatoresRanking } from "@/lib/ranking";
 import { RankingSimulado } from "@/components/RankingSimulado";
+import { Tabela } from "@/components/Tabela";
 
 export default async function RankingAdminPage() {
   // Usa o primeiro cliente como referência de localização.
@@ -26,22 +27,7 @@ export default async function RankingAdminPage() {
         Ranking dos prestadores
       </Titulo>
       <Cartao>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-texto-suave">
-            <tr>
-              <th className="py-1">#</th>
-              <th className="py-1">Prestador</th>
-              <th className="py-1">Categoria</th>
-              <th className="py-1">Avaliação</th>
-              <th className="py-1">Distância</th>
-              <th className="py-1">Resposta</th>
-              <th className="py-1">Aceitação</th>
-              <th className="py-1">Atrasos</th>
-              <th className="py-1">Valor/h</th>
-              <th className="py-1 text-right">Pontos</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-borda">
+        <Tabela colunas={["#", "Prestador", "Categoria", "Avaliação", "Distância", "Resposta", "Aceitação", "Atrasos", "Valor/h", ["Pontos", "d"]]}>
             {lista.map((p, i) => (
               <tr key={p.id}>
                 <td className="py-2">{i + 1}</td>
@@ -59,8 +45,7 @@ export default async function RankingAdminPage() {
                 <td className="py-2 text-right font-semibold">{p.pontuacao}</td>
               </tr>
             ))}
-          </tbody>
-        </table>
+          </Tabela>
       </Cartao>
       <div className="mt-6"><RankingSimulado linhas={linhas} pesosAtuais={PESOS_RANKING} /></div>
     </>

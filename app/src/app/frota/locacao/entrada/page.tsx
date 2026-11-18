@@ -5,7 +5,7 @@ import { listarEventosStatus } from "@/lib/frota";
 import { exigirFrota } from "@/lib/sessao-frota";
 import { dataHoraBr } from "@/lib/orcamento";
 import { ABAS_LOCACAO, SubNav } from "@/components/SubNav";
-import { ChecklistFrota } from "@/components/VistoriaFrota";
+import { ChecklistFrota } from "@/components/Vistoria";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function EntradaPage(props: PageProps<"/frota/locacao/entrada">) {

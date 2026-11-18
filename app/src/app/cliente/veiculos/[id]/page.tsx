@@ -15,7 +15,7 @@ import {
 import { exigirSessao } from "@/lib/sessao";
 import { dataBr } from "@/lib/orcamento";
 import { ORIGEM_KM_LABEL, PORTES, TIPO_LAUDO_LABEL, TIPO_VISTORIA_LABEL } from "@/lib/tipos";
-import { ChecklistVistoria } from "@/components/Vistorias";
+import { ChecklistVistoria } from "@/components/Vistoria";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, EtiquetaStatus, Semaforo, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 
 export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[id]">) {

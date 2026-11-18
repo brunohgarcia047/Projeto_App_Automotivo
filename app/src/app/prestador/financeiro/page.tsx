@@ -5,6 +5,7 @@ import { obterConfig } from "@/lib/db";
 import { exigirSessao } from "@/lib/sessao";
 import { dataBr, moeda } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Estatistica, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
@@ -39,9 +40,7 @@ export default async function FinanceiroPage(props: PageProps<"/prestador/financ
             {r.aReceber.length === 0 ? (
               <p className="text-sm text-texto-suave">Nenhum valor a receber.</p>
             ) : (
-              <table className="w-full text-sm">
-                <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">OS</th><th className="py-1">Cliente</th><th className="py-1">Crédito em</th><th className="py-1 text-right">Valor</th><th></th></tr></thead>
-                <tbody className="divide-y divide-borda">
+              <Tabela colunas={["OS", "Cliente", "Crédito em", ["Valor", "d"], ""]}>
                   {r.aReceber.map((x) => (
                     <tr key={x.os.id}>
                       <td className="py-2"><Link href={`/prestador/os/${x.os.id}`} className="text-primaria hover:underline">#{x.os.id}</Link></td>
@@ -51,8 +50,7 @@ export default async function FinanceiroPage(props: PageProps<"/prestador/financ
                       <td className="py-2 text-right"><button className="rounded border border-borda px-2 py-0.5 text-xs text-texto-suave" type="button" title="Antecipação via gateway (próxima versão)">Antecipar</button></td>
                     </tr>
                   ))}
-                </tbody>
-              </table>
+                </Tabela>
             )}
           </Cartao>
 

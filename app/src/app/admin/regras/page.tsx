@@ -4,6 +4,7 @@ import { GRUPOS_CONFIG } from "@/lib/config";
 import { listarServicos } from "@/lib/repo";
 import { SimuladorGuincho, SimuladorOS } from "@/components/Simuladores";
 import { Aviso, Botao, Campo, Cartao, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function RegrasPage(props: PageProps<"/admin/regras">) {
   const sp = await props.searchParams;
@@ -41,9 +42,7 @@ export default async function RegrasPage(props: PageProps<"/admin/regras">) {
       <div className="mt-8">
         <Subtitulo>Tempos padrão por serviço</Subtitulo>
         <Cartao>
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Categoria</th><th className="py-1">Serviço</th><th className="py-1 text-right">Tempo padrão</th><th className="py-1 text-right">Preço fixo</th><th className="py-1 text-right">Intervalo</th></tr></thead>
-            <tbody className="divide-y divide-borda">
+          <Tabela colunas={["Categoria", "Serviço", ["Tempo padrão", "d"], ["Preço fixo", "d"], ["Intervalo", "d"]]}>
               {servicos.map((sv) => (
                 <tr key={sv.id}>
                   <td className="py-1 text-xs text-texto-suave">{sv.categoria}</td>
@@ -53,8 +52,7 @@ export default async function RegrasPage(props: PageProps<"/admin/regras">) {
                   <td className="py-1 text-right text-xs text-texto-suave">{sv.intervalo_km ? `${sv.intervalo_km} km` : ""}{sv.intervalo_meses ? ` / ${sv.intervalo_meses} m` : ""}</td>
                 </tr>
               ))}
-            </tbody>
-          </table>
+            </Tabela>
         </Cartao>
       </div>
     </>

@@ -3,10 +3,9 @@
 import { db } from "./db";
 import { listarDisputas, metricasQualidade, resumoAdmin, listarTodasOS, estatisticasPrestador, type OSCompleta } from "./repo";
 import { calcularOrcamento } from "./orcamento";
+import { diasDesde, idadeEmTexto } from "./formatos";
 import type { Disputa } from "./tipos";
 
-const DIA = 86400000;
-const diasDesde = (iso: string) => Math.max(0, (Date.now() - new Date(iso).getTime()) / DIA);
 
 export interface Pendencia {
   prio: 1 | 2 | 3;
@@ -25,7 +24,7 @@ export const TIPO_DISPUTA_LABEL: Record<Disputa["tipo"], string> = {
   estorno: "Estorno",
 };
 
-const idade = (d: number) => (d < 1 ? "hoje" : d < 2 ? "há 1 dia" : `há ${Math.floor(d)} dias`);
+const idade = idadeEmTexto;
 
 // Tudo o que está esperando uma ação do administrador, do mais urgente para o menos.
 export function pendenciasCentral(): Pendencia[] {

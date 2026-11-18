@@ -5,6 +5,7 @@ import { exigirFrota } from "@/lib/sessao-frota";
 import { moeda } from "@/lib/orcamento";
 import { ABAS_LOCACAO, SubNav } from "@/components/SubNav";
 import { Cartao, Etiqueta, Subtitulo, Titulo } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function LimiteKmPage() {
   const ctx = await exigirFrota({ modulo: "locacao", permissao: "gestao" });
@@ -20,9 +21,7 @@ export default async function LimiteKmPage() {
       <SubNav itens={ABAS_LOCACAO} ativo="/frota/locacao/limite-km" />
       <Cartao className="mb-6">
         <div className="mb-2 flex items-center justify-between"><Subtitulo>Excedente do mês</Subtitulo><Etiqueta cor={totalExcedente > 0 ? "red" : "green"}>total: {moeda(totalExcedente)}</Etiqueta></div>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Motorista</th><th className="py-1">Carro</th><th className="py-1 text-right">Km no mês</th><th className="py-1 text-right">Falta</th><th className="py-1 text-right">Previsão do mês</th><th className="py-1 text-right">Excedente</th><th className="py-1 text-right">A cobrar</th></tr></thead>
-          <tbody className="divide-y divide-borda">
+        <Tabela colunas={["Motorista", "Carro", ["Km no mês", "d"], ["Falta", "d"], ["Previsão do mês", "d"], ["Excedente", "d"], ["A cobrar", "d"]]}>
             {fech.map(({ contrato: c, resumo: r }) => (
               <tr key={c.id}>
                 <td className="py-2">{c.cliente.nome}</td>
@@ -34,14 +33,11 @@ export default async function LimiteKmPage() {
                 <td className="py-2 text-right font-semibold">{moeda(r.custoExcedente)}</td>
               </tr>
             ))}
-          </tbody>
-        </table>
+          </Tabela>
       </Cartao>
       <Cartao>
         <Subtitulo>Troca de óleo e obrigações</Subtitulo>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Carro</th><th className="py-1 text-right">Rodado desde a troca</th><th className="py-1">Óleo</th><th className="py-1">Km semanal</th><th className="py-1">Vistoria mensal</th></tr></thead>
-          <tbody className="divide-y divide-borda">
+        <Tabela colunas={["Carro", ["Rodado desde a troca", "d"], "Óleo", "Km semanal", "Vistoria mensal"]}>
             {veiculos.map((v) => {
               const o = alertaOleo(v, f);
               const ob = obrigacoesDoVeiculo(v.id);
@@ -55,8 +51,7 @@ export default async function LimiteKmPage() {
                 </tr>
               );
             })}
-          </tbody>
-        </table>
+          </Tabela>
       </Cartao>
     </>
   );

@@ -4,6 +4,7 @@ import { listarPlano, listarVeiculosFrota, mediaKmDia, previsoesVeiculo } from "
 import { exigirFrota } from "@/lib/sessao-frota";
 import { dataBr, moeda } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 // Preventiva pela média de km por dia. Com a preventiva antecipada ligada (órgão público),
 // a data do pedido já desconta o prazo de liberação (ex.: licitação).
@@ -24,11 +25,7 @@ export default async function PreventivaPage(props: PageProps<"/frota/preventiva
       {sp.erro && <Aviso tipo="erro">{String(sp.erro)}</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <Cartao className="lg:col-span-2">
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-texto-suave">
-              <tr><th className="py-1">Veículo</th><th className="py-1">Item</th><th className="py-1 text-right">Km alvo</th><th className="py-1 text-right">Faltam</th><th className="py-1">Previsto</th>{antecipada && <th className="py-1">Fazer o pedido até</th>}<th></th></tr>
-            </thead>
-            <tbody className="divide-y divide-borda">
+          <Tabela colunas={["Veículo", "Item", ["Km alvo", "d"], ["Faltam", "d"], "Previsto", antecipada && "Fazer o pedido até", ""]}>
               {linhas.filter((l) => l.p.dataPrevista).map(({ v, p }) => (
                 <tr key={`${v.id}-${p.item}`} className={p.situacao === "pedir_agora" ? "bg-red-500/10" : p.situacao === "em_breve" ? "bg-amber-400/10" : ""}>
                   <td className="py-2"><Link href={`/frota/veiculos/${v.id}`} className="text-primaria hover:underline">{v.placa}</Link> <span className="text-xs text-texto-suave">{v.modelo}</span></td>
@@ -40,8 +37,7 @@ export default async function PreventivaPage(props: PageProps<"/frota/preventiva
                   <td className="py-2 text-right">{p.situacao === "pedir_agora" ? <Etiqueta cor="red">{antecipada ? "pedir agora" : "agendar"}</Etiqueta> : p.situacao === "em_breve" ? <Etiqueta cor="amber">em breve</Etiqueta> : null}</td>
                 </tr>
               ))}
-            </tbody>
-          </table>
+            </Tabela>
         </Cartao>
         <div className="space-y-6">
           <Cartao>

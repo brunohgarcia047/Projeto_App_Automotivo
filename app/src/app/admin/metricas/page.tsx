@@ -1,6 +1,7 @@
 import { metricasQualidade } from "@/lib/repo";
 import { CATEGORIAS } from "@/lib/tipos";
 import { Cartao, Estrelas, Etiqueta, Titulo } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function MetricasPage() {
   const lista = metricasQualidade();
@@ -10,11 +11,7 @@ export default async function MetricasPage() {
         Métricas de qualidade
       </Titulo>
       <Cartao>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-texto-suave">
-            <tr><th className="py-1">Prestador</th><th className="py-1">Categoria</th><th className="py-1">Avaliação</th><th className="py-1">Aceitação</th><th className="py-1">Eficiência</th><th className="py-1">Retificações</th><th className="py-1">Atrasos</th><th className="py-1">Alertas</th></tr>
-          </thead>
-          <tbody className="divide-y divide-borda">
+        <Tabela colunas={["Prestador", "Categoria", "Avaliação", "Aceitação", "Eficiência", "Retificações", "Atrasos", "Alertas"]}>
             {lista.map((m) => (
               <tr key={m.prestador.id} className={m.alertas.length ? "bg-amber-400/5" : ""}>
                 <td className="py-2 font-medium">{m.prestador.nome}</td>
@@ -27,8 +24,7 @@ export default async function MetricasPage() {
                 <td className="py-2"><div className="flex flex-wrap gap-1">{m.alertas.length ? m.alertas.map((a) => <Etiqueta key={a} cor="amber">{a}</Etiqueta>) : <Etiqueta cor="green">ok</Etiqueta>}</div></td>
               </tr>
             ))}
-          </tbody>
-        </table>
+          </Tabela>
       </Cartao>
     </>
   );

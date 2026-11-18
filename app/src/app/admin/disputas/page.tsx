@@ -2,11 +2,11 @@ import Link from "next/link";
 import { resolverDisputaAction } from "@/actions/admin";
 import { listarDisputas } from "@/lib/repo";
 import { TIPO_DISPUTA_LABEL, contextoDisputa, resumoDisputas } from "@/lib/admin-analise";
-import { dataHoraBr, moeda } from "@/lib/orcamento";
+import { dataHoraBr } from "@/lib/orcamento";
+import { diasDesde, moeda, pct } from "@/lib/formatos";
 import { Aviso, Botao, Campo, Cartao, Estatistica, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
-const pct = (v: number) => `${(v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
-const dias = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
 
 export default async function DisputasPage(props: PageProps<"/admin/disputas">) {
   const sp = await props.searchParams;
@@ -40,14 +40,11 @@ export default async function DisputasPage(props: PageProps<"/admin/disputas">) 
           </Cartao>
           <Cartao>
             <Subtitulo>Por prestador</Subtitulo>
-            <table className="w-full text-sm">
-              <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Prestador</th><th className="py-1 text-right">Disputas</th><th className="py-1 text-right">Taxa</th></tr></thead>
-              <tbody className="divide-y divide-borda">
+            <Tabela colunas={["Prestador", ["Disputas", "d"], ["Taxa", "d"]]}>
                 {r.porPrestador.slice(0, 5).map((p) => (
                   <tr key={p.id}><td className="py-1.5">{p.nome}</td><td className="py-1.5 text-right">{p.n} de {p.os}</td><td className={`py-1.5 text-right font-semibold ${p.taxa > 0.05 ? "text-red-600" : ""}`}>{pct(p.taxa)}</td></tr>
                 ))}
-              </tbody>
-            </table>
+              </Tabela>
           </Cartao>
           <Cartao>
             <Subtitulo>Como terminam</Subtitulo>
@@ -75,7 +72,7 @@ export default async function DisputasPage(props: PageProps<"/admin/disputas">) 
                   <div>
                     <div className="font-semibold">{TIPO_DISPUTA_LABEL[d.tipo] ?? d.tipo} · <Link href={`/admin/os/${d.os_id}`} className="text-primaria hover:underline">OS #{d.os_id}</Link></div>
                     <div className="text-xs text-texto-suave">
-                      aberta por {d.aberta_por} · {dataHoraBr(d.criado_em)}{aberta ? ` · há ${dias(d.criado_em)} dia(s)` : ""} · {d.os.cliente.nome} × {d.os.prestador.nome} · pagamento: {d.os.pagamento}
+                      aberta por {d.aberta_por} · {dataHoraBr(d.criado_em)}{aberta ? ` · há ${Math.floor(diasDesde(d.criado_em))} dia(s)` : ""} · {d.os.cliente.nome} × {d.os.prestador.nome} · pagamento: {d.os.pagamento}
                     </div>
                     <p className="mt-1 text-sm text-texto">{d.descricao}</p>
                     <div className="mt-1 text-xs text-texto-suave">

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { lerChecklist } from "@/lib/checklist";
 import { revalidatePath } from "next/cache";
 import { exigirComando, exigirFrota, exigirPolicial } from "@/lib/sessao-frota";
 import { clientePorDocumento, definirSenhaCliente, soDigitos } from "@/lib/acesso";
@@ -20,12 +21,6 @@ import {
   type TipoProblema,
 } from "@/lib/frota-pm";
 import { ITENS_VISTORIA_FROTA } from "@/lib/frota-tipos";
-
-function check(f: FormData): Record<string, boolean> {
-  const c: Record<string, boolean> = {};
-  for (const [k] of ITENS_VISTORIA_FROTA) c[k] = f.get(k) === "on";
-  return c;
-}
 
 // O comando (sargento) cadastra; o policial recebe o convite, aceita criando a senha e passa a entrar
 // pelo login de Cliente (CPF e senha). O perfil PM aparece como uma área extra dentro do perfil dele.
@@ -56,7 +51,7 @@ const policialLogado = exigirPolicial;
 
 export async function retirarViaturaAction(formData: FormData) {
   const p = await policialLogado();
-  const r = retirarViatura({ policial: p, qr: String(formData.get("qr") ?? ""), checklist: check(formData), km: Number(formData.get("km")) || 0, observacoes: String(formData.get("observacoes") ?? "").trim() });
+  const r = retirarViatura({ policial: p, qr: String(formData.get("qr") ?? ""), checklist: lerChecklist(formData, ITENS_VISTORIA_FROTA), km: Number(formData.get("km")) || 0, observacoes: String(formData.get("observacoes") ?? "").trim() });
   if (!r.ok) redirect(`/policial?erro=${encodeURIComponent(r.erro ?? "Não foi possível retirar.")}`);
   revalidatePath("/policial");
   redirect("/policial?retirada=1");
@@ -64,7 +59,7 @@ export async function retirarViaturaAction(formData: FormData) {
 
 export async function entregarViaturaAction(formData: FormData) {
   const p = await policialLogado();
-  const r = entregarViatura({ policial: p, checklist: check(formData), km: Number(formData.get("km")) || 0, observacoes: String(formData.get("observacoes") ?? "").trim() });
+  const r = entregarViatura({ policial: p, checklist: lerChecklist(formData, ITENS_VISTORIA_FROTA), km: Number(formData.get("km")) || 0, observacoes: String(formData.get("observacoes") ?? "").trim() });
   if (!r.ok) redirect(`/policial?erro=${encodeURIComponent(r.erro ?? "Não foi possível entregar.")}`);
   revalidatePath("/policial");
   redirect("/policial?entregue=1");

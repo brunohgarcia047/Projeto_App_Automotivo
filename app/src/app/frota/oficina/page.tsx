@@ -4,6 +4,7 @@ import { listarMovimentos, listarPedidosCompra } from "@/lib/repo";
 import { exigirFrota } from "@/lib/sessao-frota";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 // Minha oficina: usa o mesmo módulo das oficinas parceiras (estoque e pedidos de peças).
 export default async function OficinaPropriaPage(props: PageProps<"/frota/oficina">) {
@@ -25,9 +26,7 @@ export default async function OficinaPropriaPage(props: PageProps<"/frota/oficin
         <div className="space-y-6 lg:col-span-2">
           <Cartao>
             <Subtitulo>Estoque</Subtitulo>
-            <table className="w-full text-sm">
-              <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Item</th><th className="py-1 text-right">Quantidade</th>{ctx.perm.financeiro && <th className="py-1 text-right">Custo</th>}<th className="py-1 text-right">Mínimo</th></tr></thead>
-              <tbody className="divide-y divide-borda">
+            <Tabela colunas={["Item", ["Quantidade", "d"], ctx.perm.financeiro && ["Custo", "d"], ["Mínimo", "d"]]}>
                 {itens.map((i) => (
                   <tr key={i.id} className={i.quantidade <= i.minimo ? "bg-red-500/10" : ""}>
                     <td className="py-2"><div>{i.nome}</div><div className="text-xs text-texto-suave">{i.codigo} · {i.marca}</div></td>
@@ -36,8 +35,7 @@ export default async function OficinaPropriaPage(props: PageProps<"/frota/oficin
                     <td className="py-2 text-right">{i.minimo}</td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </Tabela>
           </Cartao>
           <Cartao>
             <Subtitulo>Movimentar</Subtitulo>

@@ -1,6 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { lerChecklist } from "@/lib/checklist";
+import { ITENS_VISTORIA } from "@/lib/vistoria-itens";
 import { revalidatePath } from "next/cache";
 import { exigirSessao } from "@/lib/sessao";
 import {
@@ -94,14 +96,6 @@ export async function registrarKmVeiculo(formData: FormData) {
   redirect(`/cliente/veiculos/${veiculoId}`);
 }
 
-const ITENS_VISTORIA = ["frente_ok", "tras_ok", "lado_esq_ok", "lado_dir_ok", "interior_ok", "painel_ok"] as const;
-
-function lerChecklist(formData: FormData): Record<string, boolean> {
-  const checklist: Record<string, boolean> = {};
-  for (const item of ITENS_VISTORIA) checklist[item] = formData.get(item) === "on";
-  return checklist;
-}
-
 export async function registrarVistoriaInicial(formData: FormData) {
   const s = await exigirSessao("cliente");
   const veiculoId = Number(formData.get("veiculo_id"));
@@ -112,7 +106,7 @@ export async function registrarVistoriaInicial(formData: FormData) {
     tipo: "inicial",
     os_id: null,
     autor: "cliente",
-    checklist: lerChecklist(formData),
+    checklist: lerChecklist(formData, ITENS_VISTORIA),
     observacoes: String(formData.get("observacoes") ?? "").trim(),
   });
   const km = Number(formData.get("km"));
@@ -131,7 +125,7 @@ export async function registrarVistoriaChegada(formData: FormData) {
     tipo: "chegada_cliente",
     os_id: osId,
     autor: "cliente",
-    checklist: lerChecklist(formData),
+    checklist: lerChecklist(formData, ITENS_VISTORIA),
     observacoes: String(formData.get("observacoes") ?? "").trim(),
   });
   const km = Number(formData.get("km"));

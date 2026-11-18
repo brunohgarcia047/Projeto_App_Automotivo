@@ -28,7 +28,7 @@ import {
   type TipoRetificacao,
 } from "@/lib/tipos";
 import { TabelaOrcamento } from "@/components/Orcamento";
-import { ChecklistVistoria, VistoriasLadoALado } from "@/components/Vistorias";
+import { ChecklistVistoria, VistoriasLadoALado } from "@/components/Vistoria";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, EtiquetaStatus, Subtitulo, Titulo, classeInput } from "@/components/ui";
 
 export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[id]">) {

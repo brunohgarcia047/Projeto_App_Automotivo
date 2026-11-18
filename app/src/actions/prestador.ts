@@ -1,6 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { lerChecklist } from "@/lib/checklist";
+import { ITENS_VISTORIA } from "@/lib/vistoria-itens";
 import { definirSenhaFuncionario } from "@/lib/acesso";
 import { revalidatePath } from "next/cache";
 import { exigirSessao } from "@/lib/sessao";
@@ -100,13 +102,10 @@ export async function atribuirFuncionarioAction(formData: FormData) {
   voltar(osId);
 }
 
-const ITENS_VISTORIA = ["frente_ok", "tras_ok", "lado_esq_ok", "lado_dir_ok", "interior_ok", "painel_ok"] as const;
-
 export async function registrarVistoriaEntrada(formData: FormData) {
   const osId = Number(formData.get("os_id"));
   const os = await osDoPrestador(osId);
-  const checklist: Record<string, boolean> = {};
-  for (const item of ITENS_VISTORIA) checklist[item] = formData.get(item) === "on";
+  const checklist = lerChecklist(formData, ITENS_VISTORIA);
   criarVistoria({
     veiculo_id: os.veiculo_id,
     tipo: "entrada_mecanico",

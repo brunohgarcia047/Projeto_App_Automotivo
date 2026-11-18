@@ -4,7 +4,7 @@ import { carrosDisponiveis, listarContratos } from "@/lib/frota-locacao";
 import { listarContestacoes, listarParceiros, parRetiradaDevolucao, listarVistoriasFrota } from "@/lib/frota";
 import { exigirFrota } from "@/lib/sessao-frota";
 import { ABAS_LOCACAO, SubNav } from "@/components/SubNav";
-import { ChecklistFrota, ParVistoriasFrota } from "@/components/VistoriaFrota";
+import { ChecklistFrota, ParVistoriasFrota } from "@/components/Vistoria";
 import { ITENS_VISTORIA_FROTA } from "@/lib/frota-tipos";
 import { Aviso, Botao, Campo, Cartao, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
 

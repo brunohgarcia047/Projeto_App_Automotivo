@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { lerChecklist } from "@/lib/checklist";
 import { revalidatePath } from "next/cache";
 import { exigirSessao } from "@/lib/sessao";
 import { exigirFrota } from "@/lib/sessao-frota";
@@ -37,16 +38,6 @@ import { limparSessao } from "@/lib/sessao";
 import { obterCliente, obterPrestador, registrarKm } from "@/lib/repo";
 import { ITENS_VISTORIA_FROTA } from "@/lib/frota-tipos";
 
-function check(f: FormData): Record<string, boolean> {
-  const c: Record<string, boolean> = {};
-  for (const [k] of ITENS_VISTORIA_FROTA) c[k] = f.get(k) === "on";
-  return c;
-}
-function checkPrefixo(f: FormData, prefixo: string): Record<string, boolean> {
-  const c: Record<string, boolean> = {};
-  for (const [k] of ITENS_VISTORIA_FROTA) c[k] = f.get(`${prefixo}${k}`) === "on";
-  return c;
-}
 
 // =====================================================================
 // Lado da locadora (administrador)
@@ -153,7 +144,7 @@ export async function devolverAction(formData: FormData) {
   const servicos = ["lavagem", "higienizacao", "polimento"].filter((s) => formData.get(`lav_${s}`) === "on").map((s) => ({ lavagem: "Lavação", higienizacao: "Higienização", polimento: "Polimento" })[s]!);
   const parceiro = Number(formData.get("parceiro_id")) || null;
   if (lavacao === "parceiro" && !parceiro) redirect("/frota/locacao/devolucao?erro=Escolha+o+parceiro+de+lavacao");
-  const r = devolverVeiculo({ veiculo_id: veiculoId, responsavel: ctx.usuario.nome, checklist: check(formData), km: Number(formData.get("km")) || v.km_atual, observacoes: String(formData.get("observacoes") ?? "").trim(), lavacao: lavacao === "nenhuma" && servicos.length ? "aqui" : lavacao, servicosLavacao: servicos, parceiro_id: parceiro });
+  const r = devolverVeiculo({ veiculo_id: veiculoId, responsavel: ctx.usuario.nome, checklist: lerChecklist(formData, ITENS_VISTORIA_FROTA), km: Number(formData.get("km")) || v.km_atual, observacoes: String(formData.get("observacoes") ?? "").trim(), lavacao: lavacao === "nenhuma" && servicos.length ? "aqui" : lavacao, servicosLavacao: servicos, parceiro_id: parceiro });
   revalidatePath("/frota/locacao/devolucao");
   redirect(`/frota/locacao/devolucao?devolvido=${r.vistoriaId ?? ""}&veiculo=${veiculoId}`);
 }
@@ -169,8 +160,8 @@ export async function trocarVeiculoAction(formData: FormData) {
     contrato_id: contratoId,
     novo_veiculo_id: Number(formData.get("novo_veiculo_id")),
     responsavel: ctx.usuario.nome,
-    checklistDevolucao: checkPrefixo(formData, "dev_"),
-    checklistRetirada: checkPrefixo(formData, "ret_"),
+    checklistDevolucao: lerChecklist(formData, ITENS_VISTORIA_FROTA, "dev_"),
+    checklistRetirada: lerChecklist(formData, ITENS_VISTORIA_FROTA, "ret_"),
     kmDevolucao: Number(formData.get("km_devolucao")) || c.veiculo.km_atual,
     kmRetirada: Number(formData.get("km_retirada")) || 0,
     observacoes: String(formData.get("observacoes") ?? "").trim(),
@@ -246,7 +237,7 @@ export async function entradaProprietarioAction(formData: FormData) {
       proprietario: { nome: g("p_nome"), cpf: g("p_cpf") },
       procuracao: { nome: g("pr_nome"), cpf: g("pr_cpf"), placa: g("pr_placa"), renavam: g("pr_renavam") },
     },
-    checklist: check(formData),
+    checklist: lerChecklist(formData, ITENS_VISTORIA_FROTA),
     observacoes: g("observacoes"),
     responsavel: ctx.usuario.nome,
   });
@@ -315,7 +306,7 @@ export async function vistoriaMensalAction(formData: FormData) {
   if (!c) redirect("/cliente/locacao");
   const vin = vinculoAtual(c.veiculo_id);
   if (formData.get("video") !== "on") redirect("/cliente/locacao?erro=A+vistoria+mensal+exige+um+video+curto");
-  criarVistoriaFrota({ veiculo_id: c.veiculo_id, vinculo_id: vin?.id ?? null, tipo: "mensal", autor: c.cliente.nome, checklist: check(formData), km: Number(formData.get("km")) || c.veiculo.km_atual, observacoes: String(formData.get("observacoes") ?? "").trim(), confirmado_usuario: true, video: true });
+  criarVistoriaFrota({ veiculo_id: c.veiculo_id, vinculo_id: vin?.id ?? null, tipo: "mensal", autor: c.cliente.nome, checklist: lerChecklist(formData, ITENS_VISTORIA_FROTA), km: Number(formData.get("km")) || c.veiculo.km_atual, observacoes: String(formData.get("observacoes") ?? "").trim(), confirmado_usuario: true, video: true });
   revalidatePath("/cliente/locacao");
   redirect("/cliente/locacao?vistoria=1");
 }

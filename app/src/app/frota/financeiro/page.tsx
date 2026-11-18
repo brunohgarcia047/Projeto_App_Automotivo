@@ -3,6 +3,7 @@ import { custosDaFrota, listarPedidosFrota, listarFila } from "@/lib/frota";
 import { exigirFrota } from "@/lib/sessao-frota";
 import { dataHoraBr, moeda } from "@/lib/orcamento";
 import { Cartao, Estatistica, Etiqueta, Subtitulo, Titulo } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 // Financeiro do frotista: só o administrador vê (o mecânico não).
 export default async function FinanceiroFrotaPage() {
@@ -23,9 +24,7 @@ export default async function FinanceiroFrotaPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Cartao>
           <Subtitulo>Custo por veículo</Subtitulo>
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Veículo</th><th className="py-1 text-right">Custo total</th><th className="py-1 text-right">R$/km</th><th></th></tr></thead>
-            <tbody className="divide-y divide-borda">
+          <Tabela colunas={["Veículo", ["Custo total", "d"], ["R$/km", "d"], ""]}>
               {custos.map((c) => (
                 <tr key={c.veiculo.id}>
                   <td className="py-2"><Link href={`/frota/veiculos/${c.veiculo.id}`} className="text-primaria hover:underline">{c.veiculo.placa}</Link> <span className="text-xs text-texto-suave">{c.veiculo.modelo}</span></td>
@@ -34,8 +33,7 @@ export default async function FinanceiroFrotaPage() {
                   <td className="py-2 text-right">{c.gastandoDemais && <Etiqueta cor="red">gastando demais</Etiqueta>}</td>
                 </tr>
               ))}
-            </tbody>
-          </table>
+            </Tabela>
           <p className="mt-2 text-xs text-texto-suave">Sinaliza quando o custo passa da média da frota somada a {Math.round(ctx.frota.gasto_excessivo_pct * 100)}%.</p>
         </Cartao>
         <Cartao>

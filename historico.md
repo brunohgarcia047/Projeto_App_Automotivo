@@ -379,3 +379,20 @@ Pendências: os comentários de regra junto de cada função ainda não foram es
 - Fora de escopo por criar regras novas: planos pagos de oficina, MRR, preço de frota por veículo, garantia de 90 dias, etapas com prazo de disputa, patrocínio por dia. Podem virar uma etapa própria se você quiser definir essas regras.
 - Regras e comportamento de cada tela documentados em `REGRAS.md` (seção "Administrador: ferramentas de análise").
 - Testado com captura de tela de cada tela e com uma disputa de teste (removida depois).
+
+## 13. Sessão de 2026-11-18: unificação de código repetido
+
+Ponto de retorno: tag `antes-unificacao-codigo`. Nenhuma regra, tela ou função mudou; só o jeito como o código é organizado.
+
+| Item | Antes | Agora |
+|---|---|---|
+| Vistoria | 2 componentes (`Vistorias.tsx` e `VistoriaFrota.tsx`) com a lista de itens escrita 4 vezes (2 componentes e mais 2 vezes dentro de `actions/cliente.ts` e `actions/prestador.ts`) | 1 componente (`components/Vistoria.tsx`) e 1 lista (`lib/vistoria-itens.ts`). Vistoria de OS usa 6 itens; a de frota usa os mesmos e acrescenta pneus. Cartão, formulário e comparação de divergências são os mesmos nos dois casos |
+| Leitura do checklist do formulário | 5 funções iguais em 5 arquivos de ações | `lib/checklist.ts`, com prefixo opcional para a troca de veículo (`ret_`, `dev_`) |
+| Tabelas | 21 telas com a tabela e o cabeçalho copiados | `components/Tabela.tsx` (colunas, alinhamento à direita e coluna condicional). 19 tabelas convertidas; 2 sem cabeçalho ficaram como estavam |
+| Formatadores | `pct`, `moeda` e contas de dias repetidos em 5 arquivos | `lib/formatos.ts` (`moeda`, `pct`, `diasDesde`, `idadeEmTexto`) |
+
+Como usar nas próximas telas: item novo de vistoria vai em `lib/vistoria-itens.ts`; tabela nova usa `<Tabela colunas={[...]}>`; porcentagem e moeda vêm de `lib/formatos.ts`.
+
+Testes: compilação sem erros; 90 telas de todos os perfis responderam sem erro; campos de cada formulário de vistoria conferidos (OS com 6 itens, frota com 7, troca com `ret_`/`dev_`, mensal com vídeo); vistorias gravadas de verdade pelo cliente, pelo policial, pelo prestador (entrada) e pelo cliente (chegada) com os itens corretos no banco; divergência entre vistorias aparece na tela. Dados de teste removidos (banco de exemplo recriado).
+
+Pendências: ações com abertura repetida (`exigirSessao`), dois cadastros de funcionário (prestador e frotista) e 2 tabelas de vistoria no banco continuam separados de propósito (mexem em login e banco).

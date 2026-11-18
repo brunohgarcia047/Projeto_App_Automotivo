@@ -3,6 +3,7 @@ import { listarUsuariosFrota } from "@/lib/frota";
 import { exigirFrota } from "@/lib/sessao-frota";
 import { PERMISSOES, PAPEL_LABEL, type PapelFrota } from "@/lib/frota-tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 export default async function UsuariosFrotaPage(props: PageProps<"/frota/usuarios">) {
   const ctx = await exigirFrota({ permissao: "gestao" });
@@ -18,9 +19,7 @@ export default async function UsuariosFrotaPage(props: PageProps<"/frota/usuario
       {novo && <Aviso tipo="sucesso">Login criado para {novo.nome}</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
         <Cartao className="lg:col-span-2">
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Nome</th><th className="py-1">Perfil</th><th className="py-1">Vê financeiro</th><th className="py-1">Situação</th><th></th></tr></thead>
-            <tbody className="divide-y divide-borda">
+          <Tabela colunas={["Nome", "Perfil", "Vê financeiro", "Situação", ""]}>
               {usuarios.map((u) => (
                 <tr key={u.id}>
                   <td className="py-2">{u.nome}<div className="text-xs text-texto-suave">{u.cpf}</div></td>
@@ -34,8 +33,7 @@ export default async function UsuariosFrotaPage(props: PageProps<"/frota/usuario
                   </td>
                 </tr>
               ))}
-            </tbody>
-          </table>
+            </Tabela>
         </Cartao>
         <Cartao>
           <Subtitulo>Criar login</Subtitulo>

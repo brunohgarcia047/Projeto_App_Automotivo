@@ -5,6 +5,7 @@ import { proprietarioDoCliente } from "@/lib/acesso";
 import { redirect } from "next/navigation";
 import { dataBr, moeda } from "@/lib/orcamento";
 import { Cartao, Etiqueta, Subtitulo, Titulo } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 // Perfil do proprietário: só consulta. Sem localização, sem dados dos motoristas e sem dados da operação.
 export default async function MeusCarrosNaLocadora() {
@@ -30,9 +31,7 @@ export default async function MeusCarrosNaLocadora() {
         {semanas.map((w) => (
           <Cartao key={w.semana}>
             <div className="mb-2 flex items-center justify-between"><div className="font-semibold">Semana de {dataBr(w.semana)} a {dataBr(w.fim)}</div><div className="text-lg font-bold text-primaria">Líquido {moeda(w.total)}</div></div>
-            <table className="w-full text-sm">
-              <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Carro</th><th className="py-1 text-right">Aluguel da semana</th><th className="py-1 text-right">- Comissão ({Math.round(f.comissao_pct * 100)}%)</th><th className="py-1 text-right">- Manutenções</th><th className="py-1 text-right">- Taxa fixa</th><th className="py-1 text-right">Líquido</th></tr></thead>
-              <tbody className="divide-y divide-borda">
+            <Tabela colunas={["Carro", ["Aluguel da semana", "d"], [`- Comissão (${Math.round(f.comissao_pct * 100)}%)`, "d"], ["- Manutenções", "d"], ["- Taxa fixa", "d"], ["Líquido", "d"]]}>
                 {w.linhas.map((l) => (
                   <tr key={l.placa}>
                     <td className="py-2">{l.placa} <span className="text-xs text-texto-suave">{l.modelo}{!l.alugado && " · sem aluguel nesta semana"}</span></td>
@@ -43,8 +42,7 @@ export default async function MeusCarrosNaLocadora() {
                     <td className="py-2 text-right font-semibold">{moeda(l.liquido)}</td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </Tabela>
           </Cartao>
         ))}
       </div>

@@ -6,6 +6,7 @@ import { exigirFrota } from "@/lib/sessao-frota";
 import { moeda } from "@/lib/orcamento";
 import { STATUS_VEICULO_LABEL, type StatusVeiculoFrota } from "@/lib/frota-tipos";
 import { Aviso, Botao, Campo, Cartao, Estatistica, Subtitulo, Titulo, classeInput } from "@/components/ui";
+import { Tabela } from "@/components/Tabela";
 
 // Painel do comando: só consulta, sem aprovações.
 export default async function ComandoPage(props: PageProps<"/frota/comando">) {
@@ -36,9 +37,7 @@ export default async function ComandoPage(props: PageProps<"/frota/comando">) {
         <Cartao>
           <Subtitulo>Tempo parado</Subtitulo>
           {parados.length === 0 ? <p className="text-sm text-texto-suave">Nenhuma viatura parada</p> : (
-            <table className="w-full text-sm">
-              <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Viatura</th><th className="py-1">Etapa em que travou</th><th className="py-1 text-right">Agora</th><th className="py-1 text-right">90 dias</th></tr></thead>
-              <tbody className="divide-y divide-borda">
+            <Tabela colunas={["Viatura", "Etapa em que travou", ["Agora", "d"], ["90 dias", "d"]]}>
                 {parados.map((p) => (
                   <tr key={p.veiculo.id} className={p.diasAtual >= 30 ? "bg-red-500/10" : ""}>
                     <td className="py-2"><Link href={`/frota/veiculos/${p.veiculo.id}`} className="font-semibold text-primaria hover:underline">{p.veiculo.placa}</Link> <span className="text-xs text-texto-suave">{p.veiculo.modelo}</span></td>
@@ -47,18 +46,14 @@ export default async function ComandoPage(props: PageProps<"/frota/comando">) {
                     <td className="py-2 text-right">{p.diasTotal90} d</td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </Tabela>
           )}
         </Cartao>
         <Cartao>
           <Subtitulo>Previsão anual</Subtitulo>
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-texto-suave"><tr><th className="py-1">Item</th><th className="py-1 text-right">Quantidade</th><th className="py-1 text-right">Custo unitário</th><th className="py-1 text-right">Total</th></tr></thead>
-            <tbody className="divide-y divide-borda">
+          <Tabela colunas={["Item", ["Quantidade", "d"], ["Custo unitário", "d"], ["Total", "d"]]}>
               {prev.itens.map((i) => <tr key={i.item}><td className="py-2">{i.item}</td><td className="py-2 text-right">{i.quantidade}</td><td className="py-2 text-right">{moeda(i.custoUnitario)}</td><td className="py-2 text-right">{moeda(i.total)}</td></tr>)}
-            </tbody>
-          </table>
+            </Tabela>
           <div className="mt-2 flex justify-between border-t border-borda pt-2 text-base font-semibold"><span>Verba estimada para {prev.viaturas} viaturas</span><span className="text-primaria">{moeda(prev.total)}</span></div>
         </Cartao>
         <Cartao>
