@@ -396,3 +396,7 @@ Como usar nas próximas telas: item novo de vistoria vai em `lib/vistoria-itens.
 Testes: compilação sem erros; 90 telas de todos os perfis responderam sem erro; campos de cada formulário de vistoria conferidos (OS com 6 itens, frota com 7, troca com `ret_`/`dev_`, mensal com vídeo); vistorias gravadas de verdade pelo cliente, pelo policial, pelo prestador (entrada) e pelo cliente (chegada) com os itens corretos no banco; divergência entre vistorias aparece na tela. Dados de teste removidos (banco de exemplo recriado).
 
 Pendências: ações com abertura repetida (`exigirSessao`), dois cadastros de funcionário (prestador e frotista) e 2 tabelas de vistoria no banco continuam separados de propósito (mexem em login e banco).
+
+## 14. Sessão de 2026-11-18: teste completo com robô
+- Pasta `testes/` (robô em Node, dados reais, `estado.json`, `resultados.json`, `RELATORIO.md`). Backup anterior em `backups/app-antes-teste-completo.db`.
+- ~640 verificações, ~96% OK; achados reais listados em `testes/RELATORIO.md` (permissões de funcionário no servidor e privacidade do chat são os mais graves). Nada do app foi corrigido ainda.

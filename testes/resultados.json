@@ -1,0 +1,4279 @@
+[
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Mariana Alves Duarte",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Rodrigo Pacheco Lemos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Luciana Ferreira Brandt",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Anderson Kuhn",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Patrícia Gomes Siqueira",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Felipe Schmitt",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Carolina Dias Mendonça",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Marcelo Teixeira Borges",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Juliana Rocha Weber",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Thiago Bittencourt Lins",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Vale Motors Multimarcas",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.1 Cadastro de clientes (12 perfis, 1 garagem)",
+  "nome": "cadastrar Fernanda Rosa Becker",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.2 Cadastro de cliente: casos de erro",
+  "nome": "CPF repetido é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.2 Cadastro de cliente: casos de erro",
+  "nome": "senha com menos de 6 caracteres é recusada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.2 Cadastro de cliente: casos de erro",
+  "nome": "confirmação de senha diferente é recusada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.2 Cadastro de cliente: casos de erro",
+  "nome": "CPF incompleto é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.2 Cadastro de cliente: casos de erro",
+  "nome": "nome e telefone vazios são recusados",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.2 Cadastro de cliente: casos de erro",
+  "nome": "nenhum cliente de erro foi gravado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.3 Login de cliente (CPF + senha)",
+  "nome": "login com CPF e senha corretos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.3 Login de cliente (CPF + senha)",
+  "nome": "login com senha errada é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.3 Login de cliente (CPF + senha)",
+  "nome": "login com CPF inexistente é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.3 Login de cliente (CPF + senha)",
+  "nome": "login aceita CPF sem pontos e traço",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "mariana: Fiat Strada Freedom 1.3 CD 2024",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "mariana: BYD Dolphin Mini 2025",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "rodrigo: Volkswagen Polo Track 1.0 MPI 2024",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "luciana: Volkswagen T-Cross 200 TSI 2023",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "anderson: Chevrolet Onix LT 1.0 2022",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "patricia: Fiat Argo Drive 1.0 2023",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "patricia: Hyundai HB20 Comfort 1.0 2023",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "felipe: Volkswagen Gol 1.0 Mi 2022",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "carolina: Toyota Corolla XEi 2.0 2020",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "marcelo: Toyota Hilux SRV 2.8 Diesel 2021",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "juliana: Honda Civic EXL 2.0 2019",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "juliana: Renault Kwid Zen 1.0 2021",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "thiago: Jeep Compass Longitude 1.3 Turbo 2020",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "thiago: Fiat Toro Freedom 1.8 2022",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "garagem: Ford Ka SE 1.0 2018",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "garagem: Chevrolet S10 LT 2.8 Diesel 2019",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "garagem: Volkswagen Tera Comfortline 2025",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "premium: Volkswagen Polo GTS 1.4 TSI 2022",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "placa repetida: o app recusa ou aceita? (registrado)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.4 Veículos dos clientes (modelos do ranking de vendas 2026)",
+  "nome": "placa duplicada não deveria gerar dois veículos",
+  "ok": false,
+  "detalhe": "2 veiculos com a mesma placa RKA4B21",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Mecânica Garcia & Filhos (oficina)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Centro Automotivo Rota Sul (oficina)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Garagem Bavária Performance (oficina)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Auto Elétrica Volt Sul (eletrica)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Lava Jato Espuma Azul (lavacao)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Estética & Cia Vitrificação (lavacao)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Pneus Rota 101 (pneus)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Funilaria Cores do Vale (lataria)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Pintura Express Norte (lataria)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Vision Insulfilm & Som (som_insulfilm)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Clima Frio Car (ar_condicionado)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Resgate 24h Guincho (guincho)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar AutoPeças Sul Brasil (autopeca)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Posto Vale Combustíveis (posto)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Despachante Transit Fácil (despachante)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.5 Cadastro de prestadores (16 categorias variadas)",
+  "nome": "cadastrar Check Car Vistorias (vistoria)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.6 Cadastro de prestador: casos de erro e login",
+  "nome": "CNPJ repetido é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.6 Cadastro de prestador: casos de erro e login",
+  "nome": "CNPJ incompleto é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.6 Cadastro de prestador: casos de erro e login",
+  "nome": "login do prestador (admin) com CNPJ e senha",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.6 Cadastro de prestador: casos de erro e login",
+  "nome": "login do prestador com senha errada é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.6 Cadastro de prestador: casos de erro e login",
+  "nome": "admin não entra como funcionário",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.7 Perfil do prestador: valor da hora, descrição e especialidades",
+  "nome": "existe tela para o prestador definir valor da hora, descrição e especialidades",
+  "ok": false,
+  "detalhe": "NAO EXISTE: o cadastro grava valor/hora = 0 e nao ha tela para editar. Configurado direto no banco para o teste.",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.7 Perfil do prestador: valor da hora, descrição e especialidades",
+  "nome": "prestadores de serviço com valor/hora configurado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário Valdir Garcia (Mecânico-chefe)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário Kauê Santos (Mecânico)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário Bianca Reis (Atendente)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário Edson Marques (Mecânico)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário Leandro Pires (Eletricista)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário Cléber Mendes (Funileiro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário entra pelo CNPJ da empresa (nome com acento e senha)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.8 Funcionários dos prestadores",
+  "nome": "funcionário vê menu reduzido (sem Funcionários e Financeiro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.9 Catálogo da autopeça parceira",
+  "nome": "catálogo da autopeça carregado (30 peças)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.9 Catálogo da autopeça parceira",
+  "nome": "autopeça pode cadastrar o próprio catálogo pela tela",
+  "ok": false,
+  "detalhe": "NAO EXISTE tela para a autopeça cadastrar/editar o catalogo de pecas (so o seed). Carregado direto no banco para o teste.",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Óleo 5W30 sintético a granel (160 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Filtro de óleo Mann W 6610 (HB20) (14 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Filtro de óleo Mann W 7125 (Gol) (12 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Filtro de ar do motor (9 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Jogo de pastilhas dianteiras (6 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Disco de freio dianteiro (par) (4 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Amortecedor dianteiro (6 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Kit correia dentada (3 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "garcia: Bateria 60Ah (5 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "rotasul: Óleo 5W30 sintético a granel (120 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "rotasul: Filtro de óleo (10 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "rotasul: Jogo de pastilhas dianteiras (5 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "rotasul: Filtro de ar do motor (6 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "bavaria: Óleo 5W30 sintético a granel (longa duração) (90 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "bavaria: Filtro de óleo original (8 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "bavaria: Jogo de pastilhas dianteiras (4 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "volt: Bateria 60Ah (8 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "volt: Bateria 60Ah (linha econômica) (5 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "volt: Lâmpada LED H4 (par) (14 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "volt: Kit vidro elétrico (par) (4 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "volt: Alarme automotivo (6 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "volt: Kit farol de milha (5 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "espuma: Shampoo automotivo neutro (litro) (40 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "espuma: Cera de carnaúba (pote) (12 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "espuma: Hidratante de couro (frasco) (10 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "vitrifica: Vitrificador cerâmico (frasco 50 ml) (10 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "vitrifica: Composto polidor (litro) (6 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "pneus101: Pneu 185/65 R15 Dunlop (16 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "pneus101: Pneu 185/65 R15 (linha econômica) (12 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "cores: Tinta automotiva PU (litro) (18 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "cores: Tinta de retoque (unidade) (22 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "expressnorte: Tinta automotiva PU (litro) (12 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "vision: Alto-falante 6 polegadas (par) (10 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "vision: Central multimídia 7 polegadas (4 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "vision: Kit sensor de ré (8 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "vision: Película insulfilm G20 (metro) (25 metro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "clima: Filtro de cabine (12 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "clima: Gás refrigerante R134a (carga) (18 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "preço de venda acima do da autopeça parceira é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "1.10 Estoque dos prestadores (marcas e preços reais de mercado)",
+  "nome": "item de estoque sem nome é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase1"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "os-oleo-mariana: avaliação gravada (5/4/5/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "estoque de óleo baixou 4 litros ao usar na OS",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "km do veículo foi atualizado pela vistoria",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "admin vê o total correto (esperado R$ 378,95: peças +30%, hora R$ 130, taxa 10%)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "prontuário do veículo mostra o serviço feito",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.1 Caminho completo: troca de óleo (oficina, catálogo, estoque próprio)",
+  "nome": "prestador responde publicamente à avaliação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-lavagem-rodrigo: avaliação gravada (5/5/4/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-bateria-luciana: avaliação gravada (4/4/5/4)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-alinhamento-anderson: avaliação gravada (5/5/5/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-ar-patricia: avaliação gravada (4/5/4/4)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-sensor-felipe: avaliação gravada (5/4/4/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.2 Caminho completo em outras categorias (lavação, elétrica, pneus, ar-condicionado, som, lataria)",
+  "nome": "os-micropintura-carolina: avaliação gravada (4/3/3/4)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.4 Recusa pelo prestador",
+  "nome": "recusa por falta de horário",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.4 Recusa pelo prestador",
+  "nome": "recusa por orçamento inconsistente SEM justificativa é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.4 Recusa pelo prestador",
+  "nome": "recusa por orçamento inconsistente COM justificativa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.4 Recusa pelo prestador",
+  "nome": "recusa sem escolher o motivo é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.4 Recusa pelo prestador",
+  "nome": "recusa porque o prestador não faz o serviço",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.4 Recusa pelo prestador",
+  "nome": "cliente vê o motivo da recusa e o atalho para buscar outro prestador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.7 Retificação durante o serviço: aprovada e recusada",
+  "nome": "retificação SEM justificativa e prova é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.7 Retificação durante o serviço: aprovada e recusada",
+  "nome": "retificação com prova vai para aprovação do cliente",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.7 Retificação durante o serviço: aprovada e recusada",
+  "nome": "cliente aprova a diferença e o serviço continua",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.7 Retificação durante o serviço: aprovada e recusada",
+  "nome": "OS retificada termina concluída com pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.7 Retificação durante o serviço: aprovada e recusada",
+  "nome": "cliente recusa a retificação: leva o carro sem pagar a diferença",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.7 Retificação durante o serviço: aprovada e recusada",
+  "nome": "recusar a retificação estorna o valor retido",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.8 Funcionário com e sem permissão de retificar",
+  "nome": "prestador aceita e atribui o mecânico Kauê",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.8 Funcionário com e sem permissão de retificar",
+  "nome": "mecânico SEM permissão não consegue retificar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.8 Funcionário com e sem permissão de retificar",
+  "nome": "mecânico-chefe (com permissão) consegue retificar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.9 Avaria na saída: disputa e decisão do administrador",
+  "nome": "liberar: cliente registra avaria e abre disputa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.9 Avaria na saída: disputa e decisão do administrador",
+  "nome": "liberar: administrador resolve a disputa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.9 Avaria na saída: disputa e decisão do administrador",
+  "nome": "liberar: efeito no pagamento (liberado ao prestador)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.9 Avaria na saída: disputa e decisão do administrador",
+  "nome": "estornar: cliente registra avaria e abre disputa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.9 Avaria na saída: disputa e decisão do administrador",
+  "nome": "estornar: administrador resolve a disputa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.9 Avaria na saída: disputa e decisão do administrador",
+  "nome": "estornar: efeito no pagamento (estornado ao cliente)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.9 Avaria na saída: disputa e decisão do administrador",
+  "nome": "Central do admin carrega com as disputas resolvidas",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.10 Garantia: OS de garantia ligada à original",
+  "nome": "cliente abre OS de garantia",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.10 Garantia: OS de garantia ligada à original",
+  "nome": "OS de garantia aparece no admin ligada à original",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.11 Falta do cliente e atrasos (não comparecimento)",
+  "nome": "o app aceita agendar com data no passado?",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.11 Falta do cliente e atrasos (não comparecimento)",
+  "nome": "agendar para uma data que já passou deveria ser barrado",
+  "ok": false,
+  "detalhe": "OS criada com data de 3 dias atras",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.11 Falta do cliente e atrasos (não comparecimento)",
+  "nome": "OS aceita e sem comparecimento: fica 'orçamento aprovado' aguardando",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.11 Falta do cliente e atrasos (não comparecimento)",
+  "nome": "prestador tem como registrar que o cliente faltou / cancelar o pedido",
+  "ok": false,
+  "detalhe": "NAO EXISTE acao de 'cliente faltou' nem de cancelamento pelo prestador",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.12 Segurança entre perfis (um usuário mexendo no que não é dele)",
+  "nome": "cliente não enxerga a OS de outro cliente",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.12 Segurança entre perfis (um usuário mexendo no que não é dele)",
+  "nome": "prestador não enxerga a OS de outro prestador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.12 Segurança entre perfis (um usuário mexendo no que não é dele)",
+  "nome": "cliente não consegue cancelar a OS de outro cliente (formulário adulterado)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.12 Segurança entre perfis (um usuário mexendo no que não é dele)",
+  "nome": "prestador não consegue aceitar OS de outro prestador (formulário adulterado)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.12 Segurança entre perfis (um usuário mexendo no que não é dele)",
+  "nome": "cliente não consegue cancelar OS que já está em andamento (pagamento retido)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.12 Segurança entre perfis (um usuário mexendo no que não é dele)",
+  "nome": "sem login, a página da OS redireciona para a entrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.12 Segurança entre perfis (um usuário mexendo no que não é dele)",
+  "nome": "cliente não entra no painel do administrador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.13 Pagamento e comissão: taxa menor para cliente trazido pela oficina",
+  "nome": "pedido com origem QR da oficina registrado como 'qr'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.13 Pagamento e comissão: taxa menor para cliente trazido pela oficina",
+  "nome": "admin mostra a taxa do app de 5% (cliente da oficina)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: prestador envia orçamento",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: cliente aprova o orçamento",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "os-corretivo-aprovado: avaliação gravada (5/4/4/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.5 Orçamento corretivo: diagnóstico, peças e mão de obra; cliente aprova",
+  "nome": "orçamento separa peça e mão de obra",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.6 Orçamento corretivo recusado pelo cliente (e reenvio)",
+  "nome": "prestador envia orçamento corretivo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.6 Orçamento corretivo recusado pelo cliente (e reenvio)",
+  "nome": "cliente recusa o orçamento",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.6 Orçamento corretivo recusado pelo cliente (e reenvio)",
+  "nome": "prestador pode reenviar um novo orçamento depois da recusa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.6 Orçamento corretivo recusado pelo cliente (e reenvio)",
+  "nome": "cliente aprova o segundo orçamento",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.3 Cancelamento pelo cliente",
+  "nome": "solicitar OS para cancelar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.3 Cancelamento pelo cliente",
+  "nome": "cliente cancela pedido ainda não confirmado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.3 Cancelamento pelo cliente",
+  "nome": "cliente cancela depois que o prestador aceitou (sem custo)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "2.3 Cancelamento pelo cliente",
+  "nome": "pedido cancelado some da fila de pedidos do prestador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase2"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "cliente solicita insulfilm G50 (laterais, traseiro e para-brisa em faixa)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "insulfilm: orçamento calculado pelo porte do carro (sedan) e pela área",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "página do prestador mostra o aviso de transparência legal do insulfilm",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "película 20% mostra aviso de que pode ser irregular para uso em vidros dianteiros",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "os-insulfilm-g50: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "os-insulfilm-g50: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "os-insulfilm-g50: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "os-insulfilm-g50: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "os-insulfilm-g50: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "os-insulfilm-g50: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.2 Insulfilm: calculador por área e película, aviso legal",
+  "nome": "os-insulfilm-g50: avaliação gravada (5/5/5/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-transferencia: avaliação gravada (5/5/5/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "transferência usa o preço fixo da tabela (R$ 350,00)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: solicitar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: nasce como \"solicitada\"",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.4 Despachante: serviço de preço fixo (transferência, licenciamento)",
+  "nome": "os-licenciamento: avaliação gravada (4/5/5/4)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.6 Favoritos",
+  "nome": "cliente favorita um prestador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.6 Favoritos",
+  "nome": "prestador favorito aparece na lista de favoritos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.6 Favoritos",
+  "nome": "pedido a um prestador favorito entra com a taxa menor (origem 'qr')",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.6 Favoritos",
+  "nome": "cliente remove o favorito",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.7 Postos: preços do dia e visão do cliente",
+  "nome": "posto salva os preços do dia (gasolina 6,29; etanol 4,39; diesel 6,19)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.7 Postos: preços do dia e visão do cliente",
+  "nome": "cliente vê o posto e os preços",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.7 Postos: preços do dia e visão do cliente",
+  "nome": "Home do cliente mostra o combustível mais barato perto de casa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência guincho: cliente chama resgate",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência guincho: valor tabelado (saída R$ 120 ou 80% dela) aplicado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "os-emergencia-guincho: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "os-emergencia-guincho: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "os-emergencia-guincho: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "os-emergencia-guincho: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "os-emergencia-guincho: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "os-emergencia-guincho: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "os-emergencia-guincho: avaliação gravada (5/5/5/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência pane_seca: cliente chama resgate",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência pane_seca: valor tabelado (saída R$ 120 ou 80% dela) aplicado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência pane seca: cliente cancela antes do atendimento",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência bateria: cliente chama volt",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência bateria: valor tabelado (saída R$ 120 ou 80% dela) aplicado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência pneu: cliente chama resgate",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência pneu: valor tabelado (saída R$ 120 ou 80% dela) aplicado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência pneu: prestador recusa (sem equipe disponível)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência chaveiro: cliente chama resgate",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência chaveiro: valor tabelado (saída R$ 120 ou 80% dela) aplicado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência mecanico_movel: cliente chama garcia",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "emergência mecanico_movel: valor tabelado (saída R$ 120 ou 80% dela) aplicado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.3 Emergência: guincho, pane seca, bateria, pneu, chaveiro, mecânico móvel",
+  "nome": "tela de emergência carrega",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "Vision cria promoção relâmpago (lote de 20)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "patrocínio (faixa da Home) é barrado para prestador sem o mínimo de avaliações",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "admin aprova a promoção da Vision",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "admin recusa o pedido de topo de lista pendente (AutoCenter Trindade)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "cliente comum NÃO vê o botão Comprar na promoção nova (exclusiva Premium nas primeiras horas)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "cliente assina o Premium",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "cliente Premium compra a promoção e a OS sai com o preço promocional",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "lote da promoção diminui (vendidos aumenta)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "os-promocao-premium: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "os-promocao-premium: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "os-promocao-premium: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "os-promocao-premium: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "os-promocao-premium: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "os-promocao-premium: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "os-promocao-premium: avaliação gravada (5/5/5/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.5 Promoções e patrocínio: prestador pede, admin aprova ou recusa, cliente compra",
+  "nome": "tela de promoções carrega para cliente comum",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "prestador propõe categoria comum (Socorro elétrico)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "prestador propõe categoria regulada SEM licença",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "admin NÃO consegue aprovar categoria regulada sem licença",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "admin pede mais dados",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "admin aprova a categoria comum",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "prestador cadastra serviço da categoria aprovada (chupeta, R$ 90)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "cliente vê a categoria aprovada na aba Outros",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.8 Aba Outros: categoria nova (comum e regulada) com revisão do admin",
+  "nome": "cliente solicita serviço personalizado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "cliente abre chamada de lataria (leilão)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "chamada sem fotos externas ou sem descrição é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "latoaria Cores do Vale envia proposta",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "latoaria Express Norte envia proposta",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "duas propostas gravadas",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "cliente vê as propostas (valores e prazos)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "prestador pode revisar a própria proposta (sem duplicar)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "cliente escolhe a proposta e a chamada vira OS",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "a OS fica com a latoaria escolhida (menor proposta: Express Norte)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "OS do leilão usa o teto da proposta como valor fechado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "os-leilao-lataria: prestador aceita (orçamento aprovado/confirmada)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "os-leilao-lataria: vistorias (cliente e oficina) e entrada do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "os-leilao-lataria: pagamento retido ao entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "os-leilao-lataria: cronômetro iniciado e parado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "os-leilao-lataria: serviço pronto (aguarda aprovação da saída)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "os-leilao-lataria: cliente aprova a saída, OS concluída e pagamento liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "3.1 Lataria: leilão reverso (chamada, propostas das latoarias, escolha)",
+  "nome": "os-leilao-lataria: avaliação gravada (4/4/4/5)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase3"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "carolina anuncia Corolla por R$ 98.500",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "garagem anuncia Ka SE por R$ 42.900",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "garagem anuncia S10 por R$ 138.900",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "garagem anuncia Tera por R$ 119.900",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "juliana anuncia Kwid por R$ 52.900",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "thiago anuncia Compass por R$ 124.000",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "anúncio sem defeitos nasce como 'bom estado'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "anúncio com defeitos declarados vira 'oportunidade de repasse'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "página do anúncio mostra os defeitos e o custo estimado de reparo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "anúncio com preço zero é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "o mesmo carro não pode ter dois anúncios ativos",
+  "ok": false,
+  "detalhe": "2 anuncios ativos do mesmo Corolla",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.1 Venda de carros: anúncios de particulares e da garagem",
+  "nome": "cliente não consegue anunciar o carro de outra pessoa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.2 Busca de carros à venda e filtros",
+  "nome": "lista mostra os carros anunciados (Corolla, Ka, S10, Tera)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.2 Busca de carros à venda e filtros",
+  "nome": "busca por modelo (corolla) filtra a lista",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.2 Busca de carros à venda e filtros",
+  "nome": "filtro por ano mínimo (2025) mostra só o Tera",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.2 Busca de carros à venda e filtros",
+  "nome": "filtro por km máximo (20 mil) mostra só carros com pouca quilometragem",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.2 Busca de carros à venda e filtros",
+  "nome": "busca sem resultado mostra mensagem de lista vazia",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.3 Negociação: chat e proposta entre comprador e vendedor",
+  "nome": "página do anúncio mostra o aviso anti-golpe",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.3 Negociação: chat e proposta entre comprador e vendedor",
+  "nome": "página do anúncio mostra 'Informações declaradas pelo vendedor'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.3 Negociação: chat e proposta entre comprador e vendedor",
+  "nome": "comprador envia mensagem com proposta (R$ 94.000)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.3 Negociação: chat e proposta entre comprador e vendedor",
+  "nome": "vendedor responde no chat",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.3 Negociação: chat e proposta entre comprador e vendedor",
+  "nome": "comprador vê a resposta do vendedor",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.3 Negociação: chat e proposta entre comprador e vendedor",
+  "nome": "um terceiro NÃO lê a conversa privada dos dois",
+  "ok": false,
+  "detalhe": "conversa privada visivel para terceiro",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.3 Negociação: chat e proposta entre comprador e vendedor",
+  "nome": "mensagem vazia é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "comprador pede vistoria condicionada à empresa parceira",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vendedora pede cautelar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vistoriador vê os dois pedidos na agenda de laudos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vistoriador REPROVA a condicionada (observação)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vistoriador APROVA a cautelar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "cautelar aprovada dá o selo Certificado ao veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "anúncio sobe para 'certificado' depois da cautelar",
+  "ok": false,
+  "detalhe": "classificacao: bom_estado",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "comprador vê o selo e os laudos na página do anúncio",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.5 Status do anúncio: pausar, reativar e marcar como vendido",
+  "nome": "vendedora pausa o anúncio",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.5 Status do anúncio: pausar, reativar e marcar como vendido",
+  "nome": "anúncio pausado some da lista dos compradores",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.5 Status do anúncio: pausar, reativar e marcar como vendido",
+  "nome": "vendedora reativa o anúncio",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.5 Status do anúncio: pausar, reativar e marcar como vendido",
+  "nome": "vendedora marca como vendido",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.5 Status do anúncio: pausar, reativar e marcar como vendido",
+  "nome": "anúncio vendido some da lista",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.5 Status do anúncio: pausar, reativar e marcar como vendido",
+  "nome": "quem não é o dono não vê/usa o botão de pausar anúncio alheio",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.5 Status do anúncio: pausar, reativar e marcar como vendido",
+  "nome": "formulário adulterado não altera o anúncio de outra pessoa",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "5.3 Financeiro do prestador: contas a receber e contas a pagar",
+  "nome": "financeiro mostra o resumo do mês e as OS pagas",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.3 Financeiro do prestador: contas a receber e contas a pagar",
+  "nome": "prestador lança conta a pagar (aluguel R$ 4.200)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.3 Financeiro do prestador: contas a receber e contas a pagar",
+  "nome": "prestador marca a conta como paga",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.3 Financeiro do prestador: contas a receber e contas a pagar",
+  "nome": "conta sem descrição ou com valor negativo é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.3 Financeiro do prestador: contas a receber e contas a pagar",
+  "nome": "funcionário SEM permissão de financeiro não abre a tela de financeiro",
+  "ok": false,
+  "detalhe": "funcionario sem permissao abriu o financeiro (so o menu esconde)",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.4 Agenda do prestador (abrir e fechar)",
+  "nome": "prestador fecha a agenda do dia",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.4 Agenda do prestador (abrir e fechar)",
+  "nome": "prestador reabre a agenda",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.4 Agenda do prestador (abrir e fechar)",
+  "nome": "tela de agenda carrega",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.5 Funcionários: permissões, desativar e acessos",
+  "nome": "dono altera permissões da Bianca (vistoriar e retificar)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.5 Funcionários: permissões, desativar e acessos",
+  "nome": "dono desativa a funcionária",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.5 Funcionários: permissões, desativar e acessos",
+  "nome": "funcionária desativada não consegue entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.5 Funcionários: permissões, desativar e acessos",
+  "nome": "dono reativa a funcionária",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.5 Funcionários: permissões, desativar e acessos",
+  "nome": "funcionário não abre a tela de gestão de funcionários digitando o endereço",
+  "ok": false,
+  "detalhe": "funcionario abriu /prestador/funcionarios e ve o formulario de cadastro",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.5 Funcionários: permissões, desativar e acessos",
+  "nome": "funcionário não abre Compras digitando o endereço",
+  "ok": false,
+  "detalhe": "funcionario abriu /prestador/compras",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.5 Funcionários: permissões, desativar e acessos",
+  "nome": "funcionário não consegue cadastrar outro funcionário",
+  "ok": false,
+  "detalhe": "funcionario cadastrou funcionario",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "existe avaliação baixa do prestador Cores do Vale para contestar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "prestador contesta a avaliação e abre disputa para o admin",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "admin decide a contestação de avaliação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "cliente não avalia a mesma OS duas vezes",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "só quem fez o serviço pelo app avalia: OS não concluída não aceita avaliação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "cliente não avalia a OS de outro cliente",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "notas fora da faixa (9 e -2) não são gravadas como estão",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.6 Avaliações: resposta, contestação, regra de quem pode avaliar",
+  "nome": "perfil do prestador mostra a nota média e as avaliações",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "cliente registra km semanal do Gol (66.200 km)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "km menor que o último registrado é barrado (não volta o hodômetro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "prontuário mostra alertas de manutenção pelo km (troca de óleo, filtros...)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "prontuário mostra o histórico de serviços do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "veículo cadastrado sem marcar a conferência fica 'não conferido'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "cliente confirma ano e versão com o documento",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "conta do cliente mostra o link de indicação e as economias",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.7 Cliente: km, alertas de manutenção, documento do veículo, conta e indicação",
+  "nome": "cadastro com código de indicação liga o novo cliente a quem indicou",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.9 LGPD: cliente exclui a própria conta",
+  "nome": "existe o botão Excluir conta para o cliente",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.9 LGPD: cliente exclui a própria conta",
+  "nome": "conta excluída: dados pessoais apagados ou anonimizados",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.9 LGPD: cliente exclui a própria conta",
+  "nome": "depois de excluir, o login com o mesmo CPF é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.9 LGPD: cliente exclui a própria conta",
+  "nome": "veículos do cliente excluído foram removidos",
+  "ok": false,
+  "detalhe": "veiculo permaneceu",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "entrada de 6 unidades soma ao estoque",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "saída de 4 unidades subtrai do estoque",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "saída maior que o estoque é barrada (não deixa saldo negativo)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "ajuste grava o movimento no histórico do item",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "alerta de estoque mínimo aparece na tela de estoque",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "alerta de estoque mínimo aparece no painel do prestador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "estoque baixo gera pendência/alerta fora do prestador (visível ao admin)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "busca no estoque filtra por nome (amortecedor): a tabela fica só com as linhas de amortecedor",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "inventário: contagem física vira o saldo (um item +3, outro -1)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "inventário registra a diferença no histórico de movimentos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "movimentar item inexistente é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "prestador não mexe no estoque de outra oficina (formulário adulterado)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.1 Estoque da oficina: entrada, saída, ajuste, alerta de mínimo e inventário",
+  "nome": "estoque de outra oficina não é visível pelo filtro de outro prestador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "comparador mostra as linhas (original, primeira, econômica) com preço, marca, garantia e prazo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "comparador inclui as peças da nova autopeça parceira (AutoPeças Sul Brasil)",
+  "ok": false,
+  "detalhe": "so aparece a autopeca dos dados iniciais; peças de autopeças novas nao entram no comparador (a escolha usa a primeira cadastrada, sem comparar preços)",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "prestador faz pedido de 10 filtros de óleo (primeira linha)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "ao receber o pedido, o status vira 'entregue'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "ao receber, o estoque do prestador aumenta em 10 unidades (entra com a nota)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "prestador devolve um pedido que não chegou como combinado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "pedido já recebido não oferece o botão de devolução",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "pedido com quantidade 0 é tratado (vira 1 ou é barrado)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.2 Compras na autopeça parceira: comparar linhas, pedir, receber e devolver",
+  "nome": "o pedido de uma oficina não pode ser alterado por outra",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"trocar pneus\" leva ao serviço certo (Troca de pneus)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"bateria\" leva ao serviço certo (Troca de bateria)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"insulfilm\" leva ao serviço certo (insulfilm)",
+  "ok": false,
+  "detalhe": "'Nada encontrado' para esta palavra (a categoria existe, mas a palavra não está nas palavras-chave)",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"ar não gela\" leva ao serviço certo (Carga de gás)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"pintura\" leva ao serviço certo (Pintura de uma peça)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"lavagem\" leva ao serviço certo (Lavagem completa)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"freio\" leva ao serviço certo (pastilhas de freio)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"óleo\" leva ao serviço certo (Troca de óleo)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"guincho\" leva ao serviço certo (Reboque)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"carro não liga\" leva ao serviço certo (bateria)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"barulho ao frear\" leva ao serviço certo (freio)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca \"transferência\" leva ao serviço certo (Transferência)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "escolher um serviço lista as oficinas novas (Garcia, Rota Sul, Bavária) com preço estimado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "prestador de Blumenau tem coordenadas de Blumenau (e não as de Florianópolis)",
+  "ok": false,
+  "detalhe": "coordenadas gravadas: -27.5954, -48.548 (as de Florianópolis); o app só conhece Florianópolis, São José, Palhoça e Biguaçu e usa Florianópolis para qualquer outra cidade",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "busca sem sentido mostra mensagem amigável",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "filtro por categoria (lataria) lista as latoarias novas",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.8 Busca de serviços pelo texto do cliente",
+  "nome": "ordenação por preço em oficinas responde",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "admin altera taxa do app (12%) e margem das peças (25%)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "a nova taxa vale para novas OS (admin vê 12%)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "simulador de OS usa a taxa salva",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "admin restaura as regras originais",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "valor inválido (texto) em uma taxa não quebra a tela nem é gravado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "taxa negativa é barrada",
+  "ok": false,
+  "detalhe": "taxa ficou -0.5",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "admin troca a cor principal do app para azul",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "a nova cor aparece na tela de entrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "5.10 Administrador: regras e taxas, aparência",
+  "nome": "admin restaura a cor original",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase5"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "cadastrar a empresa com frota (CNPJ, admin e senha)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "o cadastro cria sozinho a oficina própria e o login do administrador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "CNPJ repetido no cadastro de frotista é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "login do administrador da frota (CNPJ + Admin + nome + senha)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "senha errada é recusada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "administrador cria o login de Tadeu Mecânico (mecanico)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "administrador cria o login de Paula Gestora (admin)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "mecânico entra como Funcionário",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "mecânico não entra pela porta de Admin",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "mecânico não abre o financeiro (nem digitando o endereço)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "mecânico não abre a gestão de usuários",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "mecânico vê só o que precisa (sem Financeiro e Usuários no menu)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "administrador desativa o mecânico",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "usuário desativado não consegue entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.1 Frotista (empresa com frota): cadastro, login do administrador e dos funcionários",
+  "nome": "administrador reativa o mecânico",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "cadastrar Mercedes-Benz Accelo 815 (MBX1A10) com vistoria de entrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "cadastrar Iveco Daily 35S14 (IVC2B20) com vistoria de entrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "cadastrar Fiat Fiorino Endurance (FIO3C30) com vistoria de entrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "cadastrar Volkswagen Delivery 9.170 (VWD4D40) com vistoria de entrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "vistoria de entrada ficou registrada no prontuário",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "a mesma placa não pode ser cadastrada duas vezes na frota",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "administrador bloqueia o veículo com motivo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "mudança de status fica no histórico (data, responsável, motivo)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "administrador libera o veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "km atualizado com foto do painel (113.400)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "km menor que o último é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "lista de veículos mostra as 4 placas, status e custo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.2 Veículos da frota: cadastro com vistoria de entrada, status e km",
+  "nome": "outra empresa (Car Locações) não abre o veículo da Itajaí Log",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "vincular o Daily ao motorista (vínculo contínuo)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "com vínculo, o status do veículo vira 'com usuário'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "vistoria de retirada registrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "vistoria de devolução com itens desmarcados (lateral direita e pneus)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "retirada e devolução aparecem lado a lado com a divergência destacada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "encerrar o vínculo devolve o veículo ao pátio (disponível)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "busca por placa, data e hora mostra o motorista do período e as vistorias",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "busca num horário em que o veículo estava no pátio informa que não havia vínculo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.3 Vínculos e vistorias: retirada, devolução, divergência e contestação",
+  "nome": "placa inexistente na frota mostra aviso",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.5 Manutenção preventiva por km e plano",
+  "nome": "administrador cadastra item no plano de manutenção (óleo a cada 15 mil km)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.5 Manutenção preventiva por km e plano",
+  "nome": "tela de preventiva mostra os veículos e a média de km por dia",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.5 Manutenção preventiva por km e plano",
+  "nome": "veículo que passou do intervalo gera tarefa preventiva na fila automaticamente",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.5 Manutenção preventiva por km e plano",
+  "nome": "painel da frota mostra status por veículo, fila e custos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "oficina própria: Óleo 15W40 a granel (200 litro)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "oficina própria: Filtro de óleo (Accelo) (10 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "oficina própria: Pastilha de freio (caminhão) (6 un)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "mecânico cria tarefa corretiva (troca de óleo do Accelo)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "tarefa de lavação criada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "mecânico desconta 18 litros de óleo do estoque da oficina",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "descontar mais do que existe no estoque é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "mecânico encomenda peça ao lojista, sem aprovação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "tarefa concluída com foto e marcada como troca de óleo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "troca de óleo zera o aviso (km do último óleo passa a ser o km atual)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "concluir sem foto é barrado (foto é obrigatória)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "administrador vincula o Lava Jato Espuma Azul como parceiro",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "administrador convida uma empresa que ainda não está no app",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "mecânico encaminha a lavação ao parceiro (tarefa fica 'encaminhada' e o veículo vai para manutenção)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "o parceiro vê o serviço encaminhado na aba Frotas",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "o parceiro conclui a lavação e o veículo volta a ficar disponível na frota",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "financeiro da frota mostra o custo por veículo e as peças encomendadas",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "6.4 Fila do mecânico: tarefas, uso de estoque, encomenda, parceiro e conclusão com foto",
+  "nome": "empresa privada não vê o encaminhamento para licitação (só órgão público)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6a"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "existe o pedido de aluguel da Marina (cliente novo) aguardando aprovação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "recusar um pedido SEM motivo é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "locadora aprova o pedido da Marina",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "locadora cria o contrato da Marina (R$ 650 por semana)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "sem PDF anexado, o vínculo do carro ainda não existe",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "locadora anexa o contrato em PDF e o carro é liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "arquivo que não é PDF é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "placa errada não vincula o carro à conta da Marina",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "Marina digita a placa certa e o carro entra na conta dela",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "Marina vê pagamento da semana, km, vistoria e relato de problema",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "balcão gera convite (link/QR) para cliente que chegou direto na locadora",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.1 Locadora: pedido de aluguel de cliente novo, contrato em PDF e confirmação da placa",
+  "nome": "cliente se cadastra pelo convite e já cai no aluguel do carro liberado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.3 Km semanal, limite de km e vistoria mensal do motorista",
+  "nome": "motorista registra o km da semana com foto do painel (+1.500 km)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.3 Km semanal, limite de km e vistoria mensal do motorista",
+  "nome": "ao passar dos avisos de km, o motorista vê o aviso com o que falta ou o excedente",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.3 Km semanal, limite de km e vistoria mensal do motorista",
+  "nome": "locadora vê o fechamento do mês com o excedente por motorista",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.3 Km semanal, limite de km e vistoria mensal do motorista",
+  "nome": "km menor que o último é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.3 Km semanal, limite de km e vistoria mensal do motorista",
+  "nome": "motorista envia a vistoria digital mensal (fotos e vídeo)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.3 Km semanal, limite de km e vistoria mensal do motorista",
+  "nome": "locadora altera o limite de km do mês (6.500) e o custo do excedente (R$ 0,90)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.4 Problema no carro: relato do motorista, fila do mecânico e carro reserva",
+  "nome": "motorista relata o problema e escolhe a oficina própria",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.4 Problema no carro: relato do motorista, fila do mecânico e carro reserva",
+  "nome": "tela de manutenção da locadora mostra os relatos e orçamentos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.4 Problema no carro: relato do motorista, fila do mecânico e carro reserva",
+  "nome": "o mecânico (Beto) vê o relato do motorista na fila",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.5 Devolução de carro, lavação, contestação e fim de contrato",
+  "nome": "locadora registra a devolução com avaria e pede lavação na oficina própria",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.5 Devolução de carro, lavação, contestação e fim de contrato",
+  "nome": "o carro devolvido fica 'em lavação' e vira tarefa para o mecânico",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.5 Devolução de carro, lavação, contestação e fim de contrato",
+  "nome": "motorista vê a vistoria de devolução e pode concordar ou contestar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.5 Devolução de carro, lavação, contestação e fim de contrato",
+  "nome": "motorista contesta o risco do para-choque (com justificativa)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.5 Devolução de carro, lavação, contestação e fim de contrato",
+  "nome": "locadora decide a contestação no painel (aceita)",
+  "ok": false,
+  "detalhe": "Escreva a decisao",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.5 Devolução de carro, lavação, contestação e fim de contrato",
+  "nome": "locadora encerra o contrato do Rafael (a conta dele continua)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.5 Devolução de carro, lavação, contestação e fim de contrato",
+  "nome": "depois do contrato, o motorista volta a poder alugar ou cadastrar carro próprio",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "locadora cadastra o proprietário Adriana Koch",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "documentos coerentes: o carro entra disponível na frota",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "RENAVAM diferente entre os documentos: o carro entra BLOQUEADO com aviso",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "o aviso do bloqueio aparece no prontuário do veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "locadora desbloqueia e o app registra quem desbloqueou, quando e por quê",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "quem é proprietário e cliente (mesmo CPF) ganha a aba 'Meus carros e faturamento'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "proprietário vê só os próprios carros e o extrato semanal (sem localização nem motoristas)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.6 Entrada de carro de proprietário: conferência dos 3 documentos por IA (simulada)",
+  "nome": "proprietário não é levado à tela de alugar carro",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "comando importa a planilha de policiais (4 linhas)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "registro repetido (PM-45123-6 já existe) é ignorado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "cada policial novo recebe um convite",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "convite inexistente é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "CPF diferente do cadastrado pelo comando é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "senha curta na ativação é recusada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "policial aceita o convite e cria a senha",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "o mesmo convite não pode ser usado duas vezes",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "policial entra pelo cartão Cliente (CPF e senha)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "o perfil de cliente dele ganha a aba 'Viaturas (PM)'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "cliente comum não acessa a tela do policial",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "policial não acessa o painel de frotas (só viaturas)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "comando desativa o perfil PM do policial",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "policial desativado perde o acesso às viaturas, mas mantém o perfil pessoal",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.7 Polícia Militar: cadastro de policiais, convite, ativação e acesso pelo perfil de cliente",
+  "nome": "comando reativa o perfil PM",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "viatura em manutenção NÃO pode ser retirada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "código de QR que não existe é recusado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "policial retira a viatura QXY1A01 (VTR-0007) com vistoria rápida e km",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "fica registrado quem estava com a viatura (vínculo por turno)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "outro policial não consegue retirar uma viatura que já está em uso",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "policial relata problema (barulho) ao mecânico do batalhão",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "o relato vira tarefa na fila do mecânico do batalhão",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "botão PANE registra o chamado com GPS e horário e mostra o telefone do mecânico",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "o quadro do batalhão mostra a viatura em vermelho por causa do PANE",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "mecânico do batalhão vê o chamado de PANE na fila",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "mecânico gera o diagnóstico completo e encaminha para licitação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "tela do diagnóstico lista as peças, o relato e o histórico para copiar na licitação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "a viatura fica 'aguardando liberação' da licitação",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.8 Policial: retirar viatura por QR, relatar problema, PANE e entregar",
+  "nome": "policial entrega a viatura com vistoria (pneu desmarcado vira relato)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.2 Pagamento semanal por Pix: comprovante, aprovação e recusa",
+  "nome": "motorista anexa o comprovante do Pix",
+  "ok": false,
+  "detalhe": "formulario nao encontrado: {\"tem\":[\"pagamento_id\",\"comprovante\"],\"valor\":\"4\"}",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.2 Pagamento semanal por Pix: comprovante, aprovação e recusa",
+  "nome": "recusar comprovante SEM motivo é barrado",
+  "ok": false,
+  "detalhe": "recusou sem motivo",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.2 Pagamento semanal por Pix: comprovante, aprovação e recusa",
+  "nome": "locadora recusa o comprovante com motivo (status volta para vermelho)",
+  "ok": false,
+  "detalhe": "formulario nao encontrado: {\"tem\":[\"pagamento_id\"],\"valor\":\"4\",\"btn\":\"✗\"}",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.2 Pagamento semanal por Pix: comprovante, aprovação e recusa",
+  "nome": "locadora aprova o novo comprovante (verde)",
+  "ok": false,
+  "detalhe": "formulario nao encontrado: {\"tem\":[\"pagamento_id\"],\"valor\":\"4\",\"btn\":\"✓\"}",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.2 Pagamento semanal por Pix: comprovante, aprovação e recusa",
+  "nome": "tela de pagamentos mostra o status de cada semana e atrasos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.2 Pagamento semanal por Pix: comprovante, aprovação e recusa",
+  "nome": "cliente que não é o motorista não consegue mexer no pagamento (sem acesso)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.9 Comando: previsão anual, contato do mecânico e busca por viatura",
+  "nome": "comando altera o telefone do mecânico (usado pelo botão PANE)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.9 Comando: previsão anual, contato do mecânico e busca por viatura",
+  "nome": "painel do comando mostra números, tempo parado e previsão anual de manutenção",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.9 Comando: previsão anual, contato do mecânico e busca por viatura",
+  "nome": "manutenções futuras mostram a data do pedido (km previsto menos prazo de liberação)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.9 Comando: previsão anual, contato do mecânico e busca por viatura",
+  "nome": "comando busca viatura + data + hora e vê o policial responsável no momento",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.9 Comando: previsão anual, contato do mecânico e busca por viatura",
+  "nome": "comando só consulta: não cadastra veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.10 Administrador do app: frotistas, módulos extras e desativação",
+  "nome": "tela de frotistas lista as empresas e os módulos",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.10 Administrador do app: frotistas, módulos extras e desativação",
+  "nome": "admin cria um frotista (locadora) com oficina própria e login de administrador",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.10 Administrador do app: frotistas, módulos extras e desativação",
+  "nome": "admin liga e desliga módulos extras do frotista",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.10 Administrador do app: frotistas, módulos extras e desativação",
+  "nome": "frotista desativado pelo admin não consegue entrar",
+  "ok": false,
+  "detalhe": "ativo=1; login: /frota",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.10 Administrador do app: frotistas, módulos extras e desativação",
+  "nome": "admin reativa o frotista",
+  "ok": false,
+  "detalhe": "continua desativado",
+  "fase": "fase6b"
+ },
+ {
+  "secao": "7.R Reteste",
+  "nome": "locadora decide a contestação no painel (aceita, com texto da decisão)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste"
+ },
+ {
+  "secao": "7.R Reteste",
+  "nome": "admin desativa o frotista",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste"
+ },
+ {
+  "secao": "7.R Reteste",
+  "nome": "frotista desativado não consegue entrar",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste"
+ },
+ {
+  "secao": "7.R Reteste",
+  "nome": "admin reativa o frotista (volta ao estado original)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste"
+ },
+ {
+  "secao": "7.R2 Reteste pagamento semanal e frotista",
+  "nome": "Itajaí Log está ativo de novo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste2"
+ },
+ {
+  "secao": "7.R2 Reteste pagamento semanal e frotista",
+  "nome": "motorista anexa o comprovante do Pix",
+  "ok": false,
+  "detalhe": "formulario nao encontrado: {\"tem\":[\"pagamento_id\",\"comprovante\"],\"valor\":\"6\"}",
+  "fase": "fase6b-reteste2"
+ },
+ {
+  "secao": "7.R2 Reteste pagamento semanal e frotista",
+  "nome": "recusar comprovante SEM motivo é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste2"
+ },
+ {
+  "secao": "7.R2 Reteste pagamento semanal e frotista",
+  "nome": "locadora recusa com motivo (volta para vermelho)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste2"
+ },
+ {
+  "secao": "7.R2 Reteste pagamento semanal e frotista",
+  "nome": "locadora aprova o novo comprovante (verde)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase6b-reteste2"
+ }
+]
