@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { exigirSessao } from "@/lib/sessao";
+import { confirmarCompilacao, decidirDefeito, decidirSugestao } from "@/lib/referencia";
 import { decidirCampanha, obterCategoriaPersonalizada, resolverDisputa, revisarCategoria } from "@/lib/repo";
 import { salvarConfig } from "@/lib/db";
 import { CONFIG_PADRAO, TEMAS_PRONTOS, type ChaveConfig } from "@/lib/config";
@@ -145,4 +146,28 @@ export async function alternarFrotistaAtivoAction(formData: FormData) {
   alternarFrotistaAtivo(Number(formData.get("frotista_id")));
   revalidatePath("/admin/frotistas");
   redirect("/admin/frotistas");
+}
+
+// ---------- Base de referência de veículos ----------
+export async function decidirSugestaoAction(formData: FormData) {
+  await exigirSessao("admin");
+  decidirSugestao(Number(formData.get("sugestao_id")), String(formData.get("decisao")) === "aprovar");
+  revalidatePath("/admin/base-veiculos");
+  redirect("/admin/base-veiculos");
+}
+
+export async function decidirDefeitoAction(formData: FormData) {
+  await exigirSessao("admin");
+  decidirDefeito(Number(formData.get("defeito_id")), String(formData.get("decisao")) === "aprovar");
+  revalidatePath("/admin/base-veiculos");
+  redirect("/admin/base-veiculos");
+}
+
+export async function conferirCompilacaoAction(formData: FormData) {
+  await exigirSessao("admin");
+  const origem = String(formData.get("origem"));
+  if (origem !== "donos" && origem !== "mecanicos") redirect("/admin/base-veiculos?erro=Escolha+a+fonte+usada+na+conferencia");
+  confirmarCompilacao(Number(formData.get("defeito_id")), origem);
+  revalidatePath("/admin/base-veiculos");
+  redirect("/admin/base-veiculos");
 }

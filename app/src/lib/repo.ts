@@ -1,5 +1,6 @@
 // Consultas e gravações no banco. As telas e ações usam só estas funções.
 import { db, agora, numeroConfig } from "./db";
+import { intervaloOleo } from "./referencia";
 import { distanciaKm } from "./geo";
 import { pontuacaoRanking, selosDoPrestador } from "./ranking";
 import { CONFIG_ORCAMENTO, calcularOrcamento, somarDias } from "./orcamento";
@@ -1057,14 +1058,20 @@ export function alertasDoVeiculo(veiculo: Veiculo): AlertaManutencao[] {
           .prepare("SELECT km FROM registros_km WHERE veiculo_id = ? AND data <= ? ORDER BY data DESC LIMIT 1")
           .get(veiculo.id, ultima.atualizado_em) as { km: number } | undefined)?.km ?? 0)
       : 0;
-    if (s.intervalo_km) {
-      const rodado = veiculo.km_atual - kmUltima;
-      const proporcao = rodado / s.intervalo_km;
-      if (proporcao >= 1) {
-        alertas.push({ servico: s, semaforo: "verde", motivo: `${rodado.toLocaleString("pt-BR")} km desde a última (intervalo ${s.intervalo_km.toLocaleString("pt-BR")} km)` });
-      } else if (proporcao >= 0.8) {
-        alertas.push({ servico: s, semaforo: "amarelo", motivo: `Faltam ${(s.intervalo_km - rodado).toLocaleString("pt-BR")} km para o intervalo` });
-      }
+    // Troca de óleo: o intervalo vem da base do modelo (montadora) ou, sem ele, da prática de oficina; conta também o tempo.
+    const ehOleo = /troca de [oó]leo/i.test(s.nome);
+    const ref = ehOleo ? intervaloOleo(veiculo.ref_modelo_id) : null;
+    const intervaloKm = ref ? ref.km : s.intervalo_km!;
+    const nota = ref ? (ref.origem === "montadora" ? " · intervalo da montadora" : " · prática de oficina") : "";
+    const rodado = veiculo.km_atual - kmUltima;
+    const proporcao = rodado / intervaloKm;
+    const meses = ref && ultima ? (Date.now() - new Date(ultima.atualizado_em).getTime()) / (30.44 * 86400e3) : 0;
+    if (proporcao >= 1) {
+      alertas.push({ servico: s, semaforo: "verde", motivo: `${rodado.toLocaleString("pt-BR")} km desde a última (intervalo ${intervaloKm.toLocaleString("pt-BR")} km)${nota}` });
+    } else if (ref && ultima && meses >= ref.meses) {
+      alertas.push({ servico: s, semaforo: "verde", motivo: `${Math.floor(meses)} meses desde a última (intervalo ${ref.meses} meses)${nota}` });
+    } else if (proporcao >= 0.8) {
+      alertas.push({ servico: s, semaforo: "amarelo", motivo: `Faltam ${(intervaloKm - rodado).toLocaleString("pt-BR")} km para o intervalo${nota}` });
     }
   }
   return alertas;

@@ -5,6 +5,7 @@ import { lerChecklist } from "@/lib/checklist";
 import { ITENS_VISTORIA } from "@/lib/vistoria-itens";
 import { definirSenhaFuncionario } from "@/lib/acesso";
 import { revalidatePath } from "next/cache";
+import { encontrarModelos, registrarDefeitoDaOS, sugerirAjuste, vincularVeiculo } from "@/lib/referencia";
 import { exigirDono, exigirFinanceiro, exigirSessao } from "@/lib/sessao";
 import {
   adicionarItem,
@@ -577,4 +578,47 @@ export async function salvarPecaCatalogoAction(formData: FormData) {
   }, Number(formData.get("peca_id")) || undefined);
   revalidatePath("/prestador/catalogo");
   redirect("/prestador/catalogo?salvo=1");
+}
+
+// ---------- Base de referência de veículos (na OS) ----------
+export async function escolherMotorOSAction(formData: FormData) {
+  const osId = Number(formData.get("os_id"));
+  const os = await osDoPrestador(osId);
+  const refId = String(formData.get("ref_modelo_id") ?? "");
+  if (encontrarModelos(os.veiculo.marca, os.veiculo.modelo, os.veiculo.ano).some((m) => m.id === refId)) vincularVeiculo(os.veiculo, refId);
+  voltar(osId);
+}
+
+export async function sugerirCorrecaoAction(formData: FormData) {
+  const osId = Number(formData.get("os_id"));
+  const os = await osDoPrestador(osId);
+  const s = await exigirSessao("prestador");
+  const ref = vincularVeiculo(os.veiculo);
+  const valor = String(formData.get("valor") ?? "").trim();
+  const motivo = String(formData.get("motivo") ?? "").trim();
+  const prova = String(formData.get("prova") ?? "").trim();
+  const campo = String(formData.get("campo") ?? "");
+  if (!ref) redirect(`/prestador/os/${osId}?erro=Escolha+primeiro+o+motor+do+carro`);
+  if (!valor || !prova) redirect(`/prestador/os/${osId}?erro=Informe+o+valor+certo+e+a+prova+(foto+do+manual,+da+etiqueta+ou+da+peca)`);
+  sugerirAjuste({ modeloId: ref.id, campo, valorSugerido: valor, motivo, prova, osId, autorTipo: "prestador", autorId: s.funcionario ? -s.funcionario : s.id });
+  redirect(`/prestador/os/${osId}?sugestao=1`);
+}
+
+export async function registrarDefeitoAction(formData: FormData) {
+  const osId = Number(formData.get("os_id"));
+  const os = await osDoPrestador(osId);
+  const defeito = String(formData.get("defeito") ?? "").trim();
+  if (!defeito) redirect(`/prestador/os/${osId}?erro=Descreva+o+defeito`);
+  const g = String(formData.get("gravidade"));
+  // O defeito é do MODELO: grava com o nome do modelo da base (ex.: "Gol"), não com a versão digitada pelo cliente ("Gol 1.6").
+  const refDef = vincularVeiculo(os.veiculo);
+  registrarDefeitoDaOS({
+    marca: refDef?.marca ?? os.veiculo.marca, modelo: refDef?.modelo ?? os.veiculo.modelo, defeito,
+    versoes: String(formData.get("versoes") ?? "").trim(),
+    sintoma: String(formData.get("sintoma") ?? "").trim(),
+    verificar: String(formData.get("verificar") ?? "").trim(),
+    gravidade: (["alta", "media", "baixa"].includes(g) ? g : "media") as "alta" | "media" | "baixa",
+    osId,
+  });
+  redirect(`/prestador/os/${osId}?defeito=1`);
 }

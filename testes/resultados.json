@@ -4221,6 +4221,300 @@
   "fase": "fase6b-reteste2"
  },
  {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "comprador pede vistoria condicionada à empresa parceira",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vendedora pede cautelar",
+  "ok": false,
+  "detalhe": "formulario nao encontrado: {\"btn\":\"Pedir cautelar\"}",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vistoriador vê os dois pedidos na agenda de laudos",
+  "ok": false,
+  "detalhe": "pedidos nao aparecem",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vistoriador REPROVA a condicionada (observação)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "vistoriador APROVA a cautelar",
+  "ok": false,
+  "detalhe": "formulario nao encontrado: {\"tem\":[\"laudo_id\"],\"valor\":\"5\",\"btn\":\"Aprovar\"}",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "cautelar aprovada dá o selo Certificado ao veículo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "anúncio sobe para 'certificado' depois da cautelar",
+  "ok": false,
+  "detalhe": "classificacao: bom_estado",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
+  "nome": "comprador vê o selo e os laudos na página do anúncio",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase4a"
+ },
+ {
+  "secao": "9.0 A base foi carregada",
+  "nome": "159 modelos, 94 defeitos, 14 padrões, 103 fontes",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.0 A base foi carregada",
+  "nome": "os dados de teste continuam (clientes e OS)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.1 Cliente: cadastrar carro vincula à base e mostra ficha e pontos de atenção",
+  "nome": "Gol 2012 vincula sozinho a uma linha da base",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.1 Cliente: cadastrar carro vincula à base e mostra ficha e pontos de atenção",
+  "nome": "a tela do veículo mostra a ficha com a origem de cada valor",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.1 Cliente: cadastrar carro vincula à base e mostra ficha e pontos de atenção",
+  "nome": "mostra os pontos de atenção com a frase 'não sobre este carro'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.1 Cliente: cadastrar carro vincula à base e mostra ficha e pontos de atenção",
+  "nome": "Gol mostra pelo menos os 4 pontos de atenção da base",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.1 Cliente: cadastrar carro vincula à base e mostra ficha e pontos de atenção",
+  "nome": "Onix Plus 2022 vincula à geração 2019–hoje",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.1 Cliente: cadastrar carro vincula à base e mostra ficha e pontos de atenção",
+  "nome": "mostra a correia banhada a óleo como gravidade alta",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.1 Cliente: cadastrar carro vincula à base e mostra ficha e pontos de atenção",
+  "nome": "carro fora da base salva sem erro e fica 'em análise' com os padrões gerais",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.2 Alerta de óleo usa o intervalo do modelo (ou a prática de oficina) e o tempo",
+  "nome": "alerta de óleo diz de onde veio o intervalo (montadora ou prática de oficina)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.3 Buscar serviço mostra pneus e litros de óleo do carro",
+  "nome": "para troca de óleo mostra a quantidade de litros da ficha",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.3 Buscar serviço mostra pneus e litros de óleo do carro",
+  "nome": "para pneus mostra a medida original",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "cliente pede troca de óleo do Gol na Garcia",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "OS mostra a Ficha do veículo completa (com práticas de oficina) e os defeitos do modelo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "sugestão SEM prova é barrada",
+  "ok": false,
+  "detalhe": "gravou sem prova",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "sugestão com prova fica pendente",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "enquanto pendente, a base NÃO muda para o cliente",
+  "ok": false,
+  "detalhe": "mudou antes de aprovar",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "Admin vê a sugestão com valor atual, valor sugerido e prova",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "Admin aprova e o campo passa a valer",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "a ficha mostra o valor novo marcado 'Ajuste de OS aprovado'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "mecânico registra defeito novo e ele entra 'em análise'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "o defeito em análise NÃO aparece para o cliente",
+  "ok": false,
+  "detalhe": "apareceu antes da aprovação",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.4 Prestador: ficha na OS, sugerir correção (com prova) e aprovação do Admin",
+  "nome": "Admin aprova o defeito e ele passa a valer",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.5 Anúncio: ficha técnica e pontos de atenção só com origem identificada",
+  "nome": "Mariana anuncia o Gol",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.5 Anúncio: ficha técnica e pontos de atenção só com origem identificada",
+  "nome": "ao vender, o vendedor vê os pontos de atenção do modelo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.5 Anúncio: ficha técnica e pontos de atenção só com origem identificada",
+  "nome": "outro cliente vê a ficha técnica e a frase 'relatos sobre o modelo'",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.5 Anúncio: ficha técnica e pontos de atenção só com origem identificada",
+  "nome": "o anúncio não mostra práticas de oficina (só campos do anúncio)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.5 Anúncio: ficha técnica e pontos de atenção só com origem identificada",
+  "nome": "nenhum item de compilação de terceiros aparece no anúncio",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.6 Admin: conferir compilação passa o item a aparecer no anúncio",
+  "nome": "Admin tem a lista de itens da compilação a conferir",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.6 Admin: conferir compilação passa o item a aparecer no anúncio",
+  "nome": "Admin confirma um item com outra fonte e a origem muda",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.7 Frota: ficha do modelo e intervalo de óleo",
+  "nome": "prontuário do veículo da frota mostra a ficha do modelo (ou os padrões gerais)",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.7 Frota: ficha do modelo e intervalo de óleo",
+  "nome": "preventiva mostra o intervalo de óleo por modelo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.7 Frota: ficha do modelo e intervalo de óleo",
+  "nome": "tela de limite de km continua abrindo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
+  "secao": "9.8 Reiniciar não perde dados",
+  "nome": "ajuste aprovado e dados de teste continuam no banco",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase9"
+ },
+ {
   "secao": "8.1 Permissões do funcionário no servidor",
   "nome": "funcionário digitando /prestador/funcionarios é mandado de volta ao painel",
   "ok": true,
@@ -4326,6 +4620,41 @@
   "fase": "fase8"
  },
  {
+  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
+  "nome": "mesma placa (mesmo com hífen/minúscula) não pode ser cadastrada de novo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase8"
+ },
+ {
+  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
+  "nome": "carro que já tem anúncio ativo não pode ser anunciado de novo",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase8"
+ },
+ {
+  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
+  "nome": "taxa negativa é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase8"
+ },
+ {
+  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
+  "nome": "taxa acima de 100% (fração maior que 1) é barrada",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase8"
+ },
+ {
+  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
+  "nome": "agendar numa data que já passou é barrado",
+  "ok": true,
+  "detalhe": "",
+  "fase": "fase8"
+ },
+ {
   "secao": "8.4 Cliente faltou, perfil, catálogo, comparador, busca, coordenadas",
   "nome": "prestador registra que o cliente faltou (pedido cancelado)",
   "ok": true,
@@ -4394,96 +4723,5 @@
   "ok": true,
   "detalhe": "",
   "fase": "fase8"
- },
- {
-  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
-  "nome": "mesma placa (mesmo com hífen/minúscula) não pode ser cadastrada de novo",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase8"
- },
- {
-  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
-  "nome": "carro que já tem anúncio ativo não pode ser anunciado de novo",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase8"
- },
- {
-  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
-  "nome": "taxa negativa é barrada",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase8"
- },
- {
-  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
-  "nome": "taxa acima de 100% (fração maior que 1) é barrada",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase8"
- },
- {
-  "secao": "8.3 Placa e anúncio duplicados, data no passado, taxa negativa",
-  "nome": "agendar numa data que já passou é barrado",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase8"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "comprador pede vistoria condicionada à empresa parceira",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase4a"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "vendedora pede cautelar",
-  "ok": false,
-  "detalhe": "formulario nao encontrado: {\"btn\":\"Pedir cautelar\"}",
-  "fase": "fase4a"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "vistoriador vê os dois pedidos na agenda de laudos",
-  "ok": false,
-  "detalhe": "pedidos nao aparecem",
-  "fase": "fase4a"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "vistoriador REPROVA a condicionada (observação)",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase4a"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "vistoriador APROVA a cautelar",
-  "ok": false,
-  "detalhe": "formulario nao encontrado: {\"tem\":[\"laudo_id\"],\"valor\":\"5\",\"btn\":\"Aprovar\"}",
-  "fase": "fase4a"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "cautelar aprovada dá o selo Certificado ao veículo",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase4a"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "anúncio sobe para 'certificado' depois da cautelar",
-  "ok": false,
-  "detalhe": "classificacao: bom_estado",
-  "fase": "fase4a"
- },
- {
-  "secao": "4.4 Vistoria cautelar e condicionada: pedido, laudo do vistoriador e selo Certificado",
-  "nome": "comprador vê o selo e os laudos na página do anúncio",
-  "ok": true,
-  "detalhe": "",
-  "fase": "fase4a"
  }
 ]

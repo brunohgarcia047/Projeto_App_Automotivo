@@ -4,6 +4,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { CONFIG_PADRAO } from "./config";
 import { TABELAS_FROTA } from "./schema-frota";
+import { COLUNAS_REFERENCIA, TABELAS_REFERENCIA } from "./schema-referencia";
 import { semearFrota } from "./seed-frota";
 
 export const VERSAO_SCHEMA = 5;
@@ -373,6 +374,8 @@ export function criarTabelas(db: DatabaseSync) {
   // Coluna nova (aditiva, não apaga dados): para quem a mensagem foi enviada (0 = mensagem antiga, visível só ao vendedor e a quem escreveu).
   try { db.exec("ALTER TABLE mensagens ADD COLUMN para_cliente_id INTEGER NOT NULL DEFAULT 0"); } catch { /* já existe */ }
   db.exec(TABELAS_FROTA);
+  db.exec(TABELAS_REFERENCIA);
+  for (const sql of COLUNAS_REFERENCIA) { try { db.exec(sql); } catch { /* coluna já existe */ } }
   db.prepare("INSERT OR REPLACE INTO meta (chave, valor) VALUES ('versao', ?)").run(String(VERSAO_SCHEMA));
   const insCfg = db.prepare("INSERT OR IGNORE INTO config (chave, valor) VALUES (?, ?)");
   for (const [k, v] of Object.entries(CONFIG_PADRAO)) insCfg.run(k, v);

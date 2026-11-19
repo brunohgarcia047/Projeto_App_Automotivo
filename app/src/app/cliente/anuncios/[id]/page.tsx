@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { enviarMensagemAnuncio, mudarStatusAnuncio, pedirLaudo } from "@/actions/cliente";
 import { listarLaudosDoVeiculo, listarOSDoVeiculo, listarPrestadores, listarVeiculosDoCliente, obterAnuncio } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
+import { defeitoResolvidoEmOS, defeitosDoModelo, modeloUnico } from "@/lib/referencia";
+import { FichaReferencia, PontosAtencao } from "@/components/FichaReferencia";
 import { dataBr, dataHoraBr, moeda } from "@/lib/orcamento";
 import { CLASSIFICACAO_LABEL } from "@/lib/tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
@@ -14,6 +16,10 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
   const a = obterAnuncio(Number(id));
   if (!a) notFound();
   const sou = a.vendedor_id === s.id;
+  const refAnuncio = modeloUnico(a.veiculo.marca, a.veiculo.modelo, a.veiculo.ano);
+  const refId = a.veiculo.ref_modelo_id ?? refAnuncio?.id ?? null;
+  const pontos = defeitosDoModelo(a.veiculo.marca, a.veiculo.modelo, { perfil: "anuncio" });
+  const resolvidosAnuncio = Object.fromEntries(pontos.map((d) => [d.id, defeitoResolvidoEmOS(a.veiculo_id, d)]).filter(([, r]) => r)) as Record<number, { osId: number; data: string }>;
   // Conversa privada: o comprador só vê o que trocou com o vendedor; o vendedor vê a conversa de cada interessado.
   const mensagens = sou ? a.mensagens : a.mensagens.filter((m) => m.de_cliente_id === s.id || m.para_cliente_id === s.id);
   const interessados = [...new Map(a.mensagens.filter((m) => m.de_cliente_id !== a.vendedor_id).map((m) => [m.de_cliente_id, m.de_nome])).entries()];
@@ -68,6 +74,11 @@ export default async function AnuncioPage(props: PageProps<"/cliente/anuncios/[i
               <div className="mt-2 flex justify-between border-t border-borda pt-2 text-sm font-semibold"><span>Total estimado dos reparos</span><span>{moeda(a.custoReparos)}</span></div>
               <div className="text-xs text-texto-suave">Carro + reparos: {moeda(a.preco + a.custoReparos)}. Estimativa para calcular a margem; a decisão técnica é das oficinas.</div>
             </Cartao>
+          )}
+
+          {refId && <FichaReferencia modeloId={refId} perfil="anuncio" titulo="Ficha técnica" />}
+          {pontos.length > 0 && (
+            <PontosAtencao defeitos={pontos} resolvidos={resolvidosAnuncio} href="/cliente/buscar?categoria=oficina" acaoRotulo="Pedir avaliação na oficina de confiança" aviso="Relatos sobre o modelo, não sobre este carro." />
           )}
 
           <Cartao>

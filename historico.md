@@ -403,3 +403,8 @@ Pendências: ações com abertura repetida (`exigirSessao`), dois cadastros de f
 
 ## 15. Sessão de 2026-11-18: correção dos problemas achados no teste
 - Ponto de retorno: tag `antes-correcoes-teste`. Corrigido: permissões do funcionário no servidor (`exigirDono`/`exigirFinanceiro`), chat privado (coluna `para_cliente_id`, adicionada sem apagar dados), taxa negativa/maior que 100%, placa e anúncio duplicados, agendamento no passado, botão "Cliente faltou", tela Perfil do prestador, Catálogo da autopeça, comparador com várias autopeças, busca "insulfilm", coordenadas de mais cidades, selo Certificado em anúncio já ativo, LGPD pausa anúncios. Conferido por `testes/08-correcoes.js` (27 verificações).
+
+## 16. Sessão de 2026-11-19: base de referência de veículos
+- Ponto de retorno: tag `antes-base-referencia`. Pacote de `importacao/base-referencia/` instalado em `lib/` (tabelas `ref_*` aditivas, coluna `veiculos.ref_modelo_id`; dados de teste preservados).
+- Telas: ficha e pontos de atenção (cliente, prestador na OS, frota, anúncio), escolha do motor, alerta de óleo pelo modelo e pelo tempo, dica de litros/pneus na busca, sugerir correção e registrar defeito na OS, aba Admin "Base de veículos". Conferido por `testes/09-base-referencia.js`.
+- Não feito: busca automática por IA (plano em `atualizacao-base-manutencao-ia.md`), anexar comprovante de reparo ao anunciar, lista de defeitos do modelo dentro do repasse. Primeira tarefa do Admin: conferir os itens de compilação (17 pendentes).

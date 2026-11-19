@@ -11,11 +11,16 @@ import {
   recusarOS,
   registrarEntrada,
   registrarFaltaCliente,
+  escolherMotorOSAction,
+  registrarDefeitoAction,
+  sugerirCorrecaoAction,
   registrarVistoriaEntrada,
   removerItemOrcamento,
 } from "@/actions/prestador";
 import { listarFuncionarios, listarPecas, obterOS } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
+import { defeitosDoModelo, encontrarModelos, vincularVeiculo } from "@/lib/referencia";
+import { FichaReferencia, PadroesGerais, PontosAtencao } from "@/components/FichaReferencia";
 import { dataBr, dataHoraBr, formatarHoras, horasEntre, moeda } from "@/lib/orcamento";
 import {
   GRUPO_LABEL,
@@ -38,6 +43,9 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
   const sp = await props.searchParams;
   const os = obterOS(Number(id));
   if (!os) notFound();
+  const ref = vincularVeiculo(os.veiculo);
+  const opcoesMotor = ref ? [] : encontrarModelos(os.veiculo.marca, os.veiculo.modelo, os.veiculo.ano);
+  const defeitosModelo = defeitosDoModelo(os.veiculo.marca, os.veiculo.modelo);
   if (os.prestador_id !== s.id) redirect("/prestador");
   const pecas = listarPecas();
   const funcionarios = listarFuncionarios(s.id).filter((f) => f.ativo);
@@ -65,9 +73,51 @@ export default async function OSPrestadorPage(props: PageProps<"/prestador/os/[i
       {!os.veiculo.documento_conferido && <Aviso tipo="info">Ano e versão não conferidos pelo cliente</Aviso>}
       {os.os_original_id && <Aviso tipo="info">Garantia da OS #{os.os_original_id}</Aviso>}
       {os.tipo === "emergencia" && <Aviso tipo="info">Emergência</Aviso>}
+      {sp.sugestao && <Aviso tipo="sucesso">Sugestão enviada ao administrador</Aviso>}
+      {sp.defeito && <Aviso tipo="sucesso">Defeito registrado, em análise</Aviso>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
+          {ref ? (
+            <FichaReferencia modeloId={ref.id} perfil="prestador" titulo="Ficha do veículo">
+              {(campo, valor) => (
+                <details className="mt-1 text-xs">
+                  <summary className="cursor-pointer text-primaria">Sugerir correção</summary>
+                  <form action={sugerirCorrecaoAction} className="mt-1 grid gap-1 sm:grid-cols-4">
+                    <input type="hidden" name="os_id" value={os.id} /><input type="hidden" name="campo" value={campo} />
+                    <input name="valor" placeholder="Valor certo" defaultValue={valor} className={classeInput} />
+                    <input name="motivo" placeholder="Motivo" className={classeInput} />
+                    <input name="prova" required placeholder="Prova: foto do manual, etiqueta ou peça" className={classeInput} />
+                    <Botao variante="secundario">Enviar</Botao>
+                  </form>
+                </details>
+              )}
+            </FichaReferencia>
+          ) : opcoesMotor.length > 1 ? (
+            <Cartao>
+              <Subtitulo>Motor do carro</Subtitulo>
+              <form action={escolherMotorOSAction} className="flex flex-wrap items-end gap-2">
+                <input type="hidden" name="os_id" value={os.id} />
+                <select name="ref_modelo_id" className={classeInput}>{opcoesMotor.map((m) => <option key={m.id} value={m.id}>{m.geracao} · motor {m.motor}</option>)}</select>
+                <Botao variante="secundario">Confirmar</Botao>
+              </form>
+            </Cartao>
+          ) : <PadroesGerais />}
+          {defeitosModelo.length > 0 && <PontosAtencao defeitos={defeitosModelo} linkOrcamento={false} aviso="Defeitos conhecidos deste modelo, para o diagnóstico. São relatos do modelo, não deste carro." />}
+          <Cartao>
+            <details>
+              <summary className="cursor-pointer text-sm font-semibold">Registrar defeito visto neste carro</summary>
+              <form action={registrarDefeitoAction} className="mt-2 grid gap-2 sm:grid-cols-2">
+                <input type="hidden" name="os_id" value={os.id} />
+                <Campo rotulo="Defeito"><input name="defeito" required className={classeInput} /></Campo>
+                <Campo rotulo="Gravidade"><select name="gravidade" className={classeInput} defaultValue="media"><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select></Campo>
+                <Campo rotulo="Sintoma"><input name="sintoma" className={classeInput} /></Campo>
+                <Campo rotulo="O que verificar"><input name="verificar" className={classeInput} /></Campo>
+                <div className="sm:col-span-2"><Botao variante="secundario">Registrar (entra em análise)</Botao></div>
+              </form>
+            </details>
+          </Cartao>
+
           {os.descricao && (
             <Cartao>
               <Subtitulo>Relato do cliente</Subtitulo>

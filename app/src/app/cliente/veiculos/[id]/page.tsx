@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { conferirDocumentoVeiculo, pedirLaudo, registrarKmVeiculo, registrarVistoriaInicial } from "@/actions/cliente";
+import { conferirDocumentoVeiculo, escolherMotorAction, pedirLaudo, registrarKmVeiculo, registrarVistoriaInicial } from "@/actions/cliente";
 import {
   alertasDoVeiculo,
   estimativaKmSemanal,
@@ -13,6 +13,8 @@ import {
   obterVeiculo,
 } from "@/lib/repo";
 import { exigirSessao } from "@/lib/sessao";
+import { defeitoResolvidoEmOS, defeitosDoModelo, encontrarModelos, vincularVeiculo } from "@/lib/referencia";
+import { FichaReferencia, PadroesGerais, PontosAtencao } from "@/components/FichaReferencia";
 import { dataBr } from "@/lib/orcamento";
 import { ORIGEM_KM_LABEL, PORTES, TIPO_LAUDO_LABEL, TIPO_VISTORIA_LABEL } from "@/lib/tipos";
 import { ChecklistVistoria } from "@/components/Vistoria";
@@ -29,7 +31,11 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
   const kms = listarKm(veiculo.id);
   const vistorias = listarVistorias(veiculo.id);
   const ordens = listarOSDoVeiculo(veiculo.id);
-  const alertas = alertasDoVeiculo(veiculo);
+  const ref = vincularVeiculo(veiculo); // liga sozinho quando só há um motor possível
+  const opcoesMotor = ref ? [] : encontrarModelos(veiculo.marca, veiculo.modelo, veiculo.ano);
+  const defeitos = defeitosDoModelo(veiculo.marca, veiculo.modelo);
+  const resolvidos = Object.fromEntries(defeitos.map((d) => [d.id, defeitoResolvidoEmOS(veiculo.id, d)]).filter(([, r]) => r));
+  const alertas = alertasDoVeiculo({ ...veiculo, ref_modelo_id: ref?.id ?? veiculo.ref_modelo_id });
   const laudos = listarLaudosDoVeiculo(veiculo.id);
   const garantias = garantiasVigentes(s.id).filter((g) => g.os.veiculo_id === veiculo.id);
   const temVistoriaInicial = vistorias.some((v) => v.tipo === "inicial");
@@ -81,6 +87,27 @@ export default async function VeiculoPage(props: PageProps<"/cliente/veiculos/[i
               </ul>
             )}
           </Cartao>
+
+          {ref ? (
+            <FichaReferencia modeloId={ref.id} perfil="cliente" />
+          ) : opcoesMotor.length > 1 ? (
+            <Cartao>
+              <Subtitulo>Qual é o motor do seu carro?</Subtitulo>
+              <form action={escolherMotorAction} className="flex flex-wrap items-end gap-2">
+                <input type="hidden" name="veiculo_id" value={veiculo.id} />
+                <select name="ref_modelo_id" className={classeInput}>
+                  {opcoesMotor.map((m) => <option key={m.id} value={m.id}>{m.geracao} · motor {m.motor}</option>)}
+                </select>
+                <Botao variante="secundario">Confirmar motor</Botao>
+              </form>
+            </Cartao>
+          ) : (
+            <>
+              <Aviso tipo="info">Modelo em análise: ainda não temos a ficha do seu carro.</Aviso>
+              <PadroesGerais />
+            </>
+          )}
+          {defeitos.length > 0 && <PontosAtencao defeitos={defeitos} resolvidos={resolvidos as Record<number, { osId: number; data: string }>} />}
 
           <Cartao>
             <Subtitulo>Histórico de serviços</Subtitulo>

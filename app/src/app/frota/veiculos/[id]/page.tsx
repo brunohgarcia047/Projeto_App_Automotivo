@@ -27,6 +27,8 @@ import {
 import { listarPoliciais } from "@/lib/frota-pm";
 import { listarClientes } from "@/lib/repo";
 import { exigirFrota } from "@/lib/sessao-frota";
+import { modeloUnico, defeitosDoModelo } from "@/lib/referencia";
+import { FichaReferencia, PadroesGerais, PontosAtencao } from "@/components/FichaReferencia";
 import { dataBr, dataHoraBr, moeda } from "@/lib/orcamento";
 import { STATUS_VEICULO_COR, STATUS_VEICULO_LABEL, TIPO_TAREFA_LABEL, TIPO_VINCULO_LABEL, TIPO_VISTORIA_FROTA_LABEL, type TipoVinculo } from "@/lib/frota-tipos";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, Vazio, classeInput } from "@/components/ui";
@@ -78,6 +80,17 @@ export default async function VeiculoFrotaPage(props: PageProps<"/frota/veiculos
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
+          {(() => {
+            const ref = modeloUnico(v.marca, v.modelo, v.ano);
+            const def = defeitosDoModelo(v.marca, v.modelo);
+            return (
+              <>
+                {ref ? <FichaReferencia modeloId={ref.id} perfil="prestador" titulo="Ficha de manutenção do modelo" /> : <PadroesGerais />}
+                {def.length > 0 && <PontosAtencao defeitos={def} linkOrcamento={false} aviso="Relatos sobre o modelo, não sobre este veículo." />}
+              </>
+            );
+          })()}
+
           <Cartao>
             <Subtitulo>Vínculos</Subtitulo>
             {vin ? (

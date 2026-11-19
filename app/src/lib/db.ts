@@ -4,6 +4,7 @@
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import fs from "node:fs";
+import { semearReferencia } from "./seed-referencia";
 import { VERSAO_SCHEMA, apagarTudo, criarTabelas, semearDados, versaoAtual } from "./schema";
 import { CONFIG_PADRAO, type ChaveConfig } from "./config";
 import { CONFIG_ORCAMENTO } from "./orcamento";
@@ -27,6 +28,7 @@ export function db(): DatabaseSync {
     }
     criarTabelas(conexao);
     semearDados(conexao);
+    semearReferencia(conexao);
     globalThis.__db = conexao;
     carregarConfig();
   }

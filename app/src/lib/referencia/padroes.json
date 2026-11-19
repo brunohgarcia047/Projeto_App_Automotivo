@@ -1,0 +1,128 @@
+[
+ {
+  "id": "palhetas-do-limpador",
+  "item": "Palhetas do limpador",
+  "recomendacao": "Trocar pelo menos uma vez por ano, ou antes se aparecerem faixas e riscos no vidro, ruído, trepidação ou falha na limpeza. A Valeo também indica 12 meses.",
+  "quem_recomenda": "Bosch; Valeo",
+  "lembrete_app": "1 vez por ano, de preferência antes da temporada de chuvas",
+  "ressalva": "Antes de trocar, conferir a regulagem do braço do limpador: braço desregulado imita palheta gasta (Bosch).",
+  "fonte": "https://mecanicaonline.com.br/2007/08/manutencao-das-palhetas-e-iluminacao-garantem-seguranca/"
+ },
+ {
+  "id": "amortecedores",
+  "item": "Amortecedores",
+  "recomendacao": "Monroe Brasil: inspecionar a cada 10.000 km; não existe prazo nem km padrão para a troca. Cofap: troca preventiva em torno de 40.000 km, dependendo do jeito de dirigir e do piso. Trocar sempre aos pares.",
+  "quem_recomenda": "Monroe (Tenneco); Cofap (Marelli)",
+  "lembrete_app": "Inspeção a cada 10.000 km. A partir de 40.000 km, sugerir avaliação (teste), não troca",
+  "ressalva": "O prazo fixo de 40 mil km é contestado pela imprensa especializada e a própria Monroe retirou essa indicação. Apresentar como 'avaliar', nunca como 'troca obrigatória', para não parecer venda empurrada.",
+  "fonte": "https://mecanicaonline.com.br/?p=11718"
+ },
+ {
+  "id": "pneus-desgaste",
+  "item": "Pneus: desgaste",
+  "recomendacao": "Limite legal: sulco de 1,6 mm, marcado pelo indicador TWI. Perto de 2 mm já é sinal amarelo para trocar.",
+  "quem_recomenda": "Legislação (TWI); imprensa técnica",
+  "lembrete_app": "Alertar quando o mecânico registrar sulco abaixo de 3 mm; obrigatório trocar em 1,6 mm",
+  "ressalva": "Em pista molhada a aderência cai bem antes do limite legal.",
+  "fonte": "https://motorshow.com.br/pneus-tire-suas-duvidas-sobre-os-codigos-periodo-de-calibracao-e-quando-trocar/"
+ },
+ {
+  "id": "pneus-idade",
+  "item": "Pneus: idade",
+  "recomendacao": "Michelin: depois de 5 anos de uso, inspeção por profissional pelo menos 1 vez por ano; troca recomendada aos 10 anos da fabricação, mesmo com sulco. A data está no código DOT (ex.: 3521 = 35ª semana de 2021).",
+  "quem_recomenda": "Michelin",
+  "lembrete_app": "Aos 5 anos de uso: inspeção anual. Aos 10 anos da fabricação (DOT): troca",
+  "ressalva": "Carro que roda pouco pode ter pneu com sulco bom e borracha vencida.",
+  "fonte": "https://www.em.com.br/emfoco/?p=261443"
+ },
+ {
+  "id": "pneus-rodizio",
+  "item": "Pneus: rodízio",
+  "recomendacao": "Goodyear: rodízio a cada 5.000 km. Pirelli: entre 5.000 e 10.000 km, conforme o uso; pneus direcionais só trocam de frente para trás no mesmo lado.",
+  "quem_recomenda": "Goodyear; Pirelli",
+  "lembrete_app": "A cada 10.000 km, junto com a troca de óleo (pode ser a cada 5.000 km)",
+  "ressalva": "Seguir o sentido de rodízio do tipo de pneu (direcional não troca em X).",
+  "fonte": "https://pirelli.com/tyres/pt-br/carro/manual-de-uso-e-garantia"
+ },
+ {
+  "id": "alinhamento-e-balanceamento",
+  "item": "Alinhamento e balanceamento",
+  "recomendacao": "Goodyear: verificar no máximo a cada 5.000 km (ou 6 meses), após impactos fortes, desgaste irregular e troca de pneus. Prática comum do mercado: a cada 10.000 km.",
+  "quem_recomenda": "Goodyear; prática de mercado",
+  "lembrete_app": "A cada 10.000 km ou após buraco forte, volante torto ou vibração",
+  "ressalva": "Prazo da Goodyear consta no certificado de garantia do pneu: vale avisar o cliente que isso pode pesar numa reclamação de garantia.",
+  "fonte": "https://images.goodyear.com.br/content-uploads/www.goodyear.com.br/certificado-garantia-goodyear-final.pdf"
+ },
+ {
+  "id": "calibragem",
+  "item": "Calibragem",
+  "recomendacao": "Verificar a pressão semanalmente, com os pneus frios, inclusive o estepe.",
+  "quem_recomenda": "Imprensa técnica; fabricantes de pneus",
+  "lembrete_app": "Lembrete quinzenal opcional no app",
+  "ressalva": "Pressão certa está na etiqueta da porta do motorista ou na tampa do tanque.",
+  "fonte": "https://mecanicaonline.com.br/2026/08/pneu-tem-prazo-de-validade-desvende-cinco-mitos/"
+ },
+ {
+  "id": "pastilhas-e-discos-de-freio",
+  "item": "Pastilhas e discos de freio",
+  "recomendacao": "Cobreq: verificar as pastilhas a cada 5.000 km e o sistema completo a cada 10.000 km; espessura mínima do material de 2 mm. Fras-le: não pode ter menos de 3 mm. Disco: trocar quando chegar à espessura mínima gravada nele.",
+  "quem_recomenda": "Cobreq; Fras-le; Bosch",
+  "lembrete_app": "Inspeção a cada 10.000 km (junto com o óleo). Alerta com 3 mm; troca obrigatória com 2 mm",
+  "ressalva": "Pastilha gasta até o metal estraga o disco e encarece o serviço: bom argumento para a inspeção, não para troca antecipada.",
+  "fonte": "https://www.portaldotransito.com.br/noticias/cinco-pistas-que-revelam-problemas-nas-pastilhas-de-freio/?noamp=mobile"
+ },
+ {
+  "id": "fluido-de-freio",
+  "item": "Fluido de freio",
+  "recomendacao": "Prática preventiva de oficinas: trocar a cada 20.000 km ou 1 ano, junto com uma das trocas de óleo. Montadoras costumam pedir a cada 2 anos (Honda: 36 meses).",
+  "quem_recomenda": "Prática de oficina (informada pelo usuário); montadoras",
+  "lembrete_app": "A cada 20.000 km ou 1 ano (prevenção) — mostrar ao lado do prazo de fábrica",
+  "ressalva": "Apresentar como prevenção, não como exigência de fábrica.",
+  "fonte": null
+ },
+ {
+  "id": "oleo-e-filtro-de-oleo",
+  "item": "Óleo e filtro de óleo",
+  "recomendacao": "Prática de motoristas e mecânicos: a cada 10.000 km ou 6 meses, o que vier primeiro, sempre com o filtro de óleo.",
+  "quem_recomenda": "Prática de oficina (informada pelo usuário)",
+  "lembrete_app": "A cada 10.000 km ou 6 meses",
+  "ressalva": "Usar sempre o óleo da norma do manual; nos motores com correia banhada a óleo isso é decisivo.",
+  "fonte": null
+ },
+ {
+  "id": "filtro-de-cabine-e-higienizacao-do-ar",
+  "item": "Filtro de cabine e higienização do ar",
+  "recomendacao": "Mann-Filter: trocar 1 vez por ano ou a cada 15.000 km em condições normais; trocar, nunca limpar. Tecfil: em clima úmido o filtro satura mais rápido. Mercado: higienização do ar-condicionado a cada 6 meses ou 1 vez por ano.",
+  "quem_recomenda": "Mann-Filter; Tecfil",
+  "lembrete_app": "Filtro: 1 vez por ano ou 10.000–15.000 km. Higienização: 1 vez por ano",
+  "ressalva": "Blumenau é úmida: vale sugerir o prazo mais curto. Cheiro de mofo é o sinal mais comum.",
+  "fonte": "https://omecanico.com.br/filtro-de-cabine-nao-pode-ficar-de-lado/"
+ },
+ {
+  "id": "velas-e-cabos-de-ignicao",
+  "item": "Velas e cabos de ignição",
+  "recomendacao": "NGK: retirar e inspecionar as velas a cada 10.000 km ou 1 vez por ano; troca conforme a montadora, de 30.000 km (convencionais) a 100.000 km (irídio). Cabos: trocar a cada 60.000 km ou 3 anos.",
+  "quem_recomenda": "NGK (Niterra)",
+  "lembrete_app": "Inspeção a cada 10.000 km. Troca pelo plano da montadora; cabos aos 60.000 km ou 3 anos",
+  "ressalva": "Vela de irídio não é eterna: seguir o prazo do motor.",
+  "fonte": "https://omecanico.com.br/?p=14352"
+ },
+ {
+  "id": "bateria",
+  "item": "Bateria",
+  "recomendacao": "Moura: vida útil média de 2 a 3 anos, podendo chegar ao dobro. Teste a cada revisão e antes de viagens.",
+  "quem_recomenda": "Moura; Heliar",
+  "lembrete_app": "Teste a cada revisão; alerta a partir de 2 anos de uso",
+  "ressalva": "Partida fraca e luzes oscilando são os sinais; antes de trocar, testar também o alternador.",
+  "fonte": "https://www.vrum.com.br/noticias/bateria-tudo-sobre-esse-componente-importantissimo-para-o-carro/"
+ },
+ {
+  "id": "correia-de-acessorios-polias-e-tensor",
+  "item": "Correia de acessórios, polias e tensor",
+  "recomendacao": "Gates: inspeção a cada 10.000 km e troca preventiva entre 40.000 e 60.000 km, seguindo o manual do veículo. Veyance: inspeção a cada 15.000 km.",
+  "quem_recomenda": "Gates; Veyance (Goodyear correias)",
+  "lembrete_app": "Inspeção a cada 10.000 km; avaliar troca entre 40.000 e 60.000 km",
+  "ressalva": "Onde o manual do carro dá prazo (ex.: Peugeot 80.000 km ou 4 anos), vale o manual.",
+  "fonte": "https://oficinabrasil.com.br/noticia/entrevistas/com-a-diversidade-da-frota-circulante-gates-revela-como-faz-para-desenvolver-seu-portifolio"
+ }
+]

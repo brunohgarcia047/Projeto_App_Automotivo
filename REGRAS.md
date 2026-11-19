@@ -183,3 +183,18 @@ Estas telas só leem os dados e as regras que já existem. Nenhuma delas altera 
 - **Regras e taxas**: simulador de OS (peças, margem da oficina, mão de obra e taxa do app por origem) e de guincho (saída + ida e volta por km, adicionais limitados ao teto); usam os valores salvos e não gravam. (`components/Simuladores.tsx`)
 - **Aparência**: mostra o contraste do texto sobre o botão, o fundo e os cartões (mínimo recomendado 4,5 para 1). Só avisa. (`components/ContrasteCor.tsx`)
 - **Não adotado do documento de referência** (criaria regras novas): planos pagos de oficina com mensalidade, MRR, preço de frota por veículo e taxa de gestão, garantia de 90 dias pela plataforma, patrocínio por dia.
+
+## Base de referência de veículos (manutenção, padrões e defeitos crônicos)
+
+Dados da planilha `Manutencao_preventiva_Top100_Blumenau.xlsx` (159 linhas de modelo/motor, 14 padrões, 94 defeitos, 103 fontes). Código: `lib/referencia.ts`, `lib/schema-referencia.ts`, `lib/seed-referencia.ts`, `lib/referencia/*.json`. Componentes: `components/FichaReferencia.tsx`.
+
+- A base é referência, não ordem. A decisão técnica é da oficina, e o app não faz venda casada.
+- Nenhum valor aparece sem a origem ao lado (manual da montadora, fonte técnica, referência de mercado, prática de oficina, a confirmar, busca automática).
+- Intervalo de óleo nos alertas: usa o da montadora quando existe; sem ele, vale a prática de oficina (10.000 km ou 6 meses), sempre dita como prática. Considera também o tempo, não só a km. Na locadora e na PM, o intervalo do modelo substitui o fixo da empresa quando existir.
+- Fluido de freio, amortecedor e filtros extras são sugestões preventivas: nunca obrigação, nunca condição de garantia.
+- Valor "a confirmar" mostra o aviso "a confirmar no manual ou na etiqueta do carro".
+- Defeito crônico é do **modelo**, não do carro; todo texto que o mostra diz isso. O defeito registrado numa OS é gravado com o nome do modelo da base (ex.: "Gol"), não com a versão digitada.
+- No anúncio de venda só aparecem defeitos com origem identificada. Itens de compilação feita com IA ficam de fora até o Admin conferir com outra fonte (`MOSTRAR_COMPILACAO_NO_ANUNCIO` em `referencia.ts`).
+- Correção vinda de OS só muda a base depois da aprovação do Admin, exige prova (foto do manual, etiqueta ou peça) e fica marcada "ajuste de OS"; não é apagada quando a planilha é recarregada. Defeito novo de OS entra "em análise" e só aparece aos outros depois da aprovação.
+- Carro fora da base salva normalmente, fica "em análise" e mostra os padrões gerais.
+- Telas: cliente (meu veículo, buscar serviço), prestador (OS), frota (prontuário, preventiva), anúncio e vender, Admin (`/admin/base-veiculos`).

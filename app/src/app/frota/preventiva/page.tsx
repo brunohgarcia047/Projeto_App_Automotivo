@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { criarItemPlanoAction } from "@/actions/frota";
 import { listarPlano, listarVeiculosFrota, mediaKmDia, previsoesVeiculo } from "@/lib/frota";
+import { modeloUnico } from "@/lib/referencia";
 import { exigirFrota } from "@/lib/sessao-frota";
 import { dataBr, moeda } from "@/lib/orcamento";
 import { Aviso, Botao, Campo, Cartao, Etiqueta, Subtitulo, Titulo, classeInput } from "@/components/ui";
@@ -53,6 +54,15 @@ export default async function PreventivaPage(props: PageProps<"/frota/preventiva
                 <Botao variante="secundario" className="w-full">Adicionar item</Botao>
               </form>
             )}
+          </Cartao>
+          <Cartao>
+            <Subtitulo>Intervalo de óleo por modelo</Subtitulo>
+            <ul className="space-y-0.5 text-xs">
+              {[...new Map(veiculos.map((v) => [`${v.marca} ${v.modelo}`, v])).values()].map((v) => {
+                const m = modeloUnico(v.marca, v.modelo, v.ano);
+                return <li key={v.id} className="flex justify-between"><span>{v.marca} {v.modelo}</span><span className="text-texto-suave">{m?.revisao_km ? `${m.revisao_km.toLocaleString("pt-BR")} km (montadora)` : `${ctx.frota.intervalo_oleo_km.toLocaleString("pt-BR")} km (padrão da empresa)`}</span></li>;
+              })}
+            </ul>
           </Cartao>
           <Cartao>
             <Subtitulo>Média de km por dia</Subtitulo>

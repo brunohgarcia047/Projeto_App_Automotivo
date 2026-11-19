@@ -9,6 +9,7 @@ import {
   obterServico,
   type OrdenacaoLista,
 } from "@/lib/repo";
+import { dicaDoServico, vincularVeiculo } from "@/lib/referencia";
 import { contratoAtivoDoCliente } from "@/lib/frota-locacao";
 import { exigirSessao } from "@/lib/sessao";
 import { moeda } from "@/lib/orcamento";
@@ -41,6 +42,9 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
   const categoriaEfetiva = servico?.categoria ?? categoria;
   const servicosDaCategoria = categoriaEfetiva ? listarServicos(categoriaEfetiva).filter((x) => x.nivel !== null) : [];
   const contratoAtivo = contratoAtivoDoCliente(s.id);
+  const veiculoEscolhido = veiculos.find((v) => v.id === veiculoId);
+  const refVeic = veiculoEscolhido ? vincularVeiculo(veiculoEscolhido) : null;
+  const dica = servico && refVeic ? dicaDoServico(refVeic.id, servico.nome) : null;
   const lista = categoriaEfetiva || servico ? listarPrestadoresRanqueados(cliente, categoriaEfetiva, ordenacao, { servicoId: servico?.id, linha, frotistasIds: contratoAtivo ? [contratoAtivo.frotista_id] : [] }) : [];
 
   const linkCom = (mudancas: Record<string, string | undefined>) => {
@@ -106,6 +110,8 @@ export default async function BuscarPage(props: PageProps<"/cliente/buscar">) {
           </div>
         </div>
       )}
+
+      {dica && <p className="mb-4 rounded-lg border border-borda bg-superficie-2 px-3 py-2 text-sm">{dica.texto} <span className="text-xs text-texto-suave">({dica.confianca})</span></p>}
 
       <div className="mb-4 flex flex-wrap gap-2">
         {(Object.keys(CATEGORIAS) as Categoria[])

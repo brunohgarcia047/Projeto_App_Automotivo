@@ -1,6 +1,7 @@
 // Funções de locadora (Fase 2): entrada do cliente, contrato, pagamento semanal, limite de km,
 // manutenção do carro alugado, devolução, entrada de carros de proprietários e extrato.
 import { db, agora } from "./db";
+import { modeloUnico } from "./referencia";
 import { obterCliente } from "./repo";
 import {
   anexarDocumento,
@@ -301,13 +302,17 @@ export function obrigacoesDoVeiculo(veiculoId: number) {
 
 // ---------- Troca de óleo: aviso ao motorista e escalonamento ao administrativo ----------
 export function alertaOleo(v: VeiculoFrota, f: Frotista) {
+  // Intervalo do modelo (base de referência) quando existe; senão o intervalo fixo da empresa.
+  const modelo = modeloUnico(v.marca, v.modelo, v.ano);
+  const doModelo = modelo?.revisao_km ?? null;
+  const intervaloKm = doModelo ?? f.intervalo_oleo_km;
   const rodado = v.km_atual - v.km_ultimo_oleo;
-  const excesso = rodado - f.intervalo_oleo_km;
+  const excesso = rodado - intervaloKm;
   const dataVence = v.data_ultimo_oleo ? new Date(new Date(v.data_ultimo_oleo).getTime() + 180 * DIA) : null;
   const diasAtraso = dataVence ? Math.floor((Date.now() - dataVence.getTime()) / DIA) : 0;
-  const motorista = rodado >= f.intervalo_oleo_km - 1000;
+  const motorista = rodado >= intervaloKm - 1000;
   const administrativo = excesso >= 500 || diasAtraso >= 5;
-  return { rodado, intervalo: f.intervalo_oleo_km, faltam: Math.max(0, f.intervalo_oleo_km - rodado), excesso: Math.max(0, excesso), diasAtraso: Math.max(0, diasAtraso), motorista, administrativo };
+  return { rodado, intervalo: intervaloKm, origem: doModelo ? ("modelo" as const) : ("empresa" as const), faltam: Math.max(0, intervaloKm - rodado), excesso: Math.max(0, excesso), diasAtraso: Math.max(0, diasAtraso), motorista, administrativo };
 }
 
 // ---------- Manutenção do carro alugado ----------

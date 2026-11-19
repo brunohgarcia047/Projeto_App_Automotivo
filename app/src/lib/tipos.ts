@@ -271,6 +271,7 @@ export interface Veiculo {
   certificado: number;
   veiculo_frota_id: number | null;
   encerrado: number;
+  ref_modelo_id: string | null;
   criado_em: string;
 }
 

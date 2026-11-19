@@ -45,6 +45,7 @@ import {
   trocarLinhaOS,
 } from "@/lib/repo";
 import { criarTarefa } from "@/lib/frota";
+import { encontrarModelos, vincularVeiculo } from "@/lib/referencia";
 import { calcularInsulfilm, type AreaInsulfilm, AREAS_INSULFILM } from "@/lib/insulfilm";
 import { EMERGENCIAS, LINHAS_PECA, PORTES, type ItemOrcamento, type LinhaPeca, type Porte, type TipoEmergencia, type TipoLaudo } from "@/lib/tipos";
 
@@ -79,7 +80,21 @@ export async function cadastrarVeiculo(formData: FormData) {
     km_atual: km || 0,
     documento_conferido: formData.get("documento") === "on",
   });
+  // Liga o carro à base de referência (sozinho se houver um só motor; senão a tela do veículo pede para escolher).
+  const criado = obterVeiculo(id);
+  if (criado) vincularVeiculo(criado);
   redirect(`/cliente/veiculos/${id}?novo=1`);
+}
+
+export async function escolherMotorAction(formData: FormData) {
+  const s = await exigirSessao("cliente");
+  const v = obterVeiculo(Number(formData.get("veiculo_id")));
+  if (!v || v.cliente_id !== s.id) redirect("/cliente");
+  const refId = String(formData.get("ref_modelo_id") ?? "");
+  if (!encontrarModelos(v.marca, v.modelo, v.ano).some((m) => m.id === refId)) redirect(`/cliente/veiculos/${v.id}?erro=Escolha+uma+das+opcoes`);
+  vincularVeiculo(v, refId);
+  revalidatePath(`/cliente/veiculos/${v.id}`);
+  redirect(`/cliente/veiculos/${v.id}`);
 }
 
 export async function conferirDocumentoVeiculo(formData: FormData) {
