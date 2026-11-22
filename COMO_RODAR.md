@@ -108,3 +108,7 @@ Só no modo de desenvolvimento (este computador). Escreva a palavra no campo e c
 | | `empresa` | Rota Sul: Admin = Marta, Funcionário = Joel |
 
 Nos cartões Prestador e Frotista, marque **Admin** ou **Funcionário** antes de entrar. Esses atalhos ficam em `app/src/lib/acesso.ts` e devem ser apagados antes de usar o app com gente de verdade.
+
+## Balão SAC
+
+O balão **SAC** (canto da tela) leva a mensagem para Administração › **Mensagens (SAC)**. Para oferecer também o botão do WhatsApp no balão, crie o arquivo `app/.env.local` com a linha `SAC_WHATSAPP=5547999999999` (código do país + DDD + número) e reinicie o app. Teste automático: `node testes/sac.mjs`.

@@ -28,6 +28,21 @@ export function criarTabelas(db: DatabaseSync) {
   db.exec(`
   CREATE TABLE IF NOT EXISTS meta (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS sac_mensagens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    perfil TEXT NOT NULL DEFAULT 'visitante',
+    usuario_id INTEGER,
+    nome TEXT NOT NULL,
+    contato TEXT NOT NULL DEFAULT '',
+    categoria TEXT NOT NULL DEFAULT 'duvida',
+    mensagem TEXT NOT NULL,
+    pagina TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'nova',
+    resposta TEXT NOT NULL DEFAULT '',
+    respondida_em TEXT NOT NULL DEFAULT '',
+    nao_lida INTEGER NOT NULL DEFAULT 0,
+    criado_em TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS clientes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,

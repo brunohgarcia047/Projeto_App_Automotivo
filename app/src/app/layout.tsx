@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { obterConfig } from "@/lib/db";
 import "./globals.css";
+import BalaoSacServidor from "@/components/BalaoSacServidor";
 
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["400", "500", "600", "700", "900"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   } as React.CSSProperties;
   return (
     <html lang="pt-BR" className={`${montserrat.variable} ${inter.variable} h-full antialiased`} style={estilo}>
-      <body className="min-h-full flex flex-col bg-fundo text-texto">{children}</body>
+      <body className="min-h-full flex flex-col bg-fundo text-texto">{children}<BalaoSacServidor /></body>
     </html>
   );
 }
