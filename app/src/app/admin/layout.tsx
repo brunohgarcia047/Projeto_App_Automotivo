@@ -1,6 +1,8 @@
 import { Navegacao } from "@/components/Navegacao";
 import { exigirSessao } from "@/lib/sessao";
 import { db } from "@/lib/db";
+import Link from "next/link";
+import AtualizarSozinho from "@/components/AtualizarSozinho";
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   await exigirSessao("admin");
@@ -24,6 +26,12 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
           { href: "/admin/metricas", rotulo: "Métricas de qualidade" },
         ]}
       />
+      <AtualizarSozinho segundos={20} />
+      {novas > 0 && (
+        <Link href="/admin/mensagens" className="mx-auto mt-4 block w-full max-w-6xl rounded-xl bg-red-600 px-4 py-3 text-center text-sm font-bold text-white">
+          💬 {novas} conversa(s) do SAC aguardando a sua resposta — toque para responder
+        </Link>
+      )}
       <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
     </>
   );

@@ -3,4 +3,5 @@ export const CATEGORIAS_SAC: Record<string, string> = {
   duvida: "Dúvida", problema: "Problema no app", pagamento: "Pagamento ou repasse", sugestao: "Sugestão", elogio: "Elogio",
 };
 export interface ResultadoSac { ok: boolean; mensagem: string }
-export interface ConversaSac { id: number; mensagem: string; resposta: string; status: string; criado_em: string; respondida_em: string }
+export interface TrocaSac { autor: "cliente" | "admin"; texto: string; criado_em: string }
+export interface ConversaSac { id: number; status: string; categoria: string; mensagem: string; criado_em: string; trocas: TrocaSac[] }

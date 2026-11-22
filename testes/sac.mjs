@@ -1,4 +1,4 @@
-// Balão SAC do AutoApp: clientes, prestadores e frotistas escrevem; o administrador responde.
+// Balão SAC do AutoApp: conversa de verdade entre clientes/prestadores/visitantes e o administrador, dentro do app.
 // Uso: node testes/sac.mjs [url-base]   (padrão http://localhost:3000)
 import { criarTeste, texto } from "./_util.mjs";
 const BASE = process.argv[2] ?? "http://localhost:3000";
@@ -44,6 +44,18 @@ ok("mensagem curta demais é recusada", r.corpo.includes("pelo menos 5 letras"))
 const unica = `Dúvida do visitante ${Date.now()}`;
 r = await sac("", { nome: "Visitante Teste", contato: "47 99999-0000", categoria: "duvida", mensagem: unica });
 ok("visitante envia uma mensagem", r.corpo.includes("Recebemos a sua mensagem"), r.corpo.slice(0, 200));
+ok("o aparelho do visitante recebe um código reservado (cookie HttpOnly)", /sac_token=[a-f0-9]{32}/.test(r.setCookie) && /HttpOnly/i.test(r.setCookie), r.setCookie);
+const visitante = r.cookie;
+const visitante2 = (await sac("", { nome: "Outro Visitante", contato: "outro@exemplo.com", mensagem: `Mensagem do outro visitante ${Date.now()}` })).cookie;
+const vp = texto((await pegar("/", visitante)).html);
+ok("o visitante vê a própria conversa no balão, aguardando resposta", vp.includes(unica) && vp.includes("Aguardando resposta"));
+ok("outro visitante NÃO vê a conversa dele", !texto((await pegar("/", visitante2)).html).includes(unica));
+const segunda = `Complemento do visitante ${Date.now()}`;
+r = await enviar("/perfis-teste", "mensagem", { mensagem: segunda }, { ck: visitante, headers: ip(), contem: 'name="conversa"' });
+ok("visitante continua a conversa (sem pedir nome de novo)", r.corpo.includes("Mensagem enviada"), r.corpo.slice(0, 200));
+ok("a nova mensagem aparece na mesma conversa", texto((await pegar("/", visitante)).html).includes(segunda));
+r = await enviar("/perfis-teste", "mensagem", { mensagem: segunda }, { ck: visitante, headers: ip(), contem: 'name="conversa"' });
+ok("repetir a mesma mensagem dentro da conversa é recusado", r.corpo.includes("já enviou essa mensagem"), r.corpo.slice(0, 200));
 r = await sac("", { nome: "Visitante Teste", contato: "47 99999-0000", mensagem: unica }, { "x-forwarded-for": "198.51.100.77" });
 ok("a mesma mensagem enviada de novo é recusada", r.corpo.includes("já enviou essa mensagem"));
 const doCliente = `Meu orçamento não chegou ${Date.now()}`;
@@ -70,7 +82,8 @@ ok("SEGURANÇA: cliente não abre a caixa de entrada (volta para a entrada)", (a
 ok("SEGURANÇA: prestador não abre a caixa de entrada", (await pegar("/admin/mensagens", prestador)).status >= 300);
 ok("SEGURANÇA: visitante não abre a caixa de entrada", (await pegar("/admin/mensagens")).status >= 300);
 let c = await caixa();
-ok("admin vê a mensagem do visitante com contato e link do WhatsApp", c.includes(unica) && c.includes("47 99999-0000") && (await pegar("/admin/mensagens", admin)).html.includes("https://wa.me/5547999990000"));
+ok("admin vê a conversa do visitante inteira (as 2 mensagens) e o contato", c.includes(unica) && c.includes(segunda) && c.includes("47 99999-0000") && c.indexOf(unica) < c.indexOf(segunda));
+ok("o admin NÃO é mandado para o WhatsApp: tem o campo de resposta dentro do app", (await pegar("/admin/mensagens", admin)).html.includes("Escreva a resposta para o cliente") && !c.includes("wa.me"));
 ok("admin vê quem mandou: cliente e prestador, com a categoria", c.includes(doCliente) && c.includes("Cliente") && c.includes("Problema no app") && c.includes(doPrestador) && c.includes("Prestador") && c.includes("Pagamento ou repasse"));
 ok("o menu do administrador mostra quantas mensagens estão novas", /Mensagens \(\d+\)/.test(c));
 const xss = "<script>alert('xss')</script> teste";
@@ -85,10 +98,22 @@ ok("admin: resposta vazia é recusada", !!r.erro, JSON.stringify(r));
 r = await enviar("/admin/mensagens", "resposta", { resposta: "Já reenviamos o seu orçamento. Obrigado!" }, { ck: admin, contem: `name="id" value="${idCli}"` });
 ok("admin responde ao cliente", r.ok?.includes("Resposta"), JSON.stringify(r));
 const cp = texto((await pegar("/cliente", cliente)).html);
-ok("o cliente vê a resposta dentro do balão", cp.includes("Já reenviamos o seu orçamento. Obrigado!") && cp.includes("Resposta:"));
+ok("o cliente vê a resposta dentro do balão", cp.includes("Já reenviamos o seu orçamento. Obrigado!") && cp.includes("Atendimento:"));
 ok("a resposta do cliente não aparece para o prestador", !texto((await pegar("/prestador", prestador)).html).includes("Já reenviamos"));
 c = await caixa();
-ok("admin: a mensagem respondida mostra “Respondida” e a resposta", c.includes("Respondida") && c.includes("Sua resposta"));
+ok("admin: a conversa respondida mostra “Respondida” e a resposta", c.includes("Respondida") && c.includes("Já reenviamos o seu orçamento"));
+// o cliente responde de volta, dentro do balão
+const volta = `Recebi, muito obrigado ${Date.now()}`;
+r = await enviar("/cliente", "mensagem", { mensagem: volta }, { ck: cliente, headers: ip(), contem: 'name="conversa"' });
+ok("o cliente responde de volta dentro do balão", r.corpo.includes("Mensagem enviada") || r.status === 200, r.corpo.slice(0, 200));
+c = await caixa();
+ok("admin vê a resposta do cliente depois da dele", c.indexOf("Já reenviamos o seu orçamento") < c.indexOf(volta));
+// ninguém consegue escrever na conversa de outra pessoa, mesmo adulterando o número
+r = await enviar("/prestador", "mensagem", { mensagem: "Tentando invadir a conversa", conversa: idCli }, { ck: prestador, headers: ip() });
+ok("SEGURANÇA: o prestador não consegue escrever na conversa do cliente", r.corpo.includes("Não encontrei essa conversa"), r.corpo.slice(0, 200));
+r = await enviar("/perfis-teste", "mensagem", { mensagem: "Tentando invadir a conversa", conversa: idCli }, { ck: "", headers: ip() });
+ok("SEGURANÇA: visitante não consegue escrever na conversa de um cliente", r.corpo.includes("Não encontrei essa conversa"), r.corpo.slice(0, 200));
+ok("a tentativa de invasão não gravou nada", !(await caixa()).includes("Tentando invadir"));
 r = await enviar("/admin/mensagens", "id", {}, { ck: admin, contem: [`name="id" value="${idCli}"`, "Marcar como resolvida"] });
 ok("admin marca como resolvida", r.ok?.includes("resolvida"), JSON.stringify(r));
 const idX = await idPorTexto("alert(");

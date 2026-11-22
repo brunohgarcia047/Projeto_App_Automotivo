@@ -410,3 +410,10 @@ Pendências: ações com abertura repetida (`exigirSessao`), dois cadastros de f
 - Não feito: busca automática por IA (plano em `atualizacao-base-manutencao-ia.md`), anexar comprovante de reparo ao anunciar, lista de defeitos do modelo dentro do repasse. Primeira tarefa do Admin: conferir os itens de compilação (17 pendentes).
 
 | 2026-11-22 | **Balão SAC**: balão fixo em todas as telas (clientes, prestadores, frotistas e visitantes) para falar com o administrador. Caixa de entrada em Administração › Mensagens (SAC), com resposta que o cliente vê no balão, marcar como resolvida e apagar. Tabela `sac_mensagens` criada sozinha (sem recriar o banco). Teste em `testes/sac.mjs` (35 verificações). Número de WhatsApp opcional: `SAC_WHATSAPP` em `app/.env.local`. |
+
+## 2026-11-22 — SAC virou conversa dentro do app
+- O balão SAC agora é um chat: o administrador responde pelo campo da tela "Mensagens (SAC)" (sem WhatsApp), o cliente/prestador/visitante vê a conversa no balão e pode responder de volta.
+- Visitantes sem login são reconhecidos pelo aparelho (cookie reservado `sac_token`, 90 dias).
+- Tabelas: `sac_mensagens` (a conversa) + `sac_trocas` (cada mensagem). A tabela antiga de testes é recriada sozinha.
+- A tela do administrador se atualiza a cada 20 s e mostra uma faixa vermelha quando há conversa aguardando.
+- Teste: `node testes/sac.mjs` (47 verificações).

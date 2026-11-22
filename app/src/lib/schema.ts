@@ -25,6 +25,9 @@ export function apagarTudo(db: DatabaseSync) {
 }
 
 export function criarTabelas(db: DatabaseSync) {
+  // o SAC virou conversa com várias mensagens: a tabela antiga (sem "token") só tinha testes e é recriada
+  const colunasSac = db.prepare("PRAGMA table_info(sac_mensagens)").all() as { name: string }[];
+  if (colunasSac.length && !colunasSac.some((c) => c.name === "token")) db.exec("DROP TABLE sac_mensagens");
   db.exec(`
   CREATE TABLE IF NOT EXISTS meta (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
@@ -38,9 +41,16 @@ export function criarTabelas(db: DatabaseSync) {
     mensagem TEXT NOT NULL,
     pagina TEXT NOT NULL DEFAULT '',
     status TEXT NOT NULL DEFAULT 'nova',
-    resposta TEXT NOT NULL DEFAULT '',
-    respondida_em TEXT NOT NULL DEFAULT '',
+    token TEXT NOT NULL DEFAULT '',
     nao_lida INTEGER NOT NULL DEFAULT 0,
+    criado_em TEXT NOT NULL,
+    atualizado_em TEXT NOT NULL DEFAULT ''
+  );
+  CREATE TABLE IF NOT EXISTS sac_trocas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sac_id INTEGER NOT NULL REFERENCES sac_mensagens(id) ON DELETE CASCADE,
+    autor TEXT NOT NULL CHECK (autor IN ('cliente','admin')),
+    texto TEXT NOT NULL,
     criado_em TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS clientes (

@@ -1,10 +1,9 @@
 import BalaoSac from "./BalaoSac";
 import { obterConfig } from "@/lib/db";
-import { conversasDe, naoLidasDe, quemEstaLogado } from "@/lib/sac";
+import { conversasDe, naoLidasDe, quemFala } from "@/lib/sac";
 
-// Busca no servidor quem está logado e as últimas mensagens dele (com as respostas do administrador).
-// O número de WhatsApp é opcional: vem de SAC_WHATSAPP em app/.env.local.
+// Busca no servidor quem está falando (conta ou aparelho) e as conversas dessa pessoa, com as respostas do administrador.
 export default async function BalaoSacServidor() {
-  const q = await quemEstaLogado();
-  return <BalaoSac nomeLogado={q?.nome ?? null} whatsapp={process.env.SAC_WHATSAPP?.trim() || null} conversas={conversasDe(q)} naoLidas={naoLidasDe(q)} nomeApp={obterConfig().nome_app} />;
+  const q = await quemFala();
+  return <BalaoSac nomeLogado={q.nome} conversas={conversasDe(q)} naoLidas={naoLidasDe(q)} nomeApp={obterConfig().nome_app} />;
 }
