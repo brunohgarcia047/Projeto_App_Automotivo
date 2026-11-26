@@ -417,3 +417,7 @@ Pendências: ações com abertura repetida (`exigirSessao`), dois cadastros de f
 - Tabelas: `sac_mensagens` (a conversa) + `sac_trocas` (cada mensagem). A tabela antiga de testes é recriada sozinha.
 - A tela do administrador se atualiza a cada 20 s e mostra uma faixa vermelha quando há conversa aguardando.
 - Teste: `node testes/sac.mjs` (47 verificações).
+
+## 2026-11-26 — Link do celular religado
+- Link fixo: https://autoapp-bruno.serveousercontent.com (Serveo, porta 3000, modo dev). `app/next.config.ts` passou a liberar `*.serveousercontent.com` e `*.serveo.net` (antes só a Cloudflare), para os botões funcionarem pelo link.
+- Ligar de novo após reiniciar o PC: `painel.ps1 -Acao ligar-auto` e o túnel `powershell -File "..\MVP automotivo\scripts\tunel-mvp.ps1" -Subdominio autoapp-bruno -Porta 3000`.

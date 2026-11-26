@@ -5,10 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // Link temporário de compartilhamento (compartilhar.bat): libera os endereços do túnel da Cloudflare
   // tanto para os recursos do modo de desenvolvimento quanto para os botões (Server Actions).
-  allowedDevOrigins: ["*.trycloudflare.com"],
+  allowedDevOrigins: ["*.trycloudflare.com", "*.serveousercontent.com", "*.serveo.net"],
   experimental: {
     serverActions: {
-      allowedOrigins: ["*.trycloudflare.com"],
+      allowedOrigins: ["*.trycloudflare.com", "*.serveousercontent.com", "*.serveo.net"],
     },
   },
   turbopack: {
